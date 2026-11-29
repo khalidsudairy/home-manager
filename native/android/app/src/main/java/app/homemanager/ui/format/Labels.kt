@@ -122,6 +122,7 @@ fun assetDateLabel(k: AssetDateKind) = when (k) {
     AssetDateKind.istimara -> R.string.date_istimara
     AssetDateKind.insurance -> R.string.date_insurance
     AssetDateKind.fahas -> R.string.date_fahas
+    AssetDateKind.oil -> R.string.date_oil
 }
 
 fun tradeLabel(t: ProviderTrade) = when (t) {
