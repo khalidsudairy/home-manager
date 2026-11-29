@@ -37,6 +37,7 @@ export function StaffForm({ existing }: { existing?: Staff }) {
   const [propertyIds, setPropertyIds] = useState<string[]>(existing?.propertyIds ?? (defaultProperty ? [defaultProperty] : []));
   const [mainPropertyId, setMainPropertyId] = useState(existing?.mainPropertyId ?? defaultProperty ?? '');
   const [status, setStatus] = useState<'active' | 'left'>(existing?.status ?? 'active');
+  const [allowance, setAllowance] = useState(existing?.leaveAllowanceDays ? String(existing.leaveAllowanceDays) : '30');
   const [endDate, setEndDate] = useState(existing?.endDate ?? '');
   const [iqamaNumber, setIqamaNumber] = useState(existing?.iqama?.number ?? '');
   const [iqamaExpiry, setIqamaExpiry] = useState(existing?.iqama?.expiry ?? '');
@@ -77,6 +78,7 @@ export function StaffForm({ existing }: { existing?: Staff }) {
       mainPropertyId: propertyIds.includes(mainPropertyId) ? mainPropertyId : propertyIds[0],
       status,
       endDate: status === 'left' ? endDate : undefined,
+      leaveAllowanceDays: Number(allowance) > 0 ? Number(allowance) : undefined,
       iqama: iqamaNumber.trim() && isValidISODate(iqamaExpiry) ? { number: iqamaNumber.trim(), expiry: iqamaExpiry } : undefined,
       passport: passportNumber.trim() && isValidISODate(passportExpiry) ? { number: passportNumber.trim(), expiry: passportExpiry } : undefined,
       contract: isValidISODate(contractStart) && isValidISODate(contractEnd) ? { start: contractStart, end: contractEnd } : undefined,
@@ -112,6 +114,7 @@ export function StaffForm({ existing }: { existing?: Staff }) {
       ) : (
         <TextField nativeID="staff-salary" label={t('startingMonthlySalary')} value={salary} onChangeText={setSalary} keyboardType="numeric" suffix={t('sar')} error={errors.salary} />
       )}
+      <TextField nativeID="staff-allowance" label={t('leaveAllowance')} hint={t('leaveAllowanceHint')} value={allowance} onChangeText={setAllowance} keyboardType="numeric" />
       <View>
         <FieldLabel label={t('worksAtLabel')} />
         <ChoiceChips

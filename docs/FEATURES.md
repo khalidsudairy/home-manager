@@ -1,6 +1,6 @@
 # Home Manager — Feature Plan
 
-Status: **preview of Household staff built** (sample data, stored on the device). Waiting for the owner's OK to build everything else. Last updated 29 Nov 2026.
+Status: **every feature in this plan is built in the web app** (works on sample data; connects to Supabase once set up, see [SUPABASE_SETUP.md](SUPABASE_SETUP.md)). Native iPhone/iPad (SwiftUI) and Android (Jetpack Compose) apps are under `native/`. Last updated 29 Nov 2026.
 
 This is the source of truth for what the app does. When a decision changes, update this file in the same pull request.
 
@@ -11,8 +11,10 @@ The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, is
 ## Platforms
 
 - Web app first, then iPhone and Android apps.
-- **Stack (in use):** one codebase with Expo SDK 58 (React Native + Expo Router) for web, iOS and Android. State lives in a Zustand store saved on the device.
-- **Server (not built yet):** Supabase is the proposed home for accounts, the database and file storage once sign-up opens. Vercel can give web preview links on every pull request.
+- **Web:** Expo SDK 58 (React Native + Expo Router). State lives in a Zustand store saved on the device and synced with Supabase.
+- **iPhone and iPad:** native SwiftUI app in `native/ios`, designed for Liquid Glass and Apple's current guidelines, adapting to every iPhone size, larger/foldable iPhones and iPad. Talks to Supabase with URLSession (no Supabase SDK), stores data locally with SwiftData, **no iCloud sync**.
+- **Android:** native Kotlin + Jetpack Compose app in `native/android`, Material 3, adaptive for phones, foldables and tablets.
+- **Server:** Supabase (accounts, database with row-level security, file storage, two server functions). Setup: [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Contract shared by all apps: [DATA_MODEL.md](DATA_MODEL.md).
 
 ---
 
@@ -207,7 +209,19 @@ From the owner's Notion "Home Center" and "Future Home" pages.
 
 ---
 
+## Inventory: built now (owner's ideas 1–4)
+
+- **Low level per item** ("low at", e.g. Pepsi low at 6 cans). Reaching it puts the item on the shopping list automatically, once.
+- **Stock-check task** for a staff member (e.g. the cook's "Fridge and pantry check" every evening or the night before shopping). Ticking it opens a quick −/+ count of the tracked items.
+- **"I'm going shopping"** button for Admins: asks the person who does stock checks at that property (else the cook) to count now.
+- **"Last checked"** on the shopping list, e.g. "Stock checked 2 hours ago by Lakshmi" or "Stock not checked for 4 days".
+
 ## Later ideas (not in the first version)
+
+- **Run-out prediction:** learn how fast items are used and add them to the list before they run low.
+- **Receipts restock:** logged receipts add the bought items back into stock (needs line items from receipts).
+- **Barcode scanning** in the phone apps to take one item off the count.
+- **Fridge or pantry photo:** after the AI key is added, the AI counts items and updates stock.
 
 - Staff request leave in the app; an Admin approves.
 - Each worker can see their own payslip (undecided).

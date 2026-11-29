@@ -29,9 +29,6 @@ export default function ProvidersScreen() {
             onPress={() => router.push(`/providers/${p.id}`)}
           />
         ))}
-      <AppText variant="caption" color="muted" weight={400}>
-        {' '}
-      </AppText>
     </Sheet>
   );
 }

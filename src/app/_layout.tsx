@@ -4,8 +4,62 @@ import { useEffect, useMemo, useState } from 'react';
 import { I18nManager, Platform, View } from 'react-native';
 
 import { useStore } from '@/data/store';
+import { useAutoSync } from '@/sync/useSync';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 import { useAppFonts } from '@/theme/useAppFonts';
+
+// Full-screen pages pushed over the tabs.
+const PAGES = ['staff/[id]/index', 'assets/[id]/index'];
+
+// Everything else opens as a sheet.
+const MODALS = [
+  'staff/new',
+  'staff/[id]/edit',
+  'staff/[id]/pay',
+  'staff/[id]/raise',
+  'staff/[id]/loan',
+  'staff/[id]/deduction',
+  'staff/[id]/benefit',
+  'staff/[id]/document',
+  'staff/[id]/extend',
+  'staff/[id]/clearance',
+  'staff/[id]/login',
+  'staff/leave',
+  'staff/task',
+  'staff/tasks',
+  'staff/calendar',
+  'expenses/new',
+  'expenses/[id]',
+  'expenses/scan',
+  'expenses/budgets',
+  'stores/[id]',
+  'bills/[id]',
+  'subscriptions/[id]',
+  'cash/[staffId]',
+  'assets/new',
+  'assets/[id]/edit',
+  'assets/[id]/reading',
+  'assets/[id]/event',
+  'assets/[id]/sticker',
+  'documents/new',
+  'reports/new',
+  'maintenance/index',
+  'maintenance/new',
+  'maintenance/[id]',
+  'providers/index',
+  'providers/[id]',
+  'projects/index',
+  'projects/[id]',
+  'inventory/new',
+  'inventory/count',
+  'settings/appearance',
+  'settings/language',
+  'settings/property',
+  'settings/reset',
+  'settings/account',
+  'settings/activity',
+  'settings/preview',
+];
 
 function useHydrated() {
   const [hydrated, setHydrated] = useState(() => useStore.persist.hasHydrated());
@@ -44,6 +98,7 @@ function RootStack() {
   const signedIn = useStore((s) => s.session.signedIn);
   const lang = useStore((s) => s.settings.lang);
   useDirection();
+  useAutoSync();
 
   const navTheme = useMemo(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
@@ -61,20 +116,12 @@ function RootStack() {
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
           <Stack.Protected guard={signedIn}>
             <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="staff/[id]/index" />
-            <Stack.Screen name="staff/new" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="staff/[id]/edit" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="staff/[id]/pay" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="staff/[id]/raise" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="staff/[id]/loan" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="staff/[id]/deduction" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="staff/[id]/benefit" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="staff/[id]/document" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="staff/[id]/extend" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="settings/appearance" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="settings/language" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="settings/property" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="settings/reset" options={{ presentation: 'modal' }} />
+            {PAGES.map((name) => (
+              <Stack.Screen key={name} name={name} />
+            ))}
+            {MODALS.map((name) => (
+              <Stack.Screen key={name} name={name} options={{ presentation: 'modal' }} />
+            ))}
           </Stack.Protected>
           <Stack.Protected guard={!signedIn}>
             <Stack.Screen name="sign-in" />

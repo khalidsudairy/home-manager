@@ -21,6 +21,7 @@ struct DocumentScannerView: UIViewControllerRepresentable {
         Coordinator(onFinish: onFinish, onCancel: onCancel)
     }
 
+    @MainActor
     final class Coordinator: NSObject, VNDocumentCameraViewControllerDelegate {
         let onFinish: ([UIImage]) -> Void
         let onCancel: () -> Void

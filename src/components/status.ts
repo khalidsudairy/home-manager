@@ -19,6 +19,15 @@ export function expiryText(i18n: I18n, days: number, date: string, kind: 'docume
   return i18n.plural(kind === 'contract' ? 'endsInDays' : 'expiresInDays', days);
 }
 
+/** Asset dates: oil changes are "due/overdue"; papers and warranties "expire". */
+export function assetDateText(i18n: I18n, kind: string, days: number, date: string) {
+  if (kind !== 'oil') return expiryText(i18n, days, date);
+  if (days < 0) return i18n.plural('overdueDays', -days);
+  if (days === 0) return i18n.t('dueToday');
+  if (days > 90) return i18n.t('validUntil', { date: i18n.date(date) });
+  return i18n.plural('dueInDays', days);
+}
+
 /** Parse a typed amount like "2,500" → 2500. Returns NaN for anything else. */
 export function parseAmount(value: string): number {
   const cleaned = value.replace(/[,\s]/g, '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));

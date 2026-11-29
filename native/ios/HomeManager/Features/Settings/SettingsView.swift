@@ -1,0 +1,168 @@
+import SwiftUI
+
+/// Account, properties, Appearance, Language, sync, sample data and sign-out.
+struct SettingsView: View {
+    @Environment(HouseholdStore.self) private var store
+    @Environment(AuthService.self) private var auth
+    @Environment(SyncService.self) private var sync
+    @Environment(\.openURL) private var openURL
+    @State private var showAddProperty = false
+    @State private var confirmReset = false
+    @State private var confirmSignOut = false
+
+    var body: some View {
+        Form {
+            Section {
+                HStack(spacing: 14) {
+                    Avatar(name: auth.displayName.isEmpty ? "Me" : auth.displayName, hue: 5, size: 52)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(auth.session?.email ?? "").font(.body.weight(.semibold))
+                        Text("\(L.t("household")): \(householdName)")
+                            .font(.subheadline)
+                            .foregroundStyle(Palette.muted)
+                    }
+                    Spacer(minLength: 8)
+                    StatusBadge(text: auth.isAdmin ? L.t("admin") : L.t("staffMember"), tone: .accent)
+                }
+                .accessibilityElement(children: .combine)
+            }
+
+            Section(L.t("propertiesTitle")) {
+                ForEach(store.data.properties) { property in
+                    let count = store.data.staff.filter { $0.status == .active && $0.propertyIds.contains(property.id) }.count
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(PropertyName.of(property))
+                            Text("\(L.t("kind_\(property.kind.rawValue)")) · \(L.plural("staffAtProperty", count))")
+                                .font(.footnote)
+                                .foregroundStyle(Palette.muted)
+                        }
+                    } icon: {
+                        Image(systemName: Symbols.property(property.kind))
+                    }
+                }
+                if auth.isAdmin {
+                    Button { showAddProperty = true } label: {
+                        Label(L.t("addProperty"), systemImage: "plus")
+                    }
+                }
+            }
+
+            Section {
+                NavigationLink {
+                    AppearanceView()
+                } label: {
+                    LabeledContent {
+                        Text("\(L.t(store.preferences.accent.labelKey)) · \(L.t("mode_\(store.preferences.mode.rawValue)"))")
+                    } label: {
+                        Label(L.t("appearance"), systemImage: "paintpalette")
+                    }
+                }
+                NavigationLink {
+                    LanguageView()
+                } label: {
+                    LabeledContent {
+                        Text(AppLanguage.current == .ar ? "العربية" : "English")
+                    } label: {
+                        Label(L.t("language"), systemImage: "globe")
+                    }
+                }
+            }
+
+            if !auth.isPreview {
+                Section(L.t("syncTitle")) {
+                    LabeledContent(L.t("syncStatus"), value: syncStatusText)
+                    if store.pendingCount > 0 {
+                        LabeledContent(L.t("syncPending"), value: "\(store.pendingCount)")
+                    }
+                    Button {
+                        Task { await sync.syncNow() }
+                    } label: {
+                        Label(L.t("syncNow"), systemImage: "arrow.triangle.2.circlepath")
+                    }
+                    .disabled(sync.status == .syncing)
+                }
+            } else {
+                Section {
+                    Button { confirmReset = true } label: {
+                        Label(L.t("resetSample"), systemImage: "arrow.counterclockwise")
+                    }
+                } header: {
+                    Text(L.t("sampleData"))
+                } footer: {
+                    Text(L.t("resetSampleBody"))
+                }
+            }
+
+            Section {
+                Button(role: .destructive) { confirmSignOut = true } label: {
+                    Label(L.t("signOut"), systemImage: "rectangle.portrait.and.arrow.forward")
+                }
+            } footer: {
+                Text(verbatim: "\(L.t("appName")) \(appVersion)\(auth.isPreview ? " · \(L.t("sampleData"))" : "")")
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 12)
+            }
+        }
+        .navigationTitle(L.t("profileTitle"))
+        .sheet(isPresented: $showAddProperty) { AddPropertySheet() }
+        .confirmationDialog(L.t("resetSample"), isPresented: $confirmReset, titleVisibility: .visible) {
+            Button(L.t("resetConfirm"), role: .destructive) { store.resetSampleData() }
+        } message: {
+            Text(L.t("resetSampleBody"))
+        }
+        .confirmationDialog(L.t("signOut"), isPresented: $confirmSignOut, titleVisibility: .visible) {
+            Button(L.t("signOut"), role: .destructive) { Task { await auth.signOut() } }
+        } message: {
+            if !auth.isPreview { Text(L.t("signOutNote")) }
+        }
+    }
+
+    private var householdName: String {
+        store.preferences.householdName.isEmpty ? L.t("ourHome") : store.preferences.householdName
+    }
+
+    private var syncStatusText: String {
+        switch sync.status {
+        case .syncing: return L.t("syncing")
+        case .failed(let message): return message
+        case .idle:
+            if let last = sync.lastSyncedAt { return L.t("syncedAgo", "time", Fmt.relative(last)) }
+            return L.t("notSyncedYet")
+        }
+    }
+
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1"
+    }
+}
+
+struct AddPropertySheet: View {
+    @Environment(HouseholdStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var kind: PropertyKind = .restHouse
+    @State private var name = ""
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Picker(L.t("propertyKind"), selection: $kind) {
+                    ForEach(PropertyKind.allCases, id: \.self) { kind in
+                        Label(L.t("kind_\(kind.rawValue)"), systemImage: Symbols.property(kind)).tag(kind)
+                    }
+                }
+                // An empty name shows the type in the current language ("Farm" / "المزرعة").
+                TextField(L.t("propertyName"), text: $name, prompt: Text(L.t("kind_\(kind.rawValue)")))
+            }
+            .navigationTitle(L.t("addProperty"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                SheetToolbar(confirmTitle: L.t("saveProperty"), onCancel: { dismiss() }) {
+                    store.addProperty(name: name, kind: kind)
+                    dismiss()
+                }
+            }
+        }
+        .presentationDetents([.medium])
+    }
+}

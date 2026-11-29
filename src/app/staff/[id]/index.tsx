@@ -4,7 +4,12 @@ import { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useInsets as useSafeAreaInsets } from '@/lib/insets';
 
+import { Card } from '@/components/more-ui';
 import { SalaryChart } from '@/components/SalaryChart';
+import { TaskList } from '@/components/TaskList';
+import { useStore } from '@/data/store';
+import { LEAVE_TYPES } from '@/data/types';
+import { daysTakenInYear, leaveDays, tasksForDay } from '@/lib/staffExtras';
 import { BENEFIT_ICON, DOCUMENT_ICON, expiryText, toneForDays } from '@/components/status';
 import {
   AppText,
@@ -49,7 +54,7 @@ import {
 import { useTheme } from '@/theme/ThemeProvider';
 import { PHOTO_GRADIENTS, RADIUS, SCREEN_PADDING } from '@/theme/tokens';
 
-type Segment = 'pay' | 'raises' | 'loans' | 'benefits' | 'papers';
+type Segment = 'pay' | 'raises' | 'loans' | 'benefits' | 'leave' | 'tasks' | 'papers';
 
 export default function StaffProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -142,6 +147,8 @@ export default function StaffProfileScreen() {
                   { value: 'raises', label: t('segRaises'), icon: 'chart' },
                   { value: 'loans', label: t('segLoans'), icon: 'coins' },
                   { value: 'benefits', label: t('segBenefits'), icon: 'gift' },
+                  { value: 'leave', label: t('segLeave'), icon: 'plane' },
+                  { value: 'tasks', label: t('segTasks'), icon: 'clipboard' },
                   { value: 'papers', label: t('segPapers'), icon: 'doc' },
                 ]}
               />
@@ -152,6 +159,8 @@ export default function StaffProfileScreen() {
               {segment === 'raises' ? <RaisesTab staff={staff} i18n={i18n} go={go} /> : null}
               {segment === 'loans' ? <LoansTab staff={staff} data={data} i18n={i18n} go={go} /> : null}
               {segment === 'benefits' ? <BenefitsTab staff={staff} data={data} i18n={i18n} go={go} /> : null}
+              {segment === 'leave' ? <LeaveTab staff={staff} i18n={i18n} go={go} /> : null}
+              {segment === 'tasks' ? <TasksTab staff={staff} i18n={i18n} go={go} /> : null}
               {segment === 'papers' ? <PapersTab staff={staff} data={data} i18n={i18n} go={go} /> : null}
             </Pad>
           </View>
@@ -456,6 +465,10 @@ function PapersTab({ staff, data, i18n, go }: TabProps) {
         <SecondaryButton label={t('extendContract')} icon="calendar" onPress={() => go(`/staff/${staff.id}/extend`)} style={{ marginTop: 12 }} />
       ) : null}
 
+      <SectionHeader title={t('clearanceTitle')} />
+      <ListRow left={<IconTile icon="signature" />} title={t('clearanceTitle')} subtitle={t('clearanceSub', { name: staff.name })} chevron onPress={() => go(`/staff/${staff.id}/clearance`)} />
+      <ListRow divider left={<IconTile icon="key" />} title={t('staffLogin')} subtitle={staff.username ? t('hasLogin', { username: staff.username }) : t('createLogin')} chevron onPress={() => go(`/staff/${staff.id}/login`)} />
+
       <SectionHeader title={t('documents')} />
       {docs.length === 0 ? (
         <AppText variant="sub" color="muted">
@@ -477,6 +490,70 @@ function PapersTab({ staff, data, i18n, go }: TabProps) {
         })
       )}
       <PrimaryButton label={t('addDocument')} icon="upload" onPress={() => go(`/staff/${staff.id}/document`)} style={{ marginTop: 16 }} />
+    </View>
+  );
+}
+
+/* ---------- Leave ---------- */
+
+function LeaveTab({ staff, i18n, go }: Omit<TabProps, 'data'>) {
+  const { t, date, plural } = i18n;
+  const leaves = useStore((s) => s.leaves);
+  const year = new Date().getFullYear();
+  const taken = daysTakenInYear(leaves, staff.id, year);
+  const mine = leaves.filter((l) => l.staffId === staff.id).sort((a, b) => b.start.localeCompare(a.start));
+  const allowance = staff.leaveAllowanceDays;
+  return (
+    <View>
+      {allowance ? (
+        <View style={{ marginTop: 20 }}>
+          <Card soft>
+            <AppText variant="bodyStrong">{t('allowanceLeft', { year, n: Math.max(allowance - taken.annual, 0), total: allowance })}</AppText>
+            <ProgressBar fraction={allowance ? taken.annual / allowance : 0} />
+          </Card>
+        </View>
+      ) : null}
+      <SectionHeader title={t('takenThisYear', { year })} />
+      <Row gap={8} style={{ flexWrap: 'wrap' }}>
+        {LEAVE_TYPES.map((type) => (
+          <Badge key={type} label={`${t(`leave_${type}`)} · ${plural('days', taken[type])}`} tone={taken[type] ? 'accent' : 'neutral'} />
+        ))}
+      </Row>
+      <SectionHeader title={t('segLeave')} />
+      {mine.length === 0 ? (
+        <AppText variant="sub" color="muted">
+          {t('noLeave')}
+        </AppText>
+      ) : (
+        mine.map((l, i) => (
+          <ListRow key={l.id} divider={i > 0} left={<IconTile icon="plane" />} title={`${t(`leave_${l.type}`)} · ${plural('days', leaveDays(l))}`} subtitle={[`${date(l.start)} – ${date(l.end)}`, l.note].filter(Boolean).join(' · ')} />
+        ))
+      )}
+      <Row gap={10} style={{ marginTop: 16 }}>
+        <PrimaryButton label={t('addLeave')} icon="plus" onPress={() => go(`/staff/leave?staffId=${staff.id}`)} style={{ flex: 1 }} />
+        <SecondaryButton label={t('staffCalendar')} icon="calendar" onPress={() => go('/staff/calendar')} style={{ flex: 1 }} />
+      </Row>
+    </View>
+  );
+}
+
+/* ---------- Tasks ---------- */
+
+function TasksTab({ staff, i18n, go }: Omit<TabProps, 'data'>) {
+  const { t } = i18n;
+  const tasks = useStore((s) => s.tasks);
+  const today = todayISO();
+  const todays = tasksForDay(tasks, today, staff.id);
+  const others = tasks.filter((x) => x.staffId === staff.id && x.active && !todays.includes(x));
+  return (
+    <View>
+      <SectionHeader title={t('todayLabel')} />
+      <TaskList tasks={todays} editable />
+      {others.length ? <SectionHeader title={t('segTasks')} /> : null}
+      {others.map((x, i) => (
+        <ListRow key={x.id} divider={i > 0} left={<IconTile icon={x.kind === 'stockCheck' ? 'clipboard' : 'check'} />} title={x.title} subtitle={t(`repeat_${x.repeat}`)} chevron onPress={() => go(`/staff/task?id=${x.id}`)} />
+      ))}
+      <PrimaryButton label={t('addTask')} icon="plus" onPress={() => go(`/staff/task?staffId=${staff.id}`)} style={{ marginTop: 16 }} />
     </View>
   );
 }

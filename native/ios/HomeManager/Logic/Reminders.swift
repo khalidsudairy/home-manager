@@ -88,21 +88,33 @@ enum ExpenseMath {
         counted(expenses).filter { Dates.monthKey(of: $0.date) == month }.reduce(0) { $0 + $1.amount }
     }
 
+    struct CategoryTotal: Identifiable, Equatable, Sendable {
+        var categoryId: String
+        var total: Double
+        var id: String { categoryId }
+    }
+
+    struct MonthGroup: Identifiable, Equatable, Sendable {
+        var month: MonthKey
+        var items: [Expense]
+        var id: String { month }
+    }
+
     /// Category totals for a month, biggest first.
-    static func byCategory(_ expenses: [Expense], month: MonthKey) -> [(categoryId: String, total: Double)] {
+    static func byCategory(_ expenses: [Expense], month: MonthKey) -> [CategoryTotal] {
         var totals: [String: Double] = [:]
         for e in counted(expenses) where Dates.monthKey(of: e.date) == month {
             totals[e.categoryId, default: 0] += e.amount
         }
-        return totals.map { (categoryId: $0.key, total: $0.value) }
+        return totals.map { CategoryTotal(categoryId: $0.key, total: $0.value) }
             .sorted { $0.total == $1.total ? $0.categoryId < $1.categoryId : $0.total > $1.total }
     }
 
     /// Expenses grouped by month, newest month first; each group newest first.
-    static func groupedByMonth(_ expenses: [Expense]) -> [(month: MonthKey, items: [Expense])] {
+    static func groupedByMonth(_ expenses: [Expense]) -> [MonthGroup] {
         let groups = Dictionary(grouping: expenses) { Dates.monthKey(of: $0.date) }
         return groups.keys.sorted(by: >).map { key in
-            (month: key, items: (groups[key] ?? []).sorted { $0.date == $1.date ? $0.id > $1.id : $0.date > $1.date })
+            MonthGroup(month: key, items: (groups[key] ?? []).sorted { $0.date == $1.date ? $0.id > $1.id : $0.date > $1.date })
         }
     }
 

@@ -10,20 +10,24 @@ An app to run a household in Saudi Arabia: household staff, expenses, assets, ma
 
 ## Status
 
-Household staff is built as a working preview with sample data stored on the device. The owner reviews it, then everything else in FEATURES.md gets built.
+Every feature in FEATURES.md is built in the web app and works on sample data. Supabase sync, sign-in and server functions are written and switch on once the project keys are set (docs/SUPABASE_SETUP.md); they have not been run against a live project yet. Native apps live in `native/ios` (SwiftUI) and `native/android` (Compose) and could not be compiled in the cloud container.
 
 ## Code map
 
-- `src/app/` — screens (Expo Router). `(tabs)/` holds Home, Staff, Expenses, Assets, Profile. `staff/[id]/` holds the profile and its forms.
+- `src/app/` — screens (Expo Router). `(tabs)/` holds Home, Staff, Expenses, Assets, Shopping (staff) and More. `staff/[id]/` holds the profile and its forms.
 - `src/components/` — shared UI (`ui.tsx`), icons, forms, chart, tab bar.
 - `src/data/` — types, Zustand store (persisted), sample data, hooks.
-- `src/lib/` — pure logic: dates and payroll (salary by month, loans, alerts).
-- `src/i18n/` — English and Arabic strings; `useI18n()` gives `t`, plurals, money and dates.
+- `src/lib/` — pure logic with tests in `src/lib/__tests__`: dates, payroll, expenses, assets, staff extras, ZATCA receipt QR, name matching.
+- `src/sync/` — Supabase client, sign-in, two-way sync of the `records` table, auto-correct.
+- `src/i18n/` — English and Arabic strings (`strings.ts`, `strings-more.ts`); `useI18n()` gives `t`, plurals, money and dates.
+- `supabase/` — database migration (tables + row-level security) and server functions (`staff-login`, `autocorrect`).
+- `native/ios`, `native/android` — native apps sharing the same data contract (docs/DATA_MODEL.md).
 - `scripts/build-preview.mjs` — turns the web export into one self-contained HTML page.
 
 ## Commands
 
 - `npx tsc --noEmit` — type-check (run before every commit).
+- `npm test` — unit tests (Vitest).
 - `npx expo start --web` — run locally.
 - `npm run build:preview` — web export + single-file preview in `preview/`.
 - In cloud sessions `npx expo install` needs `EXPO_OFFLINE=1` (api.expo.dev is blocked).

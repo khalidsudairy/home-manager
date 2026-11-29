@@ -1,0 +1,278 @@
+import SwiftUI
+
+/// Add or edit a staff member: basics, work (start date, salary, properties, main property,
+/// status) and papers (iqama, passport, contract).
+struct StaffFormView: View {
+    let existing: Staff?
+    var onCreated: ((String) -> Void)?
+
+    @Environment(HouseholdStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var name = ""
+    @State private var role: StaffRole = .driver
+    @State private var nationality = ""
+    @State private var phone = ""
+    @State private var startDate = Dates.todayISO()
+    @State private var salary = ""
+    @State private var propertyIds: [String] = []
+    @State private var mainPropertyId = ""
+    @State private var status: StaffStatus = .active
+    @State private var endDate = Dates.todayISO()
+    @State private var iqamaNumber = ""
+    @State private var iqamaExpiry: ISODate?
+    @State private var passportNumber = ""
+    @State private var passportExpiry: ISODate?
+    @State private var contractStart: ISODate?
+    @State private var contractEnd: ISODate?
+    @State private var errors: [String: String] = [:]
+    @State private var loaded = false
+
+    init(existing: Staff?, onCreated: ((String) -> Void)? = nil) {
+        self.existing = existing
+        self.onCreated = onCreated
+    }
+
+    var body: some View {
+        let levels = existing.map(Payroll.sortedLevels) ?? []
+        let hasRaises = levels.count > 1
+        NavigationStack {
+            Form {
+                Section(L.t("sectionBasics")) {
+                    LabeledTextField(title: L.t("fullName"), text: $name, error: errors["name"], capitalization: .words)
+                    Picker(L.t("role"), selection: $role) {
+                        ForEach(StaffRole.allCases, id: \.self) { Text(L.t("role_\($0.rawValue)")).tag($0) }
+                    }
+                    LabeledTextField(title: L.t("nationality"), text: $nationality, error: errors["nationality"], capitalization: .words)
+                    TextField(L.t("phone"), text: $phone, prompt: Text(L.t("phone")))
+                        .keyboardType(.phonePad)
+                        .textContentType(.telephoneNumber)
+                }
+
+                Section(L.t("sectionWork")) {
+                    ISODatePicker(title: L.t("startDate"), value: $startDate)
+                    if hasRaises, let first = levels.first {
+                        LabeledContent(L.t("startingSalary"), value: Fmt.money(first.amount))
+                        Text("\(L.t("segRaises")): \(levels.count - 1)").font(.footnote).foregroundStyle(Palette.muted)
+                    } else {
+                        AmountField(title: L.t("startingMonthlySalary"), text: $salary, error: errors["salary"])
+                    }
+                }
+
+                Section {
+                    ForEach(store.data.properties) { property in
+                        Toggle(isOn: Binding(
+                            get: { propertyIds.contains(property.id) },
+                            set: { on in toggle(property.id, on: on) }
+                        )) {
+                            Label(PropertyName.of(property), systemImage: Symbols.property(property.kind))
+                        }
+                    }
+                    if chosenProperties.count > 1 {
+                        Picker(L.t("mainProperty"), selection: $mainPropertyId) {
+                            ForEach(chosenProperties) { Text(PropertyName.of($0)).tag($0.id) }
+                        }
+                    }
+                } header: {
+                    Text(L.t("worksAtLabel"))
+                } footer: {
+                    if let error = errors["properties"] {
+                        Text(error).foregroundStyle(Palette.danger)
+                    } else if chosenProperties.count > 1 {
+                        Text(L.t("mainPropertyHint"))
+                    }
+                }
+
+                if existing != nil {
+                    Section(L.t("status")) {
+                        Picker(L.t("status"), selection: $status) {
+                            Text(L.t("status_active")).tag(StaffStatus.active)
+                            Text(L.t("status_left")).tag(StaffStatus.left)
+                        }
+                        .pickerStyle(.segmented)
+                        if status == .left {
+                            ISODatePicker(title: L.t("lastDay"), value: $endDate)
+                        }
+                    }
+                }
+
+                Section(L.t("iqama")) {
+                    TextField(L.t("iqamaNumber"), text: $iqamaNumber).keyboardType(.numbersAndPunctuation)
+                    OptionalDatePicker(title: L.t("iqamaExpiry"), value: $iqamaExpiry, showsHijri: true)
+                }
+                Section(L.t("passport")) {
+                    TextField(L.t("passportNumber"), text: $passportNumber).textInputAutocapitalization(.characters)
+                    OptionalDatePicker(title: L.t("passportExpiry"), value: $passportExpiry)
+                }
+                Section(L.t("contract")) {
+                    OptionalDatePicker(title: L.t("contractStart"), value: $contractStart)
+                    OptionalDatePicker(title: L.t("contractEnd"), value: $contractEnd)
+                }
+            }
+            .navigationTitle(existing == nil ? L.t("newStaffTitle") : L.t("editStaffTitle"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                SheetToolbar(confirmTitle: L.t("save"), onCancel: { dismiss() }) { save(levels: levels) }
+            }
+            .onAppear(perform: load)
+        }
+    }
+
+    private var chosenProperties: [Property] {
+        store.data.properties.filter { propertyIds.contains($0.id) }
+    }
+
+    private func toggle(_ id: String, on: Bool) {
+        if on {
+            if !propertyIds.contains(id) { propertyIds.append(id) }
+        } else {
+            propertyIds.removeAll { $0 == id }
+        }
+        if !propertyIds.contains(mainPropertyId) { mainPropertyId = propertyIds.first ?? "" }
+    }
+
+    private func load() {
+        guard !loaded else { return }
+        loaded = true
+        guard let existing else {
+            let active = store.effectivePropertyFilter
+            let defaultProperty = active != Preferences.allProperties ? active : store.data.properties.first?.id
+            if let defaultProperty {
+                propertyIds = [defaultProperty]
+                mainPropertyId = defaultProperty
+            }
+            return
+        }
+        name = existing.name
+        role = existing.role
+        nationality = existing.nationality
+        phone = existing.phone ?? ""
+        startDate = existing.startDate
+        salary = Payroll.sortedLevels(existing).first.map { Amounts.editable($0.amount) } ?? ""
+        propertyIds = existing.propertyIds
+        mainPropertyId = existing.mainPropertyId
+        status = existing.status
+        endDate = existing.endDate ?? Dates.todayISO()
+        iqamaNumber = existing.iqama?.number ?? ""
+        iqamaExpiry = existing.iqama?.expiry
+        passportNumber = existing.passport?.number ?? ""
+        passportExpiry = existing.passport?.expiry
+        contractStart = existing.contract?.start
+        contractEnd = existing.contract?.end
+    }
+
+    private func save(levels: [SalaryLevel]) {
+        var e: [String: String] = [:]
+        if name.trimmingCharacters(in: .whitespaces).isEmpty { e["name"] = L.t("required") }
+        if nationality.trimmingCharacters(in: .whitespaces).isEmpty { e["nationality"] = L.t("required") }
+        let hasRaises = levels.count > 1
+        let amount = Amounts.positive(salary)
+        if !hasRaises && amount == nil { e["salary"] = L.t("invalidAmount") }
+        if propertyIds.isEmpty { e["properties"] = L.t("pickAtLeastOne") }
+        errors = e
+        guard e.isEmpty else { return }
+
+        let iqama = iqamaNumber.trimmingCharacters(in: .whitespaces)
+        let passport = passportNumber.trimmingCharacters(in: .whitespaces)
+        var contract: (start: ISODate, end: ISODate)?
+        if let contractStart, let contractEnd { contract = (contractStart, contractEnd) }
+        let input = StaffInput(
+            name: name,
+            role: role,
+            nationality: nationality,
+            phone: phone,
+            startDate: startDate,
+            salary: hasRaises ? (levels.first?.amount ?? 0) : (amount ?? 0),
+            propertyIds: propertyIds,
+            mainPropertyId: propertyIds.contains(mainPropertyId) ? mainPropertyId : (propertyIds.first ?? ""),
+            status: status,
+            endDate: status == .left ? endDate : nil,
+            iqama: !iqama.isEmpty ? iqamaExpiry.map { NumberedPaper(number: iqama, expiry: $0) } : nil,
+            passport: !passport.isEmpty ? passportExpiry.map { NumberedPaper(number: passport, expiry: $0) } : nil,
+            contract: contract
+        )
+        if let existing {
+            store.updateStaff(existing.id, input)
+        } else {
+            let id = store.addStaff(input)
+            onCreated?(id)
+        }
+        dismiss()
+    }
+}
+
+/// Admin creates, resets or removes a staff login (username + 6-digit PIN) with the
+/// `staff-login` edge function. Only shown when Supabase is configured.
+struct StaffLoginSheet: View {
+    let person: Staff
+    @Environment(AuthService.self) private var auth
+    @Environment(\.dismiss) private var dismiss
+    @State private var username = ""
+    @State private var pin = ""
+    @State private var error: String?
+    @State private var busy = false
+    @State private var done = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if let existingName = person.username {
+                    Section {
+                        LabeledContent(L.t("username"), value: existingName)
+                        SecureField(L.t("newPIN"), text: $pin).keyboardType(.numberPad)
+                        Button(L.t("resetPIN")) { run { try await auth.resetStaffPIN(for: person, pin: pin) } }
+                            .disabled(busy || !AuthService.isValidPIN(pin))
+                    }
+                    Section {
+                        Button(L.t("removeLogin"), role: .destructive) { run { try await auth.removeStaffLogin(for: person) } }
+                            .disabled(busy)
+                    }
+                } else {
+                    Section {
+                        TextField(L.t("username"), text: $username)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                        SecureField(L.t("pin"), text: $pin).keyboardType(.numberPad)
+                    } footer: {
+                        Text(L.t("staffLoginNote"))
+                    }
+                    Section {
+                        Button(L.t("createLogin")) {
+                            run { try await auth.createStaffLogin(for: person, username: username, pin: pin) }
+                        }
+                        .disabled(busy || !AuthService.isValidUsername(username) || !AuthService.isValidPIN(pin))
+                    }
+                }
+                if let error {
+                    Section { Text(error).foregroundStyle(Palette.danger) }
+                }
+                if done {
+                    Section { Label(L.t("saved"), systemImage: "checkmark.circle").foregroundStyle(Palette.success) }
+                }
+            }
+            .navigationTitle(L.t("staffLogin"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: { Label(L.t("close"), systemImage: "xmark") }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func run(_ action: @escaping @MainActor () async throws -> Void) {
+        busy = true
+        error = nil
+        Task {
+            defer { busy = false }
+            do {
+                try await action()
+                done = true
+                pin = ""
+            } catch {
+                self.error = error.localizedDescription
+            }
+        }
+    }
+}

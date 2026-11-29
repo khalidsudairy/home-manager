@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { Card, PhotoBadge, PhotoTile } from '@/components/more-ui';
 import { PropertySwitcher } from '@/components/PropertySwitcher';
-import { expiryText, toneForDays } from '@/components/status';
+import { assetDateText, toneForDays } from '@/components/status';
 import { AppText, EmptyState, IconTile, Pad, PrimaryButton, Row, RoundButton, Screen, Tap, UnderlineTabs } from '@/components/ui';
 import { atProperty, useStore } from '@/data/store';
 import { ASSET_TYPES, type AssetType } from '@/data/types';
@@ -79,7 +79,7 @@ export default function AssetsScreen() {
                 a.status === 'needsRepair' || a.status === 'broken'
                   ? { label: t(`astatus_${a.status}`), tone: 'danger' as const }
                   : next && next.days <= 60
-                    ? { label: `${t(`date_${next.kind}`)} · ${expiryText(i18n, next.days, next.date, next.kind === 'oil' ? 'contract' : 'document')}`, tone: toneForDays(next.days) === 'success' ? ('neutral' as const) : toneForDays(next.days) }
+                    ? { label: t(`date_${next.kind}`), tone: toneForDays(next.days) === 'success' ? ('neutral' as const) : toneForDays(next.days) }
                     : a.status === 'wishlist'
                       ? { label: t('astatus_wishlist'), tone: 'neutral' as const }
                       : null;
@@ -95,7 +95,11 @@ export default function AssetsScreen() {
                     <AppText variant="sub" color="muted" numberOfLines={1}>
                       {[a.brand, a.model].filter(Boolean).join(' ') || t(`type_${a.type}`)}
                     </AppText>
-                    {a.location ? (
+                    {next && next.days <= 60 && a.status !== 'wishlist' ? (
+                      <AppText variant="caption" color={next.days <= 30 ? 'danger' : 'warning'} numberOfLines={1}>
+                        {`${t(`date_${next.kind}`)} · ${assetDateText(i18n, next.kind, next.days, next.date)}`}
+                      </AppText>
+                    ) : a.location ? (
                       <AppText variant="caption" color="muted" weight={400} numberOfLines={1}>
                         {a.location}
                       </AppText>

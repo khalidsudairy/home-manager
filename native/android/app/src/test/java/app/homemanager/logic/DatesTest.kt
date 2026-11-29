@@ -50,7 +50,7 @@ class DatesTest {
     @Test fun lengthOfService() {
         assertEquals(Dates.Service(4, 7), Dates.lengthOfService("2022-04-10", "2026-11-29"))
         // The day hasn't come round yet: one month less.
-        assertEquals(Dates.Service(0, 11), Dates.lengthOfService("2025-12-30", "2026-11-29"))
+        assertEquals(Dates.Service(0, 10), Dates.lengthOfService("2025-12-30", "2026-11-29"))
         assertEquals(Dates.Service(0, 0), Dates.lengthOfService("2026-12-01", "2026-11-29"))
     }
 }

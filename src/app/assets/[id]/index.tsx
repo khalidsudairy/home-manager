@@ -2,7 +2,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { DOCUMENT_ICON, expiryText, toneForDays } from '@/components/status';
+import { assetDateText, DOCUMENT_ICON, expiryText, toneForDays } from '@/components/status';
 import { KeyValue, PhotoTile } from '@/components/more-ui';
 import { AppText, Badge, Divider, IconTile, ListRow, MAX_CONTENT_WIDTH, Pad, PrimaryButton, Row, RoundButton, SecondaryButton, SectionHeader, StatStrip, TextField } from '@/components/ui';
 import { useLabels, useMyName, useRole } from '@/data/hooks';
@@ -126,7 +126,7 @@ export default function AssetDetail() {
                       left={<IconTile icon={d.kind === 'oil' ? 'droplet' : d.kind === 'warranty' ? 'shield' : 'car'} tone={toneForDays(d.days) === 'success' ? 'neutral' : toneForDays(d.days)} />}
                       title={t(`date_${d.kind}`)}
                       subtitle={date(d.date)}
-                      right={<Badge label={expiryText(i18n, d.days, d.date, d.kind === 'oil' ? 'contract' : 'document')} tone={toneForDays(d.days)} />}
+                      right={<Badge label={assetDateText(i18n, d.kind, d.days, d.date)} tone={toneForDays(d.days)} />}
                     />
                   ))}
                 </>
