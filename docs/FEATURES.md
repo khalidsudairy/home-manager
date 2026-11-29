@@ -1,0 +1,188 @@
+# Home Manager — Feature Plan
+
+Status: **planning, no code yet**. Last updated 29 Nov 2026.
+
+This is the source of truth for what the app does. When a decision changes, update this file in the same pull request.
+
+The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, istimara, Fahas, ZATCA e-invoice QR) appear throughout.
+
+---
+
+## Platforms
+
+- Web app first, then iPhone and Android apps.
+- **Proposed stack (not yet confirmed):** one codebase with Expo (React Native + Expo Router) for web, iOS and Android; Supabase for accounts, database and file storage; Vercel for web preview links on every pull request.
+
+---
+
+## Users, roles and properties
+
+### Roles
+
+| Role | Who | Can do |
+|---|---|---|
+| **Admin** | Any number of people the owner chooses (owner, wife, others) | Everything, including salaries, loans, documents and clearance letters |
+| **Staff** | Driver, cook, nanny, housekeeper, gardener, etc. | Only staff features: report low or used-up items, log shopping with receipts, add expenses they paid, tick off their daily tasks, report problems with assets. Never sees salaries, loans, documents or other people's data |
+
+### Properties
+
+- The household can have several properties, e.g. **Home** and **Farm**. Admins add them.
+- Every asset, expense, bill, maintenance job and inventory item belongs to one property.
+- Admins switch between one property or **All properties**. Charts can compare properties.
+- Each staff member **works at** one or more properties and only sees those properties' assets, tasks and inventory.
+- Each staff member has one **main property**, set by an Admin. All their employment costs (salary, raises, loans, benefits) count toward that property only.
+
+---
+
+## App-wide features
+
+### Appearance
+Airbnb-style look. Each person picks one of 8 accent colors and System, Light or Dark mode in **Settings › Appearance**; the choice is saved to their account. Coral is the default. Details in [DESIGN.md](DESIGN.md).
+
+### Languages
+- Arabic and English for everyone, with full right-to-left layout for Arabic.
+- Extra languages for staff (e.g. Urdu, Hindi, Tagalog, Bengali). Which ones: **to decide**.
+
+### Auto-correct (Arabic and English)
+- When someone saves free text, a small, low-cost Claude model (Haiku tier) fixes spelling in the background.
+- Applies to: inventory and shopping items, expense notes, task notes, problem reports, store names.
+- Never touches: people's names, ID / iqama / passport numbers, amounts, dates, the clearance letter.
+- Keeps the language the person wrote in. Never translates.
+- Matches text to existing records so there are no duplicates ("tomatos" → existing **Tomatoes** item; "panda supermarkt" → existing **Panda** store).
+- The original text is always kept. Admins can see "Corrected from: …" and undo.
+- Only those short text fields are sent to the AI, never salaries, documents or photos.
+- Expected cost: well under $1 a month for a busy household.
+
+### Document scanning (shared tool)
+Built once and reused by every feature that needs documents. Each feature keeps its own documents section (staff papers live in Household staff, car papers in Assets, and so on).
+- Scan with the phone camera: auto-crop, several pages per document.
+- Upload existing photos or PDFs (the only option on the web).
+- Name, type (built-in and custom types), tags, optional expiry date with reminder.
+- Search by name, type or linked person/asset.
+
+### Reminders and notifications
+Expiry dates, due bills, due maintenance, contract ends and custom reminders, by push notification (and email where useful).
+
+### Activity log
+Who added, changed or deleted what, and when. Admins only.
+
+---
+
+## 1. Household staff
+
+People who work for the household: driver, cook, nanny, housekeeper, gardener, security, other.
+
+- **Profiles:** name, photo, job type, nationality, phone, start date, status (working / left), properties they work at, main property.
+- **Length of service:** years and months employed, from start date to today or to their last day. Used by the clearance letter.
+- **Salary:** monthly salary in SAR; each month marked paid or unpaid, with payment date and method.
+- **Raises:** each raise with effective date and amount; chart of salary over the years.
+- **Deductions:** one-off deductions with a reason.
+- **Advances and loans:** amount, monthly installment taken from salary, remaining balance.
+- **Payment totals:** per month, per year and lifetime.
+- **Extra benefits:** plane tickets, medical insurance, medical bills, iqama fees and similar, with date and amount; counted in the person's total cost.
+- **Iqama (residence permit):** number, expiry date, renewal-fee history, reminders (default 60, 30 and 7 days before), plus custom reminders.
+- **Passport:** number, expiry date, reminders (default 90, 60 and 30 days before).
+- **Vacations and leave:** annual, sick, emergency and unpaid leave; days taken and remaining. Default annual allowance follows the Saudi domestic worker rules, editable per worker. Admins enter leave.
+- **Staff calendar:** month view of who is off when; warning when leaves overlap (e.g. "Driver and cook both off 12–15 Dec"). Iqama/passport expiries and contract ends also show.
+- **Contracts:** start and end dates, time left, extensions (each with its new end date), reminder before end, copy of the signed contract.
+- **Staff documents:** scan and store passports, iqamas, contracts, medical papers, etc., using the shared scanner. Admins only.
+- **Clearance letter (مخالصة نهائية):**
+  - Generated before a worker leaves: what was paid, what is still owed (salary, end-of-service amount, leave, return ticket, outstanding loans).
+  - Must follow Saudi Arabia's **Domestic Workers Regulation** (not the general Labor Law). Check the current rules before building it, and have the final template reviewed by someone who knows them.
+  - **Arabic and English side by side.**
+  - Both sides **sign on the phone screen**; the app saves the signed PDF to the worker's documents.
+
+---
+
+## 2. Expenses
+
+- **Who adds:** Admins and staff. Staff see only what they added.
+- **Manual entry:** amount, date, store, category, property, who paid, payment method (cash, mada, credit card, Apple Pay, bank transfer), note.
+- **Receipt scan:**
+  1. First read the **ZATCA e-invoice QR code** (store name, VAT number, date, total, VAT) when present.
+  2. Otherwise read the photo (OCR) for store, date and total.
+  3. The person checks the filled form and saves.
+- **Stores:** name, icon or logo, default category (e.g. Panda → Groceries). Scanned or typed stores link to an existing store automatically; new stores are added on the spot.
+- **Categories:** groceries, utilities, maintenance, fuel, household supplies, dining, and custom categories.
+- **House bills (Admins):** electricity, water, internet, mobile, gas, rent; due date, reminder, mark paid.
+- **Cash for staff:** give a worker an amount (e.g. 1,000 SAR); their logged receipts are deducted; shows balance and top-ups.
+- **Approval:** expenses added by staff wait for Admin approval before counting in totals.
+- **Budgets:** monthly limit per category; warnings at 80% and when exceeded.
+- **Duplicate check:** warn when the same receipt is logged twice (same QR, or same store, date and amount).
+- **Links:** an expense can link to an asset (fuel → car), a worker (medical bill → nanny, counted in their cost) or a room.
+- **Charts:**
+  - spending by category and by month;
+  - top stores with their icons;
+  - who spent what;
+  - per property;
+  - bill history (e.g. electricity by month to spot summer peaks or leaks);
+  - switch to include or exclude staff salaries.
+- **Export:** monthly report as Excel or PDF.
+
+---
+
+## 3. Assets
+
+Anything at a property worth tracking.
+
+**Types** (custom types allowed): vehicles; house systems (water pump, water heater, water tank, generator, solar panels, gate motor, CCTV); appliances (AC units, fridge, washing machine, oven); electronics; valuables; the property itself (deed, home insurance).
+
+**Every asset has:**
+- name, photos, property and location (e.g. roof, kitchen, garden);
+- brand, model, serial number;
+- purchase date, price, store (linked to Expenses);
+- warranty end date with reminder;
+- status: working, needs repair, broken, sold or disposed of;
+- documents (manual, receipt, warranty card) via the shared scanner;
+- timeline of purchase, services and repairs;
+- total cost of ownership (price + linked repairs, services, fuel);
+- estimated current value that goes down over time.
+
+**Vehicles also have:** plate number, VIN, istimara (registration) expiry, insurance company / policy / expiry, Fahas (vehicle inspection) expiry, all with reminders; mileage log; oil change due by km or months, whichever comes first; assigned driver (linked to Household staff); traffic fines and accidents.
+
+**House systems and appliances also have:** specs (e.g. pump horsepower, tank liters, AC BTU); service schedule (e.g. clean tank every 6 months) that creates jobs in Maintenance; spare parts (e.g. filter 20×25×1 in) that go on the shopping list when low.
+
+**Also:**
+- **Staff problem reports:** a worker picks an asset, describes the problem and adds a photo; it becomes a repair job for an Admin. Staff never see costs.
+- **QR stickers:** print a sticker per asset; scanning it opens that asset's page.
+
+---
+
+## 4. Maintenance and repairs
+
+- Recurring jobs per asset or property (AC service, water tank cleaning, pest control) with due dates and reminders.
+- One-off repairs, including those created from staff problem reports.
+- Assigned service provider, cost (linked to Expenses), photos, notes.
+- Full history per asset and per property.
+
+## 5. Service providers
+
+- Contacts: name, company, trade (plumber, electrician, AC, pest control…), phone, rating, notes.
+- Jobs history and total spent per provider.
+
+## 6. Staff daily tasks
+
+- Checklists per worker, daily or weekly (e.g. cook's menu, driver's school runs).
+- Staff tick tasks off in the app; Admins see what was done.
+
+## 7. Inventory and shopping
+
+- Stock levels per property.
+- Staff report items running low or used up.
+- Shopping list built from low items and asset spare parts.
+- Purchases are logged through Expenses with receipts.
+- More detail to be decided when we reach this feature.
+
+---
+
+## Later ideas (not in the first version)
+
+- Staff request leave in the app; an Admin approves.
+- Each worker can see their own payslip (undecided).
+
+## Open questions
+
+- Confirm the tech stack.
+- Which extra languages staff need.
+- Arabic font to pair with Figtree.
+- Which feature to build first.
