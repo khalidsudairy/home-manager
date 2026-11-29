@@ -25,7 +25,7 @@ import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.Kitchen
 import androidx.compose.material.icons.outlined.LocalGasStation
 import androidx.compose.material.icons.outlined.LocalHospital
-import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Receipt
 import androidx.compose.material.icons.outlined.Repeat
@@ -96,7 +96,7 @@ fun documentIcon(type: DocumentType): ImageVector = when (type) {
     DocumentType.medical -> Icons.Outlined.HealthAndSafety
     DocumentType.receipt -> Icons.Outlined.Receipt
     DocumentType.warranty -> Icons.Outlined.Verified
-    DocumentType.manual -> Icons.Outlined.MenuBook
+    DocumentType.manual -> Icons.AutoMirrored.Outlined.MenuBook
     DocumentType.drawing -> Icons.Outlined.Draw
     DocumentType.contract, DocumentType.registration, DocumentType.insurance, DocumentType.other -> Icons.Outlined.Description
 }

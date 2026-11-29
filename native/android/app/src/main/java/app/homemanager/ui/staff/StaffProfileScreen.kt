@@ -171,9 +171,10 @@ private fun FloatButton(icon: androidx.compose.ui.graphics.vector.ImageVector, l
 private fun Header(staff: Staff, today: String) {
     val fmt = LocalFmt.current
     val data = rememberStoreState().data
-    val places = staff.propertyIds.joinToString(" · ") { id ->
-        val name = propertyNameById(data.properties, id)
-        if (id == staff.mainPropertyId && staff.propertyIds.size > 1) "$name (${stringResource(R.string.mainTag)})" else name
+    val mainTag = stringResource(R.string.mainTag)
+    val names = staff.propertyIds.map { id -> id to propertyNameById(data.properties, id) }
+    val places = names.joinToString(" · ") { (id, name) ->
+        if (id == staff.mainPropertyId && staff.propertyIds.size > 1) "$name ($mainTag)" else name
     }
     val serviceEnd = if (staff.status == StaffStatus.left && staff.endDate != null) staff.endDate else today
     Column(

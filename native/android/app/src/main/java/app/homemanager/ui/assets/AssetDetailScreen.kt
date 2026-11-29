@@ -52,6 +52,21 @@ fun AssetDetailScreen(assetId: String) {
     val jobs = data.jobs.filter { it.assetId == asset.id }
     val expenses = data.expenses.filter { it.links?.assetId == asset.id && ExpenseLogic.counts(it) }
 
+    val km = stringResource(R.string.kmValue, "%s")
+    val v0 = asset.vehicle
+    val vehicleLines = if (v0 == null) {
+        emptyList()
+    } else {
+        listOfNotNull(
+            v0.plate?.let { R.string.plate to it },
+            v0.vin?.let { R.string.vin to it },
+            AssetLogic.latestKm(asset)?.let { R.string.mileage to km.replace("%s", fmt.number(it)) },
+            v0.insuranceCompany?.let { R.string.insuranceCompany to it },
+            v0.driverStaffId?.let { id -> data.staff.firstOrNull { it.id == id }?.let { R.string.driver to it.name } },
+            v0.lastOil?.let { R.string.lastOilChange to "${fmt.date(it.date)} · ${km.replace("%s", fmt.number(it.km))}" },
+        )
+    }
+
     ListScreen(
         title = asset.name,
         onBack = { nav.back() },
@@ -117,15 +132,7 @@ fun AssetDetailScreen(assetId: String) {
         val vehicle = asset.vehicle
         if (vehicle != null) {
             item { SectionHeader(stringResource(R.string.vehicleSection)) }
-            val lines = listOfNotNull(
-                vehicle.plate?.let { R.string.plate to it },
-                vehicle.vin?.let { R.string.vin to it },
-                AssetLogic.latestKm(asset)?.let { R.string.mileage to stringResource(R.string.kmValue, fmt.number(it)) },
-                vehicle.insuranceCompany?.let { R.string.insuranceCompany to it },
-                vehicle.driverStaffId?.let { id -> data.staff.firstOrNull { it.id == id }?.let { R.string.driver to it.name } },
-                vehicle.lastOil?.let { R.string.lastOilChange to "${fmt.date(it.date)} · ${stringResource(R.string.kmValue, fmt.number(it.km))}" },
-            )
-            items(lines.size) { i -> DetailLine(stringResource(lines[i].first), lines[i].second, divider = i > 0) }
+            items(vehicleLines.size) { i -> DetailLine(stringResource(vehicleLines[i].first), vehicleLines[i].second, divider = i > 0) }
             val oilKm = vehicle.oilEveryKm
             val oilMonths = vehicle.oilEveryMonths
             if (oilKm != null && oilMonths != null) {

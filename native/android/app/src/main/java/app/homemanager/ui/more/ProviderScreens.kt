@@ -79,6 +79,12 @@ fun ProviderDetailScreen(providerId: String) {
     }
     val jobs = data.jobs.filter { it.providerId == p.id }
     val logs = data.jobLogs.filter { it.providerId == p.id }
+    val lines = listOfNotNull(
+        p.company?.let { stringResource(R.string.company) to it },
+        p.phone?.let { stringResource(R.string.phone) to it },
+        stars(p.rating)?.let { stringResource(R.string.rating) to it },
+        p.notes?.let { stringResource(R.string.notes) to it },
+    )
     ListScreen(
         title = p.name,
         onBack = { nav.back() },
@@ -94,12 +100,6 @@ fun ProviderDetailScreen(providerId: String) {
                 modifier = Modifier.padding(vertical = Space.md),
             )
         }
-        val lines = listOfNotNull(
-            p.company?.let { stringResource(R.string.company) to it },
-            p.phone?.let { stringResource(R.string.phone) to it },
-            stars(p.rating)?.let { stringResource(R.string.rating) to it },
-            p.notes?.let { stringResource(R.string.notes) to it },
-        )
         items(lines.size) { i -> DetailLine(lines[i].first, lines[i].second, i > 0) }
         val phone = p.phone
         if (phone != null) {

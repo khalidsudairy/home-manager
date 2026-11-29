@@ -57,4 +57,10 @@ EXTRA = {
     "oilEvery": ("Every {km} km or {months} months", "كل {km} كم أو {months} أشهر"),
     "everyNMonths": ("Every {n} months", "كل {n} أشهر"),
     "switchLocation": ("Switch location", "تبديل الموقع"),
+    "noInventory": ("No stock items yet.", "لا توجد أصناف في المخزون بعد."),
+    "addedToList_one": ("1 item added to the shopping list", "أُضيف صنف واحد إلى قائمة التسوق"),
+    "addedToList_two": ("2 items added to the shopping list", "أُضيف صنفان إلى قائمة التسوق"),
+    "addedToList_few": ("{n} items added to the shopping list", "أُضيفت {n} أصناف إلى قائمة التسوق"),
+    "addedToList_many": ("{n} items added to the shopping list", "أُضيف {n} صنفًا إلى قائمة التسوق"),
+    "addedToList_other": ("{n} items added to the shopping list", "أُضيف {n} صنف إلى قائمة التسوق"),
 }

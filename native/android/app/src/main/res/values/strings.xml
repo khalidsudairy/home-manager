@@ -36,6 +36,7 @@
     <string name="addLine">Add line</string>
     <string name="addLowToList">Add low items to the list</string>
     <string name="addPart">Add part</string>
+    <string name="addPhotos">Add photos</string>
     <string name="addProject">Add project</string>
     <string name="addProperty">Add property</string>
     <string name="addProvider">Add provider</string>
@@ -90,6 +91,7 @@
     <string name="astatus_sold">Sold</string>
     <string name="astatus_wishlist">On wishlist</string>
     <string name="astatus_working">Working</string>
+    <string name="attachFile">Attach photo or PDF</string>
     <string name="authError">Couldn\'t sign in: %1$s</string>
     <string name="autocorrectNote">Spelling is checked automatically. You can see the original text.</string>
     <string name="average">Average</string>
@@ -99,6 +101,7 @@
     <string name="benefit_insurance">Medical insurance</string>
     <string name="benefit_iqama">Iqama renewal</string>
     <string name="benefit_medical">Medical bill</string>
+    <string name="benefit_other">Other</string>
     <string name="benefit_ticket">Plane ticket</string>
     <string name="benefit_visa">Exit/re-entry visa</string>
     <string name="benefitsTotal">Extra benefits so far</string>
@@ -107,6 +110,7 @@
     <string name="bill_gas">Gas</string>
     <string name="bill_internet">Internet</string>
     <string name="bill_mobile">Mobile</string>
+    <string name="bill_other">Other</string>
     <string name="bill_rent">Rent</string>
     <string name="bill_water">Water</string>
     <string name="billsDue">Due soon</string>
@@ -131,6 +135,7 @@
     <string name="cash_topup">Cash given</string>
     <string name="category">Category</string>
     <string name="changeFrom">%1$s from %2$s</string>
+    <string name="changePhoto">Change photo</string>
     <string name="checkEmail">Check your email to confirm the account, then sign in.</string>
     <string name="chooseFile">Choose a photo or PDF</string>
     <string name="choosePdf">Choose a PDF</string>
@@ -193,6 +198,7 @@
     <string name="countHint">Tap − or + to match what you see. Anything at its low level goes on the shopping list.</string>
     <string name="countStock">Count stock now</string>
     <string name="countTitle">Stock check</string>
+    <string name="cover">Cover</string>
     <string name="createAccount">Create account</string>
     <string name="createLogin">Create login</string>
     <string name="cycle">Billing</string>
@@ -216,11 +222,13 @@
     <string name="doc_iqama">Iqama</string>
     <string name="doc_manual">Manual</string>
     <string name="doc_medical">Medical</string>
+    <string name="doc_other">Other</string>
     <string name="doc_passport">Passport</string>
     <string name="doc_receipt">Receipt</string>
     <string name="doc_registration">Registration</string>
     <string name="doc_warranty">Warranty card</string>
     <string name="documentName">Name</string>
+    <string name="documentTitle">Document</string>
     <string name="documentType">Type</string>
     <string name="documents">Documents</string>
     <string name="done">Done</string>
@@ -265,8 +273,10 @@
     <string name="fahasExpiry">Fahas expiry</string>
     <string name="file">File</string>
     <string name="fileChosen">Chosen: %1$s</string>
-    <string name="fileNote">In this preview only the file name is saved. Camera scanning comes with the phone app.</string>
+    <string name="fileNote">With your account connected, files are stored privately on your server. In sample-data mode they stay on this device.</string>
     <string name="fileNoteAndroid">The file is saved on this phone. With a connected account it is also uploaded to your household\'s private storage.</string>
+    <string name="fileSize">%1$s KB</string>
+    <string name="fileTooLarge">This file is too big for sample-data mode (2 MB). Connect your account to store larger files.</string>
     <string name="finesAccidents">Fines and accidents</string>
     <string name="finishCount">Finish check</string>
     <string name="firstDeduction">First deduction</string>
@@ -318,6 +328,7 @@
     <string name="kind_apartment">Apartment</string>
     <string name="kind_farm">Farm</string>
     <string name="kind_home">Home</string>
+    <string name="kind_other">Other</string>
     <string name="kind_recurring">Recurring</string>
     <string name="kind_repair">Repair</string>
     <string name="kind_restHouse">Rest house</string>
@@ -412,10 +423,13 @@
     <string name="noDeductions">No deductions.</string>
     <string name="noDocuments">No documents yet.</string>
     <string name="noExpenses">No expenses this month.</string>
+    <string name="noFileAttached">No file attached.</string>
     <string name="noHistory">No history yet.</string>
+    <string name="noInventory">No stock items yet.</string>
     <string name="noJobs">Nothing due.</string>
     <string name="noLeave">No leave recorded.</string>
     <string name="noLoans">No loans or advances.</string>
+    <string name="noPhotos">No photos yet. Add one so everyone knows which item this is.</string>
     <string name="noProjects">No projects yet.</string>
     <string name="noProviders">No providers yet.</string>
     <string name="noReports">No problem reports.</string>
@@ -473,6 +487,7 @@
     <string name="perMonthTotal">%1$s a month in total</string>
     <string name="phone">Phone</string>
     <string name="photoReadNote">Reading receipts that have no QR code uses the AI service. It turns on once the server and the API key are connected.</string>
+    <string name="photos">Photos</string>
     <string name="pickAtLeastOne">Pick at least one property</string>
     <string name="pickMonth">Pick a month</string>
     <string name="pinInvalid">Use exactly 6 digits</string>
@@ -480,6 +495,7 @@
     <string name="pkind_facelift">Facelift</string>
     <string name="pkind_interior">Interior design</string>
     <string name="pkind_landscape">Landscaping</string>
+    <string name="pkind_other">Other</string>
     <string name="pkind_renovation">Renovation</string>
     <string name="pkind_roof">Roof</string>
     <string name="plate">Plate</string>
@@ -494,6 +510,7 @@
     <string name="printPdf">Print or save as PDF</string>
     <string name="problemDescription">What\'s wrong?</string>
     <string name="productLink">Link</string>
+    <string name="profilePhoto">Profile photo</string>
     <string name="profileTitle">Profile</string>
     <string name="project">Project</string>
     <string name="projectName">Name</string>
@@ -529,6 +546,7 @@
     <string name="recent">Recent</string>
     <string name="reject">Reject</string>
     <string name="removeLogin">Remove login</string>
+    <string name="removePhoto">Remove photo</string>
     <string name="renewsOn">Renews %1$s</string>
     <string name="repeatLabel">Repeat</string>
     <string name="repeat_daily">Every day</string>
@@ -554,6 +572,7 @@
     <string name="role_gardener">Gardener</string>
     <string name="role_housekeeper">Housekeeper</string>
     <string name="role_nanny">Nanny</string>
+    <string name="role_other">Other</string>
     <string name="role_security">Security guard</string>
     <string name="salariesLabel">Staff salaries</string>
     <string name="salariesPaid">Salaries paid</string>
@@ -617,6 +636,7 @@
     <string name="serial">Serial number</string>
     <string name="serverNotConfigured">The server isn\'t connected in this build yet. See docs/SUPABASE_SETUP.md.</string>
     <string name="serviceLength">%1$s of service</string>
+    <string name="setCover">Make cover</string>
     <string name="settingsTitle">Settings</string>
     <string name="setupHousehold">Set up your household</string>
     <string name="setupHouseholdBody">Name your household to start, or join one with an invite code.</string>
@@ -680,6 +700,7 @@
     <string name="tabProfile">Profile</string>
     <string name="tabShopping">Shopping</string>
     <string name="tabStaff">Staff</string>
+    <string name="takePhoto">Take photo</string>
     <string name="takenFrom">Taken from</string>
     <string name="takenThisYear">Taken in %1$s</string>
     <string name="taskTitle">Task</string>
@@ -700,12 +721,14 @@
     <string name="trade_electrician">Electrician</string>
     <string name="trade_landscaping">Landscaping</string>
     <string name="trade_mechanic">Mechanic</string>
+    <string name="trade_other">Other</string>
     <string name="trade_painter">Painter</string>
     <string name="trade_pest">Pest control</string>
     <string name="trade_plumber">Plumber</string>
     <string name="tryExample">Try a sample receipt</string>
     <string name="type_appliance">Appliances</string>
     <string name="type_electronics">Electronics</string>
+    <string name="type_other">Other</string>
     <string name="type_property">Property</string>
     <string name="type_smartDevice">Smart devices</string>
     <string name="type_system">House systems</string>
@@ -717,7 +740,7 @@
     <string name="unreadableRecords">Some records come from a newer version of the app. Update the app to see them.</string>
     <string name="unusualBill">Much higher than usual. Check for a leak or a fault.</string>
     <string name="upcomingLeave">Upcoming leave</string>
-    <string name="uploadFailed">Saved. The file couldn\'t be uploaded yet, so it stays on this phone for now.</string>
+    <string name="uploadFailed">Couldn\'t upload: %1$s</string>
     <string name="useSampleData">Try it with sample data</string>
     <string name="useThis">Use these details</string>
     <string name="username">Username</string>
@@ -742,22 +765,17 @@
     <string name="yearly">Yearly</string>
     <string name="you">You</string>
     <string name="yourName">Your name</string>
+    <plurals name="addedToList">
+        <item quantity="one">1 item added to the shopping list</item>
+        <item quantity="other">%1$s items added to the shopping list</item>
+    </plurals>
     <plurals name="alertLowStock">
         <item quantity="one">1 item running low</item>
         <item quantity="other">%1$s items running low</item>
     </plurals>
-    <plurals name="benefit">
-        <item quantity="other">Other</item>
-    </plurals>
-    <plurals name="bill">
-        <item quantity="other">Other</item>
-    </plurals>
     <plurals name="days">
         <item quantity="one">1 day</item>
         <item quantity="other">%1$s days</item>
-    </plurals>
-    <plurals name="doc">
-        <item quantity="other">Other</item>
     </plurals>
     <plurals name="dueInDays">
         <item quantity="one">Due tomorrow</item>
@@ -787,9 +805,6 @@
         <item quantity="one">an hour</item>
         <item quantity="other">%1$s hours</item>
     </plurals>
-    <plurals name="kind">
-        <item quantity="other">Other</item>
-    </plurals>
     <plurals name="minutes">
         <item quantity="one">a minute</item>
         <item quantity="other">%1$s minutes</item>
@@ -810,25 +825,13 @@
         <item quantity="one">1 change waiting to sync</item>
         <item quantity="other">%1$s changes waiting to sync</item>
     </plurals>
-    <plurals name="pkind">
-        <item quantity="other">Other</item>
-    </plurals>
     <plurals name="reportsWaiting">
         <item quantity="one">1 new problem report</item>
         <item quantity="other">%1$s new problem reports</item>
     </plurals>
-    <plurals name="role">
-        <item quantity="other">Other</item>
-    </plurals>
     <plurals name="staffAtProperty">
         <item quantity="one">1 staff member</item>
         <item quantity="other">%1$s staff members</item>
-    </plurals>
-    <plurals name="trade">
-        <item quantity="other">Other</item>
-    </plurals>
-    <plurals name="type">
-        <item quantity="other">Other</item>
     </plurals>
     <plurals name="years">
         <item quantity="one">1 year</item>

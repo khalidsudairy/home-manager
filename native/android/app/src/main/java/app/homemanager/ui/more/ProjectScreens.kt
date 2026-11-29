@@ -104,6 +104,13 @@ fun ProjectDetailScreen(projectId: String) {
     }
     val expenses = data.expenses.filter { it.links?.projectId == p.id }.sortedByDescending { it.date }
     val spent = ProjectLogic.spent(p, data.expenses)
+    val lines = listOfNotNull(
+        stringResource(R.string.property) to propertyNameById(data.properties, p.propertyId),
+        stringResource(R.string.assetType) to stringResource(projectKindLabel(p.kind)),
+        p.start?.let { stringResource(R.string.fromLabel) to fmt.date(it) },
+        p.end?.let { stringResource(R.string.endDate) to fmt.date(it) },
+        p.notes?.let { stringResource(R.string.notes) to it },
+    )
     ListScreen(
         title = p.name,
         onBack = { nav.back() },
@@ -119,13 +126,6 @@ fun ProjectDetailScreen(projectId: String) {
                 modifier = Modifier.padding(vertical = Space.md),
             )
         }
-        val lines = listOfNotNull(
-            stringResource(R.string.property) to propertyNameById(data.properties, p.propertyId),
-            stringResource(R.string.assetType) to stringResource(projectKindLabel(p.kind)),
-            p.start?.let { stringResource(R.string.fromLabel) to fmt.date(it) },
-            p.end?.let { stringResource(R.string.endDate) to fmt.date(it) },
-            p.notes?.let { stringResource(R.string.notes) to it },
-        )
         items(lines.size) { i -> DetailLine(lines[i].first, lines[i].second, i > 0) }
 
         item { SectionHeader(stringResource(R.string.quotes), action = stringResource(R.string.addQuote), onAction = { addingQuote = true }) }

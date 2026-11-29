@@ -36,6 +36,7 @@
     <string name="addLine">إضافة بند</string>
     <string name="addLowToList">أضف الأصناف المنخفضة للقائمة</string>
     <string name="addPart">إضافة قطعة</string>
+    <string name="addPhotos">إضافة صور</string>
     <string name="addProject">إضافة مشروع</string>
     <string name="addProperty">إضافة موقع</string>
     <string name="addProvider">إضافة مقدم خدمة</string>
@@ -90,6 +91,7 @@
     <string name="astatus_sold">مُباع</string>
     <string name="astatus_wishlist">في قائمة الرغبات</string>
     <string name="astatus_working">يعمل</string>
+    <string name="attachFile">إرفاق صورة أو PDF</string>
     <string name="authError">تعذّر تسجيل الدخول: %1$s</string>
     <string name="autocorrectNote">يتم تصحيح الإملاء تلقائيًا، ويمكنك رؤية النص الأصلي.</string>
     <string name="average">المتوسط</string>
@@ -99,6 +101,7 @@
     <string name="benefit_insurance">تأمين طبي</string>
     <string name="benefit_iqama">تجديد الإقامة</string>
     <string name="benefit_medical">فاتورة علاج</string>
+    <string name="benefit_other">أخرى</string>
     <string name="benefit_ticket">تذكرة طيران</string>
     <string name="benefit_visa">تأشيرة خروج وعودة</string>
     <string name="benefitsTotal">المزايا الإضافية حتى الآن</string>
@@ -107,6 +110,7 @@
     <string name="bill_gas">الغاز</string>
     <string name="bill_internet">الإنترنت</string>
     <string name="bill_mobile">الجوال</string>
+    <string name="bill_other">أخرى</string>
     <string name="bill_rent">الإيجار</string>
     <string name="bill_water">المياه</string>
     <string name="billsDue">مستحقة قريبًا</string>
@@ -131,6 +135,7 @@
     <string name="cash_topup">عهدة مسلّمة</string>
     <string name="category">الفئة</string>
     <string name="changeFrom">%1$s عن %2$s</string>
+    <string name="changePhoto">تغيير الصورة</string>
     <string name="checkEmail">تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.</string>
     <string name="chooseFile">اختر صورة أو ملف PDF</string>
     <string name="choosePdf">اختيار ملف PDF</string>
@@ -193,6 +198,7 @@
     <string name="countHint">اضغط − أو + لتطابق ما تراه. أي صنف يصل لحده الأدنى يُضاف لقائمة المشتريات.</string>
     <string name="countStock">جرد المخزون الآن</string>
     <string name="countTitle">جرد المخزون</string>
+    <string name="cover">الغلاف</string>
     <string name="createAccount">إنشاء حساب</string>
     <string name="createLogin">إنشاء دخول</string>
     <string name="cycle">الدورة</string>
@@ -216,11 +222,13 @@
     <string name="doc_iqama">إقامة</string>
     <string name="doc_manual">دليل الاستخدام</string>
     <string name="doc_medical">طبي</string>
+    <string name="doc_other">أخرى</string>
     <string name="doc_passport">جواز سفر</string>
     <string name="doc_receipt">إيصال</string>
     <string name="doc_registration">الاستمارة</string>
     <string name="doc_warranty">بطاقة الضمان</string>
     <string name="documentName">الاسم</string>
+    <string name="documentTitle">مستند</string>
     <string name="documentType">النوع</string>
     <string name="documents">المستندات</string>
     <string name="done">تم</string>
@@ -265,8 +273,10 @@
     <string name="fahasExpiry">انتهاء الفحص الدوري</string>
     <string name="file">الملف</string>
     <string name="fileChosen">تم اختيار: %1$s</string>
-    <string name="fileNote">في هذه النسخة التجريبية يُحفظ اسم الملف فقط. المسح بالكاميرا يأتي مع تطبيق الجوال.</string>
+    <string name="fileNote">عند ربط حسابك تُحفظ الملفات بشكل خاص على الخادم. في وضع البيانات التجريبية تبقى على هذا الجهاز.</string>
     <string name="fileNoteAndroid">يُحفظ الملف على هذا الجوال، ومع الحساب المتصل يُرفع أيضًا إلى مساحة منزلك الخاصة.</string>
+    <string name="fileSize">%1$s كيلوبايت</string>
+    <string name="fileTooLarge">هذا الملف كبير جدًا لوضع البيانات التجريبية (2 ميجابايت). اربط حسابك لحفظ الملفات الأكبر.</string>
     <string name="finesAccidents">المخالفات والحوادث</string>
     <string name="finishCount">إنهاء الجرد</string>
     <string name="firstDeduction">أول خصم</string>
@@ -318,6 +328,7 @@
     <string name="kind_apartment">شقة</string>
     <string name="kind_farm">المزرعة</string>
     <string name="kind_home">المنزل</string>
+    <string name="kind_other">أخرى</string>
     <string name="kind_recurring">دورية</string>
     <string name="kind_repair">إصلاح</string>
     <string name="kind_restHouse">استراحة</string>
@@ -412,10 +423,13 @@
     <string name="noDeductions">لا توجد خصومات.</string>
     <string name="noDocuments">لا توجد مستندات بعد.</string>
     <string name="noExpenses">لا توجد مصاريف هذا الشهر.</string>
+    <string name="noFileAttached">لا يوجد ملف مرفق.</string>
     <string name="noHistory">لا يوجد سجل بعد.</string>
+    <string name="noInventory">لا توجد أصناف في المخزون بعد.</string>
     <string name="noJobs">لا شيء مستحق.</string>
     <string name="noLeave">لا توجد إجازات مسجلة.</string>
     <string name="noLoans">لا توجد سلف.</string>
+    <string name="noPhotos">لا توجد صور بعد. أضف صورة ليعرف الجميع أي غرض هذا.</string>
     <string name="noProjects">لا توجد مشاريع بعد.</string>
     <string name="noProviders">لا يوجد مقدمو خدمات بعد.</string>
     <string name="noReports">لا توجد بلاغات.</string>
@@ -473,6 +487,7 @@
     <string name="perMonthTotal">%1$s شهريًا إجمالًا</string>
     <string name="phone">الجوال</string>
     <string name="photoReadNote">قراءة الإيصالات التي لا تحمل رمزًا تستخدم خدمة الذكاء الاصطناعي، وتعمل بعد ربط الخادم ومفتاح الخدمة.</string>
+    <string name="photos">الصور</string>
     <string name="pickAtLeastOne">اختر موقعًا واحدًا على الأقل</string>
     <string name="pickMonth">اختر شهرًا</string>
     <string name="pinInvalid">استخدم 6 أرقام بالضبط</string>
@@ -480,6 +495,7 @@
     <string name="pkind_facelift">تجديد الواجهة</string>
     <string name="pkind_interior">التصميم الداخلي</string>
     <string name="pkind_landscape">تنسيق الحدائق</string>
+    <string name="pkind_other">أخرى</string>
     <string name="pkind_renovation">ترميم</string>
     <string name="pkind_roof">السطح</string>
     <string name="plate">اللوحة</string>
@@ -494,6 +510,7 @@
     <string name="printPdf">طباعة أو حفظ PDF</string>
     <string name="problemDescription">ما المشكلة؟</string>
     <string name="productLink">الرابط</string>
+    <string name="profilePhoto">الصورة الشخصية</string>
     <string name="profileTitle">حسابي</string>
     <string name="project">مشروع</string>
     <string name="projectName">الاسم</string>
@@ -529,6 +546,7 @@
     <string name="recent">الأحدث</string>
     <string name="reject">رفض</string>
     <string name="removeLogin">حذف الدخول</string>
+    <string name="removePhoto">حذف الصورة</string>
     <string name="renewsOn">يتجدد %1$s</string>
     <string name="repeatLabel">التكرار</string>
     <string name="repeat_daily">يوميًا</string>
@@ -554,6 +572,7 @@
     <string name="role_gardener">مزارع حديقة</string>
     <string name="role_housekeeper">عاملة منزلية</string>
     <string name="role_nanny">مربية</string>
+    <string name="role_other">أخرى</string>
     <string name="role_security">حارس</string>
     <string name="salariesLabel">رواتب العمالة</string>
     <string name="salariesPaid">الرواتب المدفوعة</string>
@@ -617,6 +636,7 @@
     <string name="serial">الرقم التسلسلي</string>
     <string name="serverNotConfigured">الخادم غير مربوط في هذه النسخة بعد. راجع docs/SUPABASE_SETUP.md.</string>
     <string name="serviceLength">%1$s في الخدمة</string>
+    <string name="setCover">اجعلها الغلاف</string>
     <string name="settingsTitle">الإعدادات</string>
     <string name="setupHousehold">إعداد منزلك</string>
     <string name="setupHouseholdBody">سمِّ منزلك للبدء، أو انضم إلى منزل برمز دعوة.</string>
@@ -680,6 +700,7 @@
     <string name="tabProfile">حسابي</string>
     <string name="tabShopping">المشتريات</string>
     <string name="tabStaff">العمالة</string>
+    <string name="takePhoto">التقاط صورة</string>
     <string name="takenFrom">يُخصم من راتب</string>
     <string name="takenThisYear">المأخوذ في %1$s</string>
     <string name="taskTitle">المهمة</string>
@@ -700,12 +721,14 @@
     <string name="trade_electrician">كهربائي</string>
     <string name="trade_landscaping">تنسيق حدائق</string>
     <string name="trade_mechanic">ميكانيكي</string>
+    <string name="trade_other">أخرى</string>
     <string name="trade_painter">دهان</string>
     <string name="trade_pest">مكافحة حشرات</string>
     <string name="trade_plumber">سباك</string>
     <string name="tryExample">جرّب إيصالًا نموذجيًا</string>
     <string name="type_appliance">الأجهزة</string>
     <string name="type_electronics">الإلكترونيات</string>
+    <string name="type_other">أخرى</string>
     <string name="type_property">العقار</string>
     <string name="type_smartDevice">الأجهزة الذكية</string>
     <string name="type_system">أنظمة المنزل</string>
@@ -717,7 +740,7 @@
     <string name="unreadableRecords">بعض السجلات من إصدار أحدث من التطبيق. حدّث التطبيق لرؤيتها.</string>
     <string name="unusualBill">أعلى بكثير من المعتاد. تحقق من وجود تسرب أو عطل.</string>
     <string name="upcomingLeave">الإجازات القادمة</string>
-    <string name="uploadFailed">تم الحفظ. تعذّر رفع الملف الآن، فبقي على هذا الجوال مؤقتًا.</string>
+    <string name="uploadFailed">تعذّر الرفع: %1$s</string>
     <string name="useSampleData">جرّبه ببيانات تجريبية</string>
     <string name="useThis">استخدم هذه البيانات</string>
     <string name="username">اسم المستخدم</string>
@@ -742,6 +765,13 @@
     <string name="yearly">سنوي</string>
     <string name="you">أنت</string>
     <string name="yourName">اسمك</string>
+    <plurals name="addedToList">
+        <item quantity="one">أُضيف صنف واحد إلى قائمة التسوق</item>
+        <item quantity="two">أُضيف صنفان إلى قائمة التسوق</item>
+        <item quantity="few">أُضيفت %1$s أصناف إلى قائمة التسوق</item>
+        <item quantity="many">أُضيف %1$s صنفًا إلى قائمة التسوق</item>
+        <item quantity="other">أُضيف %1$s صنف إلى قائمة التسوق</item>
+    </plurals>
     <plurals name="alertLowStock">
         <item quantity="one">صنف واحد على وشك النفاد</item>
         <item quantity="two">صنفان على وشك النفاد</item>
@@ -749,21 +779,12 @@
         <item quantity="many">%1$s صنفًا على وشك النفاد</item>
         <item quantity="other">%1$s صنف على وشك النفاد</item>
     </plurals>
-    <plurals name="benefit">
-        <item quantity="other">أخرى</item>
-    </plurals>
-    <plurals name="bill">
-        <item quantity="other">أخرى</item>
-    </plurals>
     <plurals name="days">
         <item quantity="one">يوم واحد</item>
         <item quantity="two">يومان</item>
         <item quantity="few">%1$s أيام</item>
         <item quantity="many">%1$s يومًا</item>
         <item quantity="other">%1$s يوم</item>
-    </plurals>
-    <plurals name="doc">
-        <item quantity="other">أخرى</item>
     </plurals>
     <plurals name="dueInDays">
         <item quantity="one">مستحقة غدًا</item>
@@ -814,9 +835,6 @@
         <item quantity="many">%1$s ساعة</item>
         <item quantity="other">%1$s ساعة</item>
     </plurals>
-    <plurals name="kind">
-        <item quantity="other">أخرى</item>
-    </plurals>
     <plurals name="minutes">
         <item quantity="one">دقيقة</item>
         <item quantity="two">دقيقتين</item>
@@ -852,9 +870,6 @@
         <item quantity="many">%1$s تغييرًا بانتظار المزامنة</item>
         <item quantity="other">%1$s تغيير بانتظار المزامنة</item>
     </plurals>
-    <plurals name="pkind">
-        <item quantity="other">أخرى</item>
-    </plurals>
     <plurals name="reportsWaiting">
         <item quantity="one">بلاغ عطل جديد</item>
         <item quantity="two">بلاغا عطل جديدان</item>
@@ -862,21 +877,12 @@
         <item quantity="many">%1$s بلاغًا جديدًا</item>
         <item quantity="other">%1$s بلاغ جديد</item>
     </plurals>
-    <plurals name="role">
-        <item quantity="other">أخرى</item>
-    </plurals>
     <plurals name="staffAtProperty">
         <item quantity="one">عامل واحد</item>
         <item quantity="two">عاملان</item>
         <item quantity="few">%1$s عمال</item>
         <item quantity="many">%1$s عاملًا</item>
         <item quantity="other">%1$s عامل</item>
-    </plurals>
-    <plurals name="trade">
-        <item quantity="other">أخرى</item>
-    </plurals>
-    <plurals name="type">
-        <item quantity="other">أخرى</item>
     </plurals>
     <plurals name="years">
         <item quantity="one">سنة</item>

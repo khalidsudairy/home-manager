@@ -154,6 +154,16 @@ fun JobDetailScreen(jobId: String) {
     val provider = data.providers.firstOrNull { it.id == job.providerId }
     val logs = data.jobLogs.filter { it.jobId == job.id }.sortedByDescending { it.date }
 
+    val lines = listOfNotNull(
+        stringResource(R.string.jobKind) to stringResource(jobKindLabel(job.kind)),
+        stringResource(R.string.status) to stringResource(jobStatusLabel(job.status)),
+        stringResource(R.string.property) to propertyNameById(data.properties, job.propertyId),
+        data.assets.firstOrNull { it.id == job.assetId }?.let { stringResource(R.string.asset) to it.name },
+        job.everyMonths?.let { stringResource(R.string.everyMonths) to stringResource(R.string.everyNMonths, fmt.number(it)) },
+        job.nextDue?.let { stringResource(R.string.nextDue) to fmt.date(it) },
+        provider?.let { stringResource(R.string.providerLabel) to it.name },
+        job.notes?.let { stringResource(R.string.notes) to it },
+    )
     ListScreen(
         title = job.title,
         onBack = { nav.back() },
@@ -169,16 +179,6 @@ fun JobDetailScreen(jobId: String) {
             }
         },
     ) {
-        val lines = listOfNotNull(
-            stringResource(R.string.jobKind) to stringResource(jobKindLabel(job.kind)),
-            stringResource(R.string.status) to stringResource(jobStatusLabel(job.status)),
-            stringResource(R.string.property) to propertyNameById(data.properties, job.propertyId),
-            data.assets.firstOrNull { it.id == job.assetId }?.let { stringResource(R.string.asset) to it.name },
-            job.everyMonths?.let { stringResource(R.string.everyMonths) to stringResource(R.string.everyNMonths, fmt.number(it)) },
-            job.nextDue?.let { stringResource(R.string.nextDue) to fmt.date(it) },
-            provider?.let { stringResource(R.string.providerLabel) to it.name },
-            job.notes?.let { stringResource(R.string.notes) to it },
-        )
         items(lines.size) { i -> DetailLine(lines[i].first, lines[i].second, i > 0) }
         val phone = provider?.phone
         if (phone != null) {

@@ -76,8 +76,10 @@ def to_android(text, order):
 
 def build(lang, table, en_table):
     singles, plurals = {}, {}
+    # A key is a plural form only when its base also has a `_one` form (so `role_other` stays a string).
+    bases = {k[: -len("_one")] for k in en_table if k.endswith("_one")}
     for key, value in table.items():
-        base = next((key[: -len(s)] for s in PLURAL_SUFFIXES if key.endswith(s)), None)
+        base = next((key[: -len(s)] for s in PLURAL_SUFFIXES if key.endswith(s) and key[: -len(s)] in bases), None)
         if base is not None:
             plurals.setdefault(base, {})[key[len(base) + 1:]] = value
         else:
@@ -103,7 +105,9 @@ def main():
     en, ar = load_ts()
     for key, (e, a) in EXTRA.items():
         if key in en:
-            raise SystemExit("duplicate key " + key)
+            # The web app now has this key: its wording wins, so both apps say the same thing.
+            print("note: %s now comes from the web strings" % key)
+            continue
         en[key], ar[key] = e, a
     missing = sorted(set(en) - set(ar))
     if missing:
