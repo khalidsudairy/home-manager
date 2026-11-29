@@ -79,10 +79,10 @@ struct AssetsListView: View {
             }
         }
         .navigationTitle(L.t("tabAssets"))
+        .locationToolbar()
         .searchable(text: $search, prompt: L.t("searchAssets"))
         .refreshable { await sync.syncNow() }
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             if auth.isAdmin {
                 ToolbarItem(placement: .primaryAction) {
                     Button { showAdd = true } label: { Label(L.t("addAsset"), systemImage: "plus") }

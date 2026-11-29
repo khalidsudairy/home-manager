@@ -39,8 +39,8 @@ struct InventoryView: View {
             }
         }
         .navigationTitle(L.t("segStock"))
+        .locationToolbar()
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItem(placement: .primaryAction) {
                 Button { showAdd = true } label: { Label(L.t("addStockItem"), systemImage: "plus") }
             }
@@ -79,13 +79,13 @@ private struct InventoryRow: View {
                 get: { item.quantity },
                 set: { store.setQuantity(item, to: $0, addedBy: auth.displayName) }
             ), in: 0...9999, step: 1) {
-                Text("\(Fmt.number(item.quantity))\(item.unit.map { " \($0)" } ?? "")")
+                Text(verbatim: "\(Fmt.number(item.quantity))\(item.unit.map { " \($0)" } ?? "")")
                     .font(.body.monospacedDigit())
                     .frame(minWidth: 60, alignment: .trailing)
             }
             .fixedSize()
             .accessibilityLabel(item.name)
-            .accessibilityValue("\(Fmt.number(item.quantity)) \(item.unit ?? "")")
+            .accessibilityValue(Text(verbatim: "\(Fmt.number(item.quantity)) \(item.unit ?? "")"))
         }
     }
 }
@@ -111,7 +111,7 @@ struct StockCheckView: View {
                             HStack {
                                 Text(item.name)
                                 Spacer()
-                                Text("\(Fmt.number(counts[item.id] ?? item.quantity))\(item.unit.map { " \($0)" } ?? "")")
+                                Text(verbatim: "\(Fmt.number(counts[item.id] ?? item.quantity))\(item.unit.map { " \($0)" } ?? "")")
                                     .font(.body.monospacedDigit())
                                     .foregroundStyle((counts[item.id] ?? item.quantity) <= item.lowAt ? Palette.warning : Palette.ink)
                             }
@@ -224,9 +224,7 @@ struct ShoppingListView: View {
             }
         }
         .navigationTitle(L.t("segShopping"))
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
-        }
+        .locationToolbar()
         .sensoryFeedback(.success, trigger: done.count)
     }
 

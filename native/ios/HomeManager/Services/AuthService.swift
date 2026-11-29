@@ -17,9 +17,9 @@ final class AuthService {
     private(set) var phase: Phase = .signedOut
     private(set) var session: AccountSession?
 
-    @ObservationIgnored let client: SupabaseClient?
-    @ObservationIgnored private let store: HouseholdStore
-    @ObservationIgnored private let sync: SyncService
+    let client: SupabaseClient?
+    private let store: HouseholdStore
+    private let sync: SyncService
 
     static let staffEmailDomain = "staff.home-manager.invalid"
 
@@ -42,7 +42,7 @@ final class AuthService {
     var displayName: String {
         guard let session else { return "" }
         if !session.displayName.isEmpty { return session.displayName }
-        return session.email.split(separator: "@").first.map(String.init) ?? session.email
+        return session.email.split(separator: "@").first.map { String($0) } ?? session.email
     }
 
     /// `<username>@staff.home-manager.invalid` (docs/DATA_MODEL.md › Sign-in).
@@ -98,26 +98,6 @@ final class AuthService {
         guard !email.isEmpty else { throw AuthError.missingFields }
         guard let client else { return }
         try await client.recoverPassword(email: email)
-    }
-
-    private struct MemberRow: Decodable, Sendable {
-        var householdId: String
-        var role: String
-        var displayName: String
-        var staffId: String?
-        var propertyIds: [String]?
-
-        enum CodingKeys: String, CodingKey {
-            case householdId = "household_id"
-            case role
-            case displayName = "display_name"
-            case staffId = "staff_id"
-            case propertyIds = "property_ids"
-        }
-    }
-
-    private struct HouseholdRow: Decodable, Sendable {
-        var name: String
     }
 
     private func loadMembership(tokens: AuthTokens, email: String) async throws {
@@ -220,18 +200,6 @@ final class AuthService {
 
     // MARK: - Appearance in user_settings
 
-    private struct UserSettingsRow: Codable, Sendable {
-        var userId: String?
-        var accent: String
-        var mode: String
-        var lang: String
-
-        enum CodingKeys: String, CodingKey {
-            case userId = "user_id"
-            case accent, mode, lang
-        }
-    }
-
     private func loadUserSettings() async {
         guard let client, let userId = session?.userId else { return }
         let rows: [UserSettingsRow] = (try? await client.select("user_settings", query: [
@@ -260,20 +228,6 @@ final class AuthService {
     }
 
     // MARK: - Staff logins (Admin only, `staff-login` edge function)
-
-    struct StaffLoginResult: Decodable, Sendable {
-        var userId: String?
-        var username: String?
-        var ok: Bool?
-    }
-
-    private struct StaffLoginRequest: Encodable, Sendable {
-        var action: String
-        var staffId: String
-        var username: String?
-        var pin: String?
-        var propertyIds: [String]?
-    }
 
     func createStaffLogin(for staff: Staff, username: String, pin: String) async throws {
         guard let client else { throw SupabaseError.notConfigured }
@@ -316,4 +270,52 @@ enum AuthError: Error, LocalizedError {
         case .badPIN: L.t("pinInvalid")
         }
     }
+}
+
+// MARK: - Wire formats
+
+private struct MemberRow: Decodable, Sendable {
+    var householdId: String
+    var role: String
+    var displayName: String
+    var staffId: String?
+    var propertyIds: [String]?
+
+    enum CodingKeys: String, CodingKey {
+        case householdId = "household_id"
+        case role
+        case displayName = "display_name"
+        case staffId = "staff_id"
+        case propertyIds = "property_ids"
+    }
+}
+
+private struct HouseholdRow: Decodable, Sendable {
+    var name: String
+}
+
+private struct UserSettingsRow: Codable, Sendable {
+    var userId: String?
+    var accent: String
+    var mode: String
+    var lang: String
+
+    enum CodingKeys: String, CodingKey {
+        case userId = "user_id"
+        case accent, mode, lang
+    }
+}
+
+private struct StaffLoginResult: Decodable, Sendable {
+    var userId: String?
+    var username: String?
+    var ok: Bool?
+}
+
+private struct StaffLoginRequest: Encodable, Sendable {
+    var action: String
+    var staffId: String
+    var username: String?
+    var pin: String?
+    var propertyIds: [String]?
 }

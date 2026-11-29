@@ -17,8 +17,8 @@ final class SyncService {
     private(set) var status: Status = .idle
     private(set) var lastSyncedAt: Date?
 
-    @ObservationIgnored private let store: HouseholdStore
-    @ObservationIgnored private let client: SupabaseClient?
+    private let store: HouseholdStore
+    private let client: SupabaseClient?
     @ObservationIgnored private var householdId: String?
     @ObservationIgnored private var scheduled: Task<Void, Never>?
     @ObservationIgnored private var running: Task<Void, Never>?
@@ -40,7 +40,7 @@ final class SyncService {
     func activate(householdId: String?) {
         self.householdId = householdId
         if let householdId {
-            let stamp = Defaults.string(Defaults.Keys.lastSynced(householdId)).flatMap(Double.init)
+            let stamp = Defaults.string(Defaults.Keys.lastSynced(householdId)).flatMap { Double($0) }
             lastSyncedAt = stamp.map { Date(timeIntervalSince1970: $0) }
         } else {
             lastSyncedAt = nil
@@ -98,19 +98,6 @@ final class SyncService {
 
     // MARK: - Push
 
-    private struct UpsertRow: Encodable, Sendable {
-        var householdId: String
-        var collection: String
-        var id: String
-        var data: JSONValue
-        var deleted: Bool
-
-        enum CodingKeys: String, CodingKey {
-            case householdId = "household_id"
-            case collection, id, data, deleted
-        }
-    }
-
     private func push(client: SupabaseClient, householdId: String) async throws {
         let rows = store.pendingRows()
         guard !rows.isEmpty else { return }
@@ -127,19 +114,6 @@ final class SyncService {
     }
 
     // MARK: - Pull
-
-    private struct PulledRow: Decodable, Sendable {
-        var collection: String
-        var id: String
-        var data: JSONValue
-        var deleted: Bool
-        var updatedAt: String
-
-        enum CodingKeys: String, CodingKey {
-            case collection, id, data, deleted
-            case updatedAt = "updated_at"
-        }
-    }
 
     private func pull(client: SupabaseClient, householdId: String) async throws {
         let cursorKey = Defaults.Keys.syncCursor(householdId)
@@ -166,5 +140,33 @@ final class SyncService {
             }
             if rows.count < Self.pageSize { break }
         }
+    }
+}
+
+// MARK: - Wire formats
+
+private struct UpsertRow: Encodable, Sendable {
+    var householdId: String
+    var collection: String
+    var id: String
+    var data: JSONValue
+    var deleted: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case householdId = "household_id"
+        case collection, id, data, deleted
+    }
+}
+
+private struct PulledRow: Decodable, Sendable {
+    var collection: String
+    var id: String
+    var data: JSONValue
+    var deleted: Bool
+    var updatedAt: String
+
+    enum CodingKeys: String, CodingKey {
+        case collection, id, data, deleted
+        case updatedAt = "updated_at"
     }
 }

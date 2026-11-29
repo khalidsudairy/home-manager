@@ -113,10 +113,17 @@ enum Fmt {
 
 /// Expiry copy shared by Home, the staff list and Papers (`expiryText` in status.ts).
 enum ExpiryText {
-    enum Kind { case document, contract }
+    enum Kind { case document, contract, due }
 
     /// "Expires in 21 days", "Expired 3 days ago", or "Valid until 12 Mar 2027" when far away.
+    /// `.due` is for maintenance: "Due in 9 days", "Overdue by 2 days".
     static func text(days: Int, date: ISODate, kind: Kind = .document) -> String {
+        if kind == .due {
+            if days == 0 { return L.t("dueToday") }
+            if days < 0 { return L.plural("overdueDays", -days) }
+            if days > 90 { return L.t("dueOn", "date", Fmt.date(date)) }
+            return L.plural("dueInDays", days)
+        }
         if days == 0 { return L.t("expiresToday") }
         if days < 0 { return L.plural(kind == .contract ? "endedDaysAgo" : "expiredDaysAgo", -days) }
         if days > 90 { return L.t("validUntil", "date", Fmt.date(date)) }

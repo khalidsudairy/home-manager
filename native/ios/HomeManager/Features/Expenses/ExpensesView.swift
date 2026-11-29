@@ -97,10 +97,10 @@ struct ExpensesListView: View {
             }
         }
         .navigationTitle(L.t("tabExpenses"))
+        .locationToolbar()
         .searchable(text: $search, prompt: L.t("searchExpenses"))
         .refreshable { await sync.syncNow() }
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItemGroup(placement: .primaryAction) {
                 if auth.isAdmin {
                     Button { showStores = true } label: { Label(L.t("segStores"), systemImage: "storefront") }
@@ -153,7 +153,7 @@ struct ExpenseRow: View {
                 Text(shop?.name ?? expense.note ?? CategoryName.of(category))
                     .font(.body.weight(.semibold))
                     .lineLimit(1)
-                Text("\(CategoryName.of(category)) · \(Fmt.dayMonth(expense.date))")
+                Text(verbatim: "\(CategoryName.of(category)) · \(Fmt.dayMonth(expense.date))")
                     .font(.subheadline)
                     .foregroundStyle(Palette.muted)
                     .lineLimit(1)

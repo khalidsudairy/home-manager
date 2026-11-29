@@ -38,7 +38,6 @@ struct MaintenanceListView: View {
         }
         .navigationTitle(L.t("maintenance"))
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItem(placement: .primaryAction) {
                 Button { showAdd = true } label: { Label(L.t("addJob"), systemImage: "plus") }
             }
@@ -65,7 +64,7 @@ struct JobRow: View {
                     .foregroundStyle(Palette.muted)
                 if let due = job.nextDue, job.status != .done {
                     let days = Dates.daysBetween(today, due)
-                    StatusBadge(text: days < 0 ? L.plural("overdueDays", -days) : L.t("dueOn", "date", Fmt.date(due)),
+                    StatusBadge(text: days <= 14 ? ExpiryText.text(days: days, date: due, kind: .due) : L.t("dueOn", "date", Fmt.date(due)),
                                 tone: days <= 14 ? Tone(days: days) : .neutral)
                 }
             }

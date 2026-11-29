@@ -38,10 +38,17 @@ struct MainTabView: View {
     }
 }
 
-/// The property switcher (All / Home / Farm …) as a toolbar menu. It scales to any number of
-/// properties, and the toolbar gives it Liquid Glass.
+/// "Switch location": one toolbar menu listing All properties and each property, with a checkmark
+/// on the current one, and "Add property" for Admins. A system `Menu` in the toolbar, so it gets
+/// Liquid Glass. The choice is global (`Preferences.activeProperty`). Hidden with one property —
+/// use `.locationToolbar()` or check `PropertyMenu.isNeeded`.
 struct PropertyMenu: View {
     @Environment(HouseholdStore.self) private var store
+    @Environment(AuthService.self) private var auth
+    @State private var showAddProperty = false
+
+    @MainActor
+    static func isNeeded(_ store: HouseholdStore) -> Bool { store.data.properties.count > 1 }
 
     var body: some View {
         @Bindable var store = store
@@ -52,12 +59,26 @@ struct PropertyMenu: View {
                     Label(PropertyName.of(property), systemImage: Symbols.property(property.kind)).tag(property.id)
                 }
             }
+            .pickerStyle(.inline)
+            if auth.isAdmin {
+                Divider()
+                Button { showAddProperty = true } label: {
+                    Label(L.t("addProperty"), systemImage: "plus")
+                }
+            }
         } label: {
-            Label(currentTitle, systemImage: currentIcon)
-                .labelStyle(.titleAndIcon)
+            HStack(spacing: 5) {
+                Image(systemName: currentIcon)
+                Text(currentTitle)
+                    .lineLimit(1)
+                Image(systemName: "chevron.down")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.secondary)
+            }
         }
-        .accessibilityLabel(L.t("propertiesTitle"))
+        .accessibilityLabel(L.t("switchLocation"))
         .accessibilityValue(currentTitle)
+        .sheet(isPresented: $showAddProperty) { AddPropertySheet() }
     }
 
     private var currentTitle: String {
@@ -66,6 +87,25 @@ struct PropertyMenu: View {
 
     private var currentIcon: String {
         store.property(store.effectivePropertyFilter).map { Symbols.property($0.kind) } ?? "square.grid.2x2"
+    }
+}
+
+private struct LocationToolbar: ViewModifier {
+    @Environment(HouseholdStore.self) private var store
+
+    func body(content: Content) -> some View {
+        content.toolbar {
+            if PropertyMenu.isNeeded(store) {
+                ToolbarItem(placement: .topBarTrailing) { PropertyMenu() }
+            }
+        }
+    }
+}
+
+extension View {
+    /// Adds the "switch location" menu to the trailing side of the navigation bar.
+    func locationToolbar() -> some View {
+        modifier(LocationToolbar())
     }
 }
 

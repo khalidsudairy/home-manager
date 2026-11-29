@@ -669,6 +669,7 @@
     <string name="storeName">اسم المتجر</string>
     <string name="storeSearch">اكتب اسم المتجر</string>
     <string name="storeStats">%1$s في %2$s زيارات</string>
+    <string name="switchLocation">تبديل الموقع</string>
     <string name="syncError">تعذّرت المزامنة: %1$s</string>
     <string name="syncNow">مزامنة الآن</string>
     <string name="syncing">جارٍ المزامنة…</string>

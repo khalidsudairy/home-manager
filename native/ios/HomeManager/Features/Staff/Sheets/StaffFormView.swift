@@ -53,7 +53,7 @@ struct StaffFormView: View {
                     ISODatePicker(title: L.t("startDate"), value: $startDate)
                     if hasRaises, let first = levels.first {
                         LabeledContent(L.t("startingSalary"), value: Fmt.money(first.amount))
-                        Text("\(L.t("segRaises")): \(levels.count - 1)").font(.footnote).foregroundStyle(Palette.muted)
+                        Text(verbatim: "\(L.t("segRaises")): \(levels.count - 1)").font(.footnote).foregroundStyle(Palette.muted)
                     } else {
                         AmountField(title: L.t("startingMonthlySalary"), text: $salary, error: errors["salary"])
                     }

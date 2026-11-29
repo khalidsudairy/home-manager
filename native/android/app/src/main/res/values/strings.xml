@@ -669,6 +669,7 @@
     <string name="storeName">Store name</string>
     <string name="storeSearch">Type a store name</string>
     <string name="storeStats">%1$s in %2$s visits</string>
+    <string name="switchLocation">Switch location</string>
     <string name="syncError">Couldn\'t sync: %1$s</string>
     <string name="syncNow">Sync now</string>
     <string name="syncing">Syncing…</string>

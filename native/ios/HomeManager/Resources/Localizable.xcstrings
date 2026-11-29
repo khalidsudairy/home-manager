@@ -13278,6 +13278,23 @@
         }
       }
     },
+    "switchLocation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير الموقع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch location"
+          }
+        }
+      }
+    },
     "syncError": {
       "extractionState": "manual",
       "localizations": {

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Card, PhotoBadge, PhotoTile } from '@/components/more-ui';
-import { PropertySwitcher } from '@/components/PropertySwitcher';
+import { PropertyButton } from '@/components/PropertySwitcher';
 import { assetDateText, toneForDays } from '@/components/status';
 import { AppText, EmptyState, IconTile, Pad, PrimaryButton, Row, RoundButton, Screen, Tap, UnderlineTabs } from '@/components/ui';
 import { atProperty, useStore } from '@/data/store';
@@ -39,10 +39,12 @@ export default function AssetsScreen() {
       <Pad style={{ paddingTop: 8, paddingBottom: 10 }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <AppText variant="title">{t('tabAssets')}</AppText>
-          <RoundButton icon="plus" label={t('addAsset')} variant="outline" onPress={() => router.push('/assets/new')} />
+          <Row gap={8}>
+            <PropertyButton />
+            <RoundButton icon="plus" label={t('addAsset')} variant="outline" onPress={() => router.push('/assets/new')} />
+          </Row>
         </Row>
       </Pad>
-      <PropertySwitcher />
       <View style={{ marginTop: 4 }}>
         <UnderlineTabs<Filter>
           value={filter}

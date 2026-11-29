@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Card } from '@/components/more-ui';
-import { PropertySwitcher } from '@/components/PropertySwitcher';
+import { PropertyButton } from '@/components/PropertySwitcher';
 import { assetDateText, expiryText, toneForDays } from '@/components/status';
 import { TaskList } from '@/components/TaskList';
 import { AppText, Avatar, Badge, IconTile, ListRow, Pad, Row, RoundButton, Screen, SectionHeader, Tap } from '@/components/ui';
@@ -120,13 +120,14 @@ function AdminHome() {
             </AppText>
             <AppText variant="title">{householdName}</AppText>
           </View>
-          <Tap onPress={() => router.navigate('/more')} accessibilityLabel={t('tabMore')}>
-            <Avatar name={name || email.split('@')[0] || 'Me'} hue={5} size={42} />
-          </Tap>
+          <Row gap={10}>
+            <PropertyButton />
+            <Tap onPress={() => router.navigate('/more')} accessibilityLabel={t('tabMore')}>
+              <Avatar name={name || email.split('@')[0] || 'Me'} hue={5} size={42} />
+            </Tap>
+          </Row>
         </Row>
       </Pad>
-
-      <PropertySwitcher />
 
       <Pad>
         <SectionHeader title={t('needsAttention')} />

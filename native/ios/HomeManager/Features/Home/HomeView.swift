@@ -59,7 +59,10 @@ struct HomeView: View {
             .background(Palette.bg)
             .navigationTitle(householdName)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
+                if PropertyMenu.isNeeded(store) {
+                    ToolbarItem(placement: .topBarTrailing) { PropertyMenu() }
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: {
                         Label(L.t("profileTitle"), systemImage: "person.crop.circle")
@@ -173,7 +176,7 @@ private struct AttentionSection: View {
             let route: AppRoute = job.map { AppRoute.job($0.id) } ?? .asset(asset?.id ?? "")
             let line = job != nil ? (asset?.name ?? L.t("alertMaintenance")) : AssetAlertText.label(alert.kind)
             return AttentionItem(id: alert.id, title: title, line: line,
-                                 badge: ExpiryText.text(days: alert.days, date: alert.date, kind: alert.kind == .maintenance ? .contract : .document),
+                                 badge: ExpiryText.text(days: alert.days, date: alert.date, kind: alert.kind == .maintenance ? .due : .document),
                                  tone: Tone(days: alert.days), symbol: Symbols.assetAlert(alert.kind), hue: asset?.hue ?? 6, route: route)
         }
         return items
@@ -220,7 +223,7 @@ private struct AttentionCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(item.title), \(item.line), \(item.badge)")
+        .accessibilityLabel(Text(verbatim: "\(item.title), \(item.line), \(item.badge)"))
     }
 }
 

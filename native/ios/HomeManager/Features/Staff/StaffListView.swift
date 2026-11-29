@@ -94,10 +94,10 @@ struct StaffListView: View {
             }
         }
         .navigationTitle(L.t("staffTitle"))
+        .locationToolbar()
         .searchable(text: $search, prompt: L.t("searchStaff"))
         .refreshable { await sync.syncNow() }
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItem(placement: .primaryAction) {
                 Button { showAdd = true } label: { Label(L.t("addStaff"), systemImage: "plus") }
             }
@@ -158,7 +158,7 @@ struct StaffRow: View {
                 Text(person.name)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Palette.ink)
-                Text("\(L.t("role_\(person.role.rawValue)")) · \(places)")
+                Text(verbatim: "\(L.t("role_\(person.role.rawValue)")) · \(places)")
                     .font(.subheadline)
                     .foregroundStyle(Palette.muted)
                     .lineLimit(2)

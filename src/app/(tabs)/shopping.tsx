@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Card, CorrectedFrom, Stepper } from '@/components/more-ui';
-import { PropertySwitcher } from '@/components/PropertySwitcher';
+import { PropertyButton } from '@/components/PropertySwitcher';
 import { AppText, Badge, IconTile, ListRow, Note, Pad, PrimaryButton, Row, RoundButton, Screen, SecondaryButton, Tap, TextField, UnderlineTabs } from '@/components/ui';
 import { useLabels, useMyName, useRole } from '@/data/hooks';
 import { addToShoppingIfMissing, hoursSince, lastStockCheck, requestStockCheck, setStockQuantity } from '@/data/inventory';
@@ -81,12 +81,14 @@ export default function ShoppingScreen() {
   return (
     <Screen>
       <Pad style={{ paddingTop: 8, paddingBottom: 10 }}>
-        <Row style={{ justifyContent: 'space-between' }}>
+        <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap' }} gap={10}>
           <AppText variant="title">{t('shoppingAndStock')}</AppText>
-          {isAdmin ? <RoundButton icon="chevronLeft" label={t('back')} variant="outline" onPress={() => (router.canGoBack() ? router.back() : router.navigate('/more'))} /> : null}
+          <Row gap={8}>
+            <PropertyButton />
+            {isAdmin ? <RoundButton icon="chevronLeft" label={t('back')} variant="outline" onPress={() => (router.canGoBack() ? router.back() : router.navigate('/more'))} /> : null}
+          </Row>
         </Row>
       </Pad>
-      {isAdmin ? <PropertySwitcher /> : null}
       <View style={{ marginTop: 4 }}>
         <UnderlineTabs<Segment>
           value={segment}

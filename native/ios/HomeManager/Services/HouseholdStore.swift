@@ -24,7 +24,7 @@ final class HouseholdStore {
     /// Called after every local change (SyncService schedules a push).
     @ObservationIgnored var onLocalChange: (() -> Void)?
 
-    @ObservationIgnored private let repo: RecordRepository
+    private let repo: RecordRepository
     @ObservationIgnored private var seq = 0
     @ObservationIgnored private var batchDepth = 0
     @ObservationIgnored private var batchChanged = false

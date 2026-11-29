@@ -191,7 +191,6 @@ struct ProjectsListView: View {
         }
         .navigationTitle(L.t("projects"))
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItem(placement: .primaryAction) {
                 Button { showAdd = true } label: { Label(L.t("addProject"), systemImage: "plus") }
             }

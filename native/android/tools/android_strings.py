@@ -56,4 +56,5 @@ EXTRA = {
     "callLabel": ("Call", "اتصال"),
     "oilEvery": ("Every {km} km or {months} months", "كل {km} كم أو {months} أشهر"),
     "everyNMonths": ("Every {n} months", "كل {n} أشهر"),
+    "switchLocation": ("Switch location", "تبديل الموقع"),
 }

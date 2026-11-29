@@ -92,6 +92,7 @@ Numbers that line up in columns (amounts, dates) use tabular figures.
 ## Components
 
 - **Search bar:** full-width pill with search icon, a bold line ("Find anything") and a gray line (scope), plus a round filter button.
+- **Location switcher:** a pill in the screen header, next to the profile picture on Home (swap icon, current property, chevron). Tapping it opens a dropdown of All properties and each property, with a check on the current one and "Add property" for Admins. It is hidden when there is only one property. The choice applies to every screen.
 - **Category row:** icon above label; the active one is in `ink` with a 2px underline; a full-width divider sits under the row.
 - **Photo card:** square-ish photo (14 radius) with a white badge top-left (e.g. "Overdue") and an action icon top-right; title, gray subtitle and a status line below. Cards scroll sideways.
 - **List row:** 46×46 icon tile on `soft`, title and gray subtitle, value on the right (amounts in bold, paid amounts in gray).

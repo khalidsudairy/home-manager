@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
-import { PropertySwitcher } from '@/components/PropertySwitcher';
+import { PropertyButton } from '@/components/PropertySwitcher';
 import { expiryText, toneForDays } from '@/components/status';
 import { AppText, Avatar, Badge, EmptyState, ListRow, Pad, PrimaryButton, Row, RoundButton, Screen, SectionHeader, StatStrip } from '@/components/ui';
 import { usePropertyName, useStaffData } from '@/data/hooks';
@@ -77,11 +77,13 @@ export default function StaffListScreen() {
       <Pad style={{ paddingTop: 8, paddingBottom: 10 }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <AppText variant="title">{t('staffTitle')}</AppText>
-          <RoundButton icon="plus" label={t('addStaff')} onPress={() => router.push('/staff/new')} variant="outline" />
+          <Row gap={8}>
+            <PropertyButton />
+            <RoundButton icon="plus" label={t('addStaff')} onPress={() => router.push('/staff/new')} variant="outline" />
+          </Row>
         </Row>
       </Pad>
-      <PropertySwitcher />
-      <Pad style={{ paddingTop: 16 }}>
+      <Pad style={{ paddingTop: 8 }}>
         {working.length > 0 ? (
           <StatStrip
             items={[

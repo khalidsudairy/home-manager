@@ -17,7 +17,7 @@ struct SettingsView: View {
                     Avatar(name: auth.displayName.isEmpty ? "Me" : auth.displayName, hue: 5, size: 52)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(auth.session?.email ?? "").font(.body.weight(.semibold))
-                        Text("\(L.t("household")): \(householdName)")
+                        Text(verbatim: "\(L.t("household")): \(householdName)")
                             .font(.subheadline)
                             .foregroundStyle(Palette.muted)
                     }
@@ -33,7 +33,7 @@ struct SettingsView: View {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(PropertyName.of(property))
-                            Text("\(L.t("kind_\(property.kind.rawValue)")) · \(L.plural("staffAtProperty", count))")
+                            Text(verbatim: "\(L.t("kind_\(property.kind.rawValue)")) · \(L.plural("staffAtProperty", count))")
                                 .font(.footnote)
                                 .foregroundStyle(Palette.muted)
                         }
@@ -53,7 +53,7 @@ struct SettingsView: View {
                     AppearanceView()
                 } label: {
                     LabeledContent {
-                        Text("\(L.t(store.preferences.accent.labelKey)) · \(L.t("mode_\(store.preferences.mode.rawValue)"))")
+                        Text(verbatim: "\(L.t(store.preferences.accent.labelKey)) · \(L.t("mode_\(store.preferences.mode.rawValue)"))")
                     } label: {
                         Label(L.t("appearance"), systemImage: "paintpalette")
                     }

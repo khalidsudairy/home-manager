@@ -98,7 +98,7 @@ private struct LoanCard: View {
                 ProgressView(value: loan.amount > 0 ? min(repaid / loan.amount, 1) : 0)
                     .tint(accent.accent)
                     .accessibilityLabel(L.t("paidBackOf", ["paid": Fmt.money(repaid), "total": Fmt.money(loan.amount)]))
-                Text("\(L.t("paidBackOf", ["paid": Fmt.money(repaid), "total": Fmt.money(loan.amount)])) · \(L.t("loanPlanPreview", ["month": Fmt.month(Payroll.loanLastMonth(loan)), "n": String(Payroll.installmentCount(loan))]))")
+                Text(verbatim: "\(L.t("paidBackOf", ["paid": Fmt.money(repaid), "total": Fmt.money(loan.amount)])) · \(L.t("loanPlanPreview", ["month": Fmt.month(Payroll.loanLastMonth(loan)), "n": String(Payroll.installmentCount(loan))]))")
                     .font(.caption)
                     .foregroundStyle(Palette.muted)
             }

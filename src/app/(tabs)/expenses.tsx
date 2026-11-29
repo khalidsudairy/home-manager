@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Bars, CHART_COLORS, Card, ColorTile, Donut, ShareBar } from '@/components/more-ui';
-import { PropertySwitcher } from '@/components/PropertySwitcher';
+import { PropertyButton } from '@/components/PropertySwitcher';
 import { AppText, Badge, ChoiceChips, EmptyState, IconTile, ListRow, Note, Pad, PrimaryButton, Row, RoundButton, Screen, SecondaryButton, SectionHeader, Tap, UnderlineTabs } from '@/components/ui';
 import { useAllData, useLabels, useRole } from '@/data/hooks';
 import { atProperty, useStore } from '@/data/store';
@@ -35,15 +35,15 @@ function AdminExpenses() {
   return (
     <Screen>
       <Pad style={{ paddingTop: 8, paddingBottom: 10 }}>
-        <Row style={{ justifyContent: 'space-between' }}>
+        <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap' }} gap={10}>
           <AppText variant="title">{t('tabExpenses')}</AppText>
           <Row gap={8}>
+            <PropertyButton />
             <RoundButton icon="scan" label={t('scanReceipt')} variant="outline" onPress={() => router.push('/expenses/scan')} />
             <RoundButton icon="plus" label={t('addExpense')} variant="outline" onPress={() => router.push('/expenses/new')} />
           </Row>
         </Row>
       </Pad>
-      <PropertySwitcher />
       <View style={{ marginTop: 4 }}>
         <UnderlineTabs<Segment>
           value={segment}

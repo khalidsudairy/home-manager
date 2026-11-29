@@ -149,7 +149,7 @@ struct SignInView: View {
                     .onSubmit { focused = .pin }
                     .fieldStyle()
                 SecureField(L.t("pinLabel"), text: $pin)
-                    .textContentType(.oneTimeCode)
+                    .textContentType(.password)
                     .keyboardType(.numberPad)
                     .focused($focused, equals: .pin)
                     .onChange(of: pin) { _, new in
