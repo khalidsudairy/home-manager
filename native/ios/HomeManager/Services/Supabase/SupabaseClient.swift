@@ -187,6 +187,17 @@ actor SupabaseClient {
         ))
     }
 
+    /// `POST /rest/v1/<table>?select=…` with `Prefer: return=representation`: inserts and returns rows.
+    func insert<T: Decodable & Sendable>(_ table: String, body: Data, select: String) async throws -> [T] {
+        try await send(Request(
+            method: "POST",
+            path: "/rest/v1/\(table)",
+            query: [QueryItem(name: "select", value: select)],
+            headers: ["Prefer": "return=representation"],
+            body: body
+        ))
+    }
+
     /// `POST /rest/v1/rpc/<name>`.
     func rpc<T: Decodable & Sendable>(_ name: String, params: Data) async throws -> T {
         try await send(Request(method: "POST", path: "/rest/v1/rpc/\(name)", body: params))

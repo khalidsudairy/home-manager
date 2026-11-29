@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct AssetsSplitView: View {
-    @State private var selectedID: String?
+    /// Set from outside to open an asset (QR sticker deep link).
+    @Binding var selectedID: String?
 
     var body: some View {
         NavigationSplitView {

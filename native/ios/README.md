@@ -54,7 +54,7 @@ With keys set:
 | Layer | Folder | Notes |
 |---|---|---|
 | Models | `HomeManager/Models` | Codable structs for every collection in `src/data/types.ts` (camelCase, `YYYY-MM-DD`, `YYYY-MM`, SAR numbers). Renamed in Swift only: `Category` → `ExpenseCategory`, `Store` → `Shop`, `Subscription` → `SubscriptionItem`, `Alert` → `StaffAlert`. Unknown enum values from a newer app decode to a fallback (`other`, …) instead of failing. |
-| Logic | `HomeManager/Logic` | `Dates` and `Payroll` are line-by-line ports of `dates.ts` and `payroll.ts` (pure, string dates, integer day numbers, so no time-zone or Hijri-calendar surprises). `Seed` ports `seed.ts`; `SeedExtras` adds sample expenses, assets, jobs, providers, projects, stock and shopping. `Reminders` holds asset/maintenance reminders and small expense/asset math. |
+| Logic | `HomeManager/Logic` | `Dates` and `Payroll` are line-by-line ports of `dates.ts` and `payroll.ts` (pure, string dates, integer day numbers, so no time-zone or Hijri-calendar surprises). `StaffExtras` (leave, calendar, tasks, clearance lines), `ExpenseRules` (budgets, duplicates, cash, bills, renewals, CSV), `Zatca` (receipt QR) and `Match` (`bestMatch`) port `staffExtras.ts`, `expenses.ts`, `zatca.ts` and `match.ts`; `Reminders` ports the `assets.ts` rules. `Seed` ports `seed.ts`; `SeedExtras` / `SeedMore` add the other sample data. |
 | Storage | `Services/Storage` | **SwiftData, local store only** (`ModelConfiguration(cloudKitDatabase: .none)`, no iCloud entitlements). One `RecordEntity` per Supabase record: `collection`, `recordID`, raw `json`, `serverUpdatedAt`, `dirty`, `deleted`, `changeSeq`. The UI reads decoded structs from `HouseholdStore.data`. |
 | Unknown fields | `Models/JSONValue.swift` | Saving a model merges it over the stored JSON (`UnknownFields`), so fields a newer web/Android version added are kept, including inside nested objects. Records of unknown collections are stored and kept untouched. |
 | Store | `Services/HouseholdStore*.swift` | `@Observable @MainActor`. `save(_:)` / `delete(_:)` update memory and SwiftData and mark the row dirty; domain actions (`markPaid`, `addRaise`, `addLoan`, `extendContract`, `completeJob`, `setQuantity`, `finishStockCheck`, …) build on them. |
@@ -98,63 +98,84 @@ the iqama expiry also shows the Umm al-Qura Hijri date.
   property with a checkmark on the current one, plus *Add property* for Admins. Hidden when there's
   only one property. The choice is global.
 - Sign-in (Admin email + password, Staff username + PIN, password reset email), household setup.
+- `homemanager://assets/<id>` opens that asset (the printed QR stickers).
 
-**Home** — greeting, *Needs attention* cards (unpaid salaries from the 25th and earlier unpaid
-months; iqama, passport and contract within 60 days or past; vehicle istimara, insurance, Fahas, oil
-change and warranty within 60 days; maintenance due within 14 days), horizontal cards on iPhone and a
-grid on iPad; *This month*: payroll, salaries paid, loans outstanding, spending. Staff logins see
-their shopping and stock summary instead.
+**Home** — the same *Needs attention* cards and order as the web Home: unpaid salaries (from the
+25th, and earlier months), iqama / passport / contract within 60 days, maintenance due within 14
+days, bills due within a week, subscriptions renewing within 3 days, vehicle papers, oil change and
+warranties within 30 days, staff expenses waiting for approval, new problem reports, low stock, and
+leave overlaps. Horizontal cards on iPhone, a grid on iPad. *This month*: spending (with budgets at
+risk), payroll, salaries paid, loans outstanding, who's on leave today. Quick actions: add expense,
+scan receipt, report a problem, shopping. Staff logins get "Hello, {name}", their tasks for today,
+their cash and their quick actions.
 
-**Household staff (complete)**
-- List with summary strip (payroll, working, unpaid this month), alert badges, search, swipe to mark
-  paid, context menu (pay, call), former staff section.
-- Profile: gradient hero with avatar under a transparent bar (title fades in on scroll), stat strip,
-  segmented Pay / Raises / Loans / Benefits / Papers, floating Liquid Glass *Mark paid* bar.
-- Pay: months by year with paid/unpaid, net breakdown, year/lifetime/total-cost totals.
-- Raises: Swift Charts step chart (area + step line + points) and the list of levels with % change.
-- Loans: cards with repayment progress and payback month; deductions.
-- Benefits: total and list.
-- Papers: iqama (with Hijri date), passport, contract with extensions, expiry badges; documents with
-  expiry badges and Quick Look.
-- Sheets: mark paid (with breakdown, mark unpaid), add raise, loan (with payback preview), deduction,
-  benefit, document (VisionKit scanner → PDF, PhotosPicker, Files), extend contract, add/edit staff,
-  staff login.
+**Household staff**
+- List with summary strip, alert badges, search, swipe to mark paid, context menu (pay, call).
+- Profile: gradient hero under a transparent bar (title fades in on scroll), stat strip, a
+  scrolling segment bar with **Pay / Raises / Loans / Benefits / Leave / Tasks / Papers**, floating
+  Liquid Glass *Mark paid* bar, **+** menu for every sheet.
+- Pay, Raises (Swift Charts step chart), Loans (progress, payback month), Benefits, Papers (iqama
+  with Hijri date, passport, contract + extensions, documents with Quick Look, clearance letter,
+  staff login).
+- **Leave**: annual allowance left (allowance is now on the staff form), days taken this year by
+  type, list; add-leave sheet with an overlap warning; **staff calendar** (month grid, Sunday first,
+  a dot per person off, overlap days highlighted, the picked day's details, upcoming leave).
+- **Tasks**: today's tasks with tick boxes and "Done by …"; a stock-check task opens the count screen
+  and is ticked when the count finishes; add/edit task (daily, on certain days, once; stock check);
+  More › Staff tasks lists everyone's.
+- **Clearance letter** (مخالصة نهائية): starting lines from `defaultClearanceLines`, editable
+  owed/deducted lines and totals, the legal note, the exact English and Arabic letter templates from
+  `clearance.tsx` (fixed-language strings and dates whatever the app language), two signature pads
+  (SVG path data on a 300×120 box, the web's format), save, and an A4 PDF (ImageRenderer) to share
+  or print (`UIPrintInteractionController`).
+- Sheets: mark paid, raise, loan, deduction, benefit, document (VisionKit scanner → PDF, Photos,
+  Files), extend contract, add/edit staff, staff login, leave, task, clearance.
 
-**Settings** — account card, properties (+ add), Appearance (3 mode cards with mini previews, 4×2
-accent swatches, live preview with a switch and primary button), Language, sync status / sync now /
-pending changes (when connected), reset sample data (preview), sign out.
+**Expenses** (Admins: Overview / Bills / Subscriptions / Staff cash / Stores; staff: My expenses)
+- Overview: month switcher, spent with change vs last month, pending approvals, donut by category
+  (optionally with staff salaries), **budget bars** (warning at 80%, over at 100%) and a budgets
+  editor, top stores, by person, by property, last 6 months, recent, CSV export (with a byte-order
+  mark for Arabic in Excel).
+- **Bills**: due soon, bill accounts with the last amount and an unusual-bill flag, account detail
+  with a 12-month chart (unusual months in red), add a month's bill, *Mark paid* creates a Utilities
+  expense linked to the statement, add/edit/delete accounts.
+- **Subscriptions**: monthly total, add/edit, *Renewed* logs the expense and moves the date on.
+- **Staff cash**: balances (low under 150 SAR), history, give cash / record returned cash.
+  Approving a staff-cash expense deducts it from the worker's float once; deleting it removes that.
+- Expense form: amount, date, store (matched by name, alias or VAT number; new stores added on the
+  spot), category, property, method, paid by (you or a worker), VAT, note, link to an asset or a
+  project, **duplicate warning** (same QR, or same store + date + amount) with *Save anyway*.
+- **Receipt scanning**: VisionKit `DataScannerViewController` for the QR, Vision barcode detection on
+  a receipt photo, paste the QR text, or a sample receipt; `Zatca.decode` port; prefills the form and
+  matches the store with `bestMatch` (`Match.shop`).
 
-**Simpler first versions**
-- Expenses: grouped by month with totals, this month's category bar chart, search, add/edit
-  (amount, date, store, category auto-filled from the store, property, method, note), typed new
-  stores matched against existing names and aliases, approve/reject staff expenses (staff expenses
-  are `pending` and don't count in totals), stores list with icon/color/default category.
-- Assets: grouped by type plus wishlist, status and reminder badges, detail with warranty, vehicle
-  papers, mileage and oil change, driver, spare parts, price, estimated value and total cost (Admins
-  only; prices live in `asset_costs`), fines and accidents, maintenance jobs, documents; add/edit;
-  log mileage / oil change.
-- More › Maintenance (due first, mark done with cost and provider, recurring jobs move their next
-  due date, history), Service providers (rating, call, jobs, total spent), Projects (budget vs spent
-  from linked expenses, quotes, accept), Stock (−/+ steppers, *Count stock now* screen that saves a
-  `stock_checks` record), Shopping list (quick add, tick off, clear bought, "Stock checked 2 hours ago
-  by Lakshmi"). When a stock item drops to its low level it goes on the shopping list once.
+**Assets** — grouped by type plus wishlist, detail with warranty, vehicle papers, mileage, oil change
+(by months or the km estimate, as in `assets.ts`), price, estimated value, total cost, fines,
+maintenance, documents; add/edit; log mileage; **report a problem**; **QR sticker** (CoreImage
+`CIQRCodeGenerator`, four per A4 page, print or share).
 
-**Tests** (`HomeManagerTests`, Swift Testing): dates, payroll, alerts (25th rule, 60-day window,
-sort order), seed, JSON contract and unknown-field round trips, legacy `staffId` documents, amounts
-(including Arabic-Indic digits), Arabic plural rules, expense/asset logic, and the SwiftData store
-(dirty flags, deletes, pulls vs unpushed edits, unknown collections, low-stock → shopping, stock
-check, mark paid).
+**More** — Maintenance with **Due / Repairs / Reports / History** (reports: *Create repair job*,
+which marks a working asset "needs repair", or *Dismiss*), Service providers, Projects, Stock
+(count screen, auto shopping list), Shopping list, Staff calendar, Staff tasks, **Activity log**
+(the server's `activity` table with member names; "Nothing yet" without an account), Settings
+(incl. **Invite an Admin**, which inserts into `household_invites` and shows the code to share).
 
-## Not built yet (stubs or missing)
+**Tests** (`HomeManagerTests`, Swift Testing): dates, payroll, alerts, seed, JSON contract and
+unknown-field round trips, amounts, Arabic plurals, expense/asset logic, the SwiftData store, plus
+ZATCA (exact same base64 as the web, Arabic seller round trip, URL-safe input, long-form lengths),
+name matching, leave/tasks/clearance, budgets, duplicates, unusual bills, renewals, CSV, signature
+paths, deep links, and the store actions (cash deduction on approval, bill payment, renewal,
+budgets, report → repair job, task ticks and stock-check completion). Expected values were produced
+by running the web's `src/lib/*.ts` with Node.
 
-- Bills, subscriptions, budgets, staff cash, receipt QR (ZATCA) / photo reading, export: the models
-  sync, there are no screens yet.
-- Leave and staff calendar, staff daily tasks (incl. ticking a `stockCheck` task), clearance letter,
-  problem reports, QR stickers, activity log: models only.
-- Auto-correct (`autocorrect` function) is not called; `noteOriginal`/`descriptionOriginal` are shown
-  when present.
-- Invites: joining with a code works; creating an invite code isn't in the app yet.
+## Not built yet
+
+- Auto-correct (`autocorrect` function) isn't called; originals are shown when present.
+- Problem-report photos, adding fines/accidents, "add spare part to shopping list", store detail
+  pages with stats, "I'm going shopping" stock-check requests, and the web's "preview as staff"
+  (iOS has staff sign-in in preview mode instead).
 - Push notifications / reminders, photos of people and assets (avatars use gradients and initials).
+- Monthly report as Excel/PDF (CSV export only).
 - No in-app language picker by design (system per-app language).
 
 ## Decisions made while building
@@ -163,18 +184,24 @@ check, mark paid).
   typed `@Model` classes, so any JSON round-trips unchanged.
 - Sample data only in preview mode. When keys are set, the device store belongs to the signed-in
   household (wiped on sign-out or when another household signs in), so sample records never reach
-  Supabase.
-- Built-in expense categories have fixed ids (`cat-groceries`, `cat-utilities`, `cat-maintenance`,
-  `cat-fuel`, `cat-household`, `cat-dining`, `cat-other`) so every device and the web agree.
+  Supabase. The iOS sample household mirrors the web seed (same staff, tasks, leave, bills,
+  subscriptions, budgets, cash, reports).
+- Built-in expense categories use the web's ids, names, Arabic names and icons
+  (`BUILT_IN_CATEGORIES` in src/data/seed.ts).
 - Older web builds stored staff documents with `staffId`; the app reads that as
   `ownerType: staff, ownerId` and keeps the old field when saving.
 - Liquid Glass comes from system components (tab bar, toolbars, menus, sheets, buttons). Custom glass
   only on the floating *Mark paid* bar. Content cards are bordered, not glass. Primary actions use
   `.glassProminent` tinted with the accent and `onAccent` text (keeps Graphite readable in dark mode).
+- The staff profile's 7 segments and the 5 expense segments use a scrolling segment bar (DESIGN.md
+  › Category row) because a segmented control is too cramped on small iPhones.
 - App tint is the accent's `accentText` value (readable on the background); fills use `accent`.
-- The profile hero uses the system back and edit buttons (glass circles in iOS 26) over the hero
-  instead of custom round buttons, so swipe-back and iPad split view keep working.
+- The profile hero uses the system back and edit buttons (glass circles in iOS 26) over the hero.
 - Amounts show up to 2 decimals (receipts have halalas); the web shows whole numbers.
+- A yearly subscription renewing on 29 Feb moves to 28 Feb the next year (the web writes an invalid
+  "29 Feb"). Asset reminders on Home use the web's 30-day window.
+- The clearance letter's amounts the law decides (end-of-service award, leave pay) start at 0 for
+  the Admin to fill in, as on the web; the legal note is shown above the lines.
 - Staff logins only see their own properties and never see the Staff tab, prices or salaries.
 
 ## Unverified APIs
@@ -200,3 +227,14 @@ Written from memory of the iOS 26 SDK; check these first if the build fails:
 - Some SF Symbol names: `air.conditioner.horizontal`, `house.lodge`, `figure.and.child.holdinghands`,
   `gauge.with.dots.needle.33percent`, `person.crop.rectangle.stack`, `drop.halffull`.
 - XcodeGen putting `Localizable.xcstrings` in Copy Bundle Resources (XcodeGen 2.39+).
+- `DataScannerViewController(recognizedDataTypes: [.barcode(symbologies: [.qr])], …)`,
+  `isSupported` / `isAvailable`, `startScanning()`, and the delegate's isolation under Swift 6.
+- `VNDetectBarcodesRequest` / `VNImageRequestHandler` (could move to the newer Swift Vision API).
+- `ImageRenderer.render { size, draw in … }` into a `CGContext` PDF; `UIPrintInteractionController`.
+- `CIFilter.qrCodeGenerator()` (`CoreImage.CIFilterBuiltins`).
+- `SectorMark(angle:innerRadius:angularInset:)` and `.chartBackground` (iOS 17 Charts).
+- `.navigationDestination(item:)`, `.onOpenURL`, `Grid` / `GridRow`.
+- `.highPriorityGesture(DragGesture(minimumDistance: 0))` on the signature pads inside a `Form`
+  (should draw without scrolling the form).
+- `DateFormatter.shortWeekdaySymbols` etc. are implicitly unwrapped (`?? []` used).
+- Several buttons inside one `List` row use `.borderless` / `.glass` so each taps on its own.

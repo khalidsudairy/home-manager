@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ProfileSegment: String, CaseIterable, Identifiable {
-    case pay, raises, loans, benefits, papers
+    case pay, raises, loans, benefits, leave, tasks, papers
     var id: String { rawValue }
 
     var title: String {
@@ -10,7 +10,21 @@ enum ProfileSegment: String, CaseIterable, Identifiable {
         case .raises: L.t("segRaises")
         case .loans: L.t("segLoans")
         case .benefits: L.t("segBenefits")
+        case .leave: L.t("segLeave")
+        case .tasks: L.t("segTasks")
         case .papers: L.t("segPapers")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .pay: "banknote"
+        case .raises: "chart.line.uptrend.xyaxis"
+        case .loans: "dollarsign.circle"
+        case .benefits: "gift"
+        case .leave: "airplane"
+        case .tasks: "checklist"
+        case .papers: "doc.text"
         }
     }
 }
@@ -18,7 +32,7 @@ enum ProfileSegment: String, CaseIterable, Identifiable {
 /// Sheets opened from a staff profile.
 enum ProfileSheet: Identifiable {
     case pay(MonthKey)
-    case raise, loan, deduction, benefit, document, extend, edit, login
+    case raise, loan, deduction, benefit, document, extend, edit, login, leave, task, clearance
 
     var id: String {
         switch self {
@@ -31,6 +45,9 @@ enum ProfileSheet: Identifiable {
         case .extend: "extend"
         case .edit: "edit"
         case .login: "login"
+        case .leave: "leave"
+        case .task: "task"
+        case .clearance: "clearance"
         }
     }
 }
@@ -62,11 +79,10 @@ struct StaffProfileView: View {
                     StaffHeader(person: person)
                     StatStrip(items: stats(person))
                         .padding(.top, 18)
-                    Picker(L.t("segPay"), selection: $segment) {
-                        ForEach(ProfileSegment.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .padding(.top, 18)
+                    SegmentBar(items: ProfileSegment.allCases.map { SegmentBar<ProfileSegment>.Item(value: $0, title: $0.title, systemImage: $0.symbol) },
+                               selection: $segment)
+                        .padding(.horizontal, -Space.screen)
+                        .padding(.top, 18)
                     segmentContent(person)
                 }
                 .padding(.horizontal, Space.screen)
@@ -128,6 +144,8 @@ struct StaffProfileView: View {
         case .raises: RaisesTabView(person: person, open: open)
         case .loans: LoansTabView(person: person, open: open)
         case .benefits: BenefitsTabView(person: person, open: open)
+        case .leave: LeaveTabView(person: person)
+        case .tasks: TasksTabView(person: person)
         case .papers: PapersTabView(person: person, open: open)
         }
     }
@@ -140,12 +158,15 @@ struct StaffProfileView: View {
                 Button { sheet = .deduction } label: { Label(L.t("newDeduction"), systemImage: "minus.circle") }
             }
             Button { sheet = .benefit } label: { Label(L.t("addBenefit"), systemImage: "gift") }
+            Button { sheet = .leave } label: { Label(L.t("addLeave"), systemImage: "airplane") }
+            Button { sheet = .task } label: { Label(L.t("addTask"), systemImage: "checklist") }
             Button { sheet = .document } label: { Label(L.t("addDocument"), systemImage: "doc.badge.plus") }
             if person.contract != nil && person.status == .active {
                 Button { sheet = .extend } label: { Label(L.t("extendContract"), systemImage: "calendar.badge.plus") }
             }
+            Divider()
+            Button { sheet = .clearance } label: { Label(L.t("clearanceTitle"), systemImage: "signature") }
             if !services.isPreview {
-                Divider()
                 Button { sheet = .login } label: { Label(L.t("staffLogin"), systemImage: "key") }
             }
             if let phone = person.phone, let url = URL(string: "tel:\(phone.filter { $0.isNumber || $0 == "+" })") {
@@ -169,6 +190,9 @@ struct StaffProfileView: View {
         case .extend: ExtendContractSheet(person: person)
         case .edit: StaffFormView(existing: person)
         case .login: StaffLoginSheet(person: person)
+        case .leave: LeaveSheet(presetStaffId: person.id)
+        case .task: TaskFormSheet(existing: nil, presetStaffId: person.id)
+        case .clearance: ClearanceView(person: person)
         }
     }
 }

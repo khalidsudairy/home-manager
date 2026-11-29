@@ -70,7 +70,11 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSCameraUsageDescription: Scan staff papers, receipts and asset documents with the camera.
+        NSCameraUsageDescription: Scan staff papers and receipt QR codes, and asset documents, with the camera.
+        # homemanager://assets/<id> opens an asset (printed QR stickers).
+        CFBundleURLTypes:
+          - CFBundleURLName: app.homemanager.ios
+            CFBundleURLSchemes: [homemanager]
         # Filled from Config.xcconfig (and the optional, git-ignored Config.local.xcconfig).
         SUPABASE_URL: $(SUPABASE_URL)
         SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)

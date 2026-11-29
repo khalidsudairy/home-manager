@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum MoreSection: String, Hashable, CaseIterable, Identifiable {
-    case maintenance, providers, projects, inventory, shopping, settings
+    case maintenance, providers, projects, inventory, shopping, calendar, tasks, activity, settings
     var id: String { rawValue }
 
     var title: String {
@@ -11,6 +11,9 @@ enum MoreSection: String, Hashable, CaseIterable, Identifiable {
         case .projects: L.t("projects")
         case .inventory: L.t("segStock")
         case .shopping: L.t("segShopping")
+        case .calendar: L.t("staffCalendar")
+        case .tasks: L.t("staffTasks")
+        case .activity: L.t("activityLog")
         case .settings: L.t("profileTitle")
         }
     }
@@ -22,6 +25,9 @@ enum MoreSection: String, Hashable, CaseIterable, Identifiable {
         case .projects: "hammer"
         case .inventory: "shippingbox"
         case .shopping: "cart"
+        case .calendar: "calendar"
+        case .tasks: "checklist"
+        case .activity: "clock.arrow.circlepath"
         case .settings: "gearshape"
         }
     }
@@ -49,7 +55,19 @@ struct MoreSplitView: View {
                         NavigationLink(value: section) { Label(section.title, systemImage: section.symbol) }
                     }
                 }
+                if auth.isAdmin {
+                    Section {
+                        ForEach([MoreSection.calendar, .tasks]) { section in
+                            NavigationLink(value: section) { Label(section.title, systemImage: section.symbol) }
+                        }
+                    }
+                }
                 Section {
+                    if auth.isAdmin {
+                        NavigationLink(value: MoreSection.activity) {
+                            Label(MoreSection.activity.title, systemImage: MoreSection.activity.symbol)
+                        }
+                    }
                     NavigationLink(value: MoreSection.settings) {
                         Label(MoreSection.settings.title, systemImage: MoreSection.settings.symbol)
                     }
@@ -60,12 +78,15 @@ struct MoreSplitView: View {
             NavigationStack {
                 Group {
                     switch selection {
-                    case .maintenance: MaintenanceListView()
-                    case .providers: ProvidersListView()
-                    case .projects: ProjectsListView()
-                    case .inventory: InventoryView()
-                    case .shopping: ShoppingListView()
-                    case .settings: SettingsView()
+                    case .maintenance?: MaintenanceListView()
+                    case .providers?: ProvidersListView()
+                    case .projects?: ProjectsListView()
+                    case .inventory?: InventoryView()
+                    case .shopping?: ShoppingListView()
+                    case .calendar?: StaffCalendarView()
+                    case .tasks?: StaffTasksScreen()
+                    case .activity?: ActivityView()
+                    case .settings?: SettingsView()
                     case nil:
                         ContentUnavailableView(L.t("tabMore"), systemImage: "ellipsis.circle", description: Text(L.t("pickSection")))
                     }

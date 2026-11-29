@@ -105,6 +105,14 @@ PREFIX_VALUES = {
     "pstatus_": "idea planning inProgress done",
     "jobStatus_": "open scheduled done",
     "ve_": "fine accident",
+    "act_": "add change delete",
+    "bill_": "electricity water internet mobile gas rent other",
+    "cash_": "topup expense return",
+    "coll_": "properties staff payments deductions loans benefits documents leaves clearances tasks taskCompletions categories "
+             "stores expenses bills billStatements subscriptions budgets cash assets assetCosts vehicleEvents jobs jobLogs reports "
+             "providers projects inventory shopping stockChecks",
+    "leave_": "annual sick emergency unpaid",
+    "report_": "new converted dismissed",
 }
 PLURAL_FORMS = ["one", "two", "few", "many", "other"]
 

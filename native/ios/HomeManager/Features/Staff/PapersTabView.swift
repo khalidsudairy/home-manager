@@ -8,6 +8,7 @@ struct PapersTabView: View {
 
     @Environment(HouseholdStore.self) private var store
     @Environment(\.accent) private var accent
+    @Environment(AppServices.self) private var services
 
     var body: some View {
         let today = Dates.todayISO()
@@ -34,6 +35,28 @@ struct PapersTabView: View {
             }
             .primaryActionStyle(accent)
             .padding(.top, 16)
+
+            SectionHeader(title: L.t("clearanceTitle"))
+            Button { open(.clearance) } label: {
+                InfoRow(title: L.t("clearanceTitle"), subtitle: L.t("clearanceSub", "name", person.name)) {
+                    IconTile(systemImage: "signature")
+                } trailing: {
+                    Image(systemName: Symbols.chevronForward).foregroundStyle(Palette.muted)
+                }
+            }
+            .buttonStyle(.plain)
+            if !services.isPreview {
+                LineDivider()
+                Button { open(.login) } label: {
+                    InfoRow(title: L.t("staffLogin"),
+                            subtitle: person.username.map { L.t("hasLogin", "username", $0) } ?? L.t("createLogin")) {
+                        IconTile(systemImage: "key")
+                    } trailing: {
+                        Image(systemName: Symbols.chevronForward).foregroundStyle(Palette.muted)
+                    }
+                }
+                .buttonStyle(.plain)
+            }
         }
     }
 

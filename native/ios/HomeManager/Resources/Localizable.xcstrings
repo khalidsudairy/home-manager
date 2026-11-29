@@ -596,6 +596,23 @@
         }
       }
     },
+    "addPhotos": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة صور"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photos"
+          }
+        }
+      }
+    },
     "addProject": {
       "extractionState": "manual",
       "localizations": {
@@ -1565,6 +1582,23 @@
         }
       }
     },
+    "attachFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرفاق صورة أو PDF"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attach photo or PDF"
+          }
+        }
+      }
+    },
     "authError": {
       "extractionState": "manual",
       "localizations": {
@@ -2309,6 +2343,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "{pct} from {amount}"
+          }
+        }
+      }
+    },
+    "changePhoto": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير الصورة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change photo"
           }
         }
       }
@@ -3350,6 +3401,23 @@
         }
       }
     },
+    "cover": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الغلاف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover"
+          }
+        }
+      }
+    },
     "createAccount": {
       "extractionState": "manual",
       "localizations": {
@@ -3499,6 +3567,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warranty"
+          }
+        }
+      }
+    },
+    "daysUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days"
           }
         }
       }
@@ -3941,6 +4026,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name"
+          }
+        }
+      }
+    },
+    "documentTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستند"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document"
           }
         }
       }
@@ -5396,13 +5498,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "في هذه النسخة التجريبية يُحفظ اسم الملف فقط. المسح بالكاميرا يأتي مع تطبيق الجوال."
+            "value": "عند ربط حسابك تُحفظ الملفات بشكل خاص على الخادم. في وضع البيانات التجريبية تبقى على هذا الجهاز."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In this preview only the file name is saved. Camera scanning comes with the phone app."
+            "value": "With your account connected, files are stored privately on your server. In sample-data mode they stay on this device."
           }
         }
       }
@@ -5420,6 +5522,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Files are saved on this device. They upload to your account once the server is connected."
+          }
+        }
+      }
+    },
+    "fileSize": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} كيلوبايت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} KB"
+          }
+        }
+      }
+    },
+    "fileTooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الملف كبير جدًا لوضع البيانات التجريبية (2 ميجابايت). اربط حسابك لحفظ الملفات الأكبر."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is too big for sample-data mode (2 MB). Connect your account to store larger files."
           }
         }
       }
@@ -8314,6 +8450,23 @@
         }
       }
     },
+    "noPhotos": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد صور بعد. أضف صورة ليعرف الجميع أي غرض هذا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos yet. Add one so everyone knows which item this is."
+          }
+        }
+      }
+    },
     "noProjects": {
       "extractionState": "manual",
       "localizations": {
@@ -8752,6 +8905,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start count"
+          }
+        }
+      }
+    },
+    "openFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الملف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open file"
           }
         }
       }
@@ -9538,6 +9708,23 @@
         }
       }
     },
+    "photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصور"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
     "pickAsset": {
       "extractionState": "manual",
       "localizations": {
@@ -9942,6 +10129,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Link"
+          }
+        }
+      }
+    },
+    "profilePhoto": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصورة الشخصية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile photo"
           }
         }
       }
@@ -10605,6 +10809,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove login"
+          }
+        }
+      }
+    },
+    "removePhoto": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف الصورة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove photo"
           }
         }
       }
@@ -12258,6 +12479,23 @@
         }
       }
     },
+    "setCover": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اجعلها الغلاف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make cover"
+          }
+        }
+      }
+    },
     "setupHousehold": {
       "extractionState": "manual",
       "localizations": {
@@ -13482,6 +13720,23 @@
         }
       }
     },
+    "takePhoto": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقاط صورة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take photo"
+          }
+        }
+      }
+    },
     "takenFrom": {
       "extractionState": "manual",
       "localizations": {
@@ -14141,6 +14396,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Upcoming leave"
+          }
+        }
+      }
+    },
+    "uploadFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الرفع: {message}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't upload: {message}"
           }
         }
       }

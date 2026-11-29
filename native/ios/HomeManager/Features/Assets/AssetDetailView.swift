@@ -10,6 +10,8 @@ struct AssetDetailView: View {
     @State private var showEdit = false
     @State private var showDocument = false
     @State private var showMileage = false
+    @State private var showReport = false
+    @State private var showSticker = false
 
     var body: some View {
         if let asset = store.asset(assetID) {
@@ -45,6 +47,20 @@ struct AssetDetailView: View {
                 .frame(maxWidth: .infinity)
                 .listRowBackground(Color.clear)
                 .accessibilityElement(children: .combine)
+            }
+
+            Section {
+                Button { showReport = true } label: { Label(L.t("reportProblem"), systemImage: "exclamationmark.bubble") }
+                if auth.isAdmin {
+                    Button { showSticker = true } label: {
+                        LabeledContent {
+                            EmptyView()
+                        } label: {
+                            Label(L.t("qrSticker"), systemImage: "qrcode")
+                            Text(L.t("qrStickerBody"))
+                        }
+                    }
+                }
             }
 
             Section(L.t("details")) {
@@ -153,6 +169,8 @@ struct AssetDetailView: View {
             DocumentSheet(ownerType: .asset, ownerId: asset.id, types: DocumentType.assetTypes)
         }
         .sheet(isPresented: $showMileage) { MileageSheet(asset: asset) }
+        .sheet(isPresented: $showReport) { ReportProblemSheet(presetAssetId: asset.id) }
+        .sheet(isPresented: $showSticker) { AssetStickerView(asset: asset) }
     }
 
     @ViewBuilder

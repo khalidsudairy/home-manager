@@ -1,30 +1,53 @@
 import SwiftUI
 
-/// Add or edit an expense by hand: amount, date, store, category, property, method, note.
-/// Typing a store that doesn't exist adds it (and matches existing stores and their aliases).
+/// Add or edit an expense (expenses/new.tsx): by hand or from a scanned receipt QR. Warns when it
+/// looks like a receipt already saved. Typing a store that doesn't exist adds it; names, aliases
+/// and VAT numbers are matched to existing stores first.
 struct ExpenseFormView: View {
     let existing: Expense?
+    var qr: ReceiptQR?
 
     @Environment(HouseholdStore.self) private var store
     @Environment(AuthService.self) private var auth
     @Environment(\.dismiss) private var dismiss
 
     @State private var amount = ""
+    @State private var vat = ""
     @State private var date = Dates.todayISO()
     @State private var storeId: String?
     @State private var newStoreName = ""
     @State private var categoryId = ""
     @State private var propertyId = ""
     @State private var method: ExpenseMethod = .mada
+    @State private var paidBy = "me"
     @State private var note = ""
+    @State private var assetId = ""
+    @State private var projectId = ""
     @State private var error: String?
+    @State private var duplicateOf: Expense?
     @State private var loaded = false
 
     private static let newStoreTag = "__new__"
 
+    init(existing: Expense?, qr: ReceiptQR? = nil) {
+        self.existing = existing
+        self.qr = qr
+    }
+
     var body: some View {
+        let isStaff = !auth.isAdmin
+        let workers = store.data.staff.filter { $0.status == .active && (propertyId.isEmpty || $0.propertyIds.contains(propertyId)) }
+        let assets = store.data.assets.filter { $0.propertyId == propertyId && $0.status != .wishlist }
+        let projects = store.data.projects.filter { $0.propertyId == propertyId && $0.status != .done }
         NavigationStack {
             Form {
+                if let qr {
+                    Section {
+                        Label(L.t("fromReceipt") + ": " + qr.seller + (qr.vatNumber.isEmpty ? "" : " · \(L.t("vatNumber")) \(qr.vatNumber)"),
+                              systemImage: "qrcode")
+                            .font(.footnote)
+                    }
+                }
                 Section {
                     AmountField(title: L.t("amount"), text: $amount, error: error)
                     ISODatePicker(title: L.t("date"), value: $date, range: Dates.date(from: "2000-01-01")...Date.now.addingTimeInterval(86_400))
@@ -41,10 +64,17 @@ struct ExpenseFormView: View {
                         Text(L.t("newStore")).tag(Self.newStoreTag)
                     }
                     if storeId == Self.newStoreTag {
-                        TextField(L.t("storeName"), text: $newStoreName)
+                        TextField(L.t("storeName"), text: $newStoreName, prompt: Text(L.t("storeSearch")))
                             .textInputAutocapitalization(.words)
-                        if let match = store.matchingShop(named: newStoreName) {
-                            Text(L.t("storeMatched", "store", match.name)).font(.footnote).foregroundStyle(Palette.muted)
+                        if let match = Match.shop(named: newStoreName, vatNumber: nil, in: store.data.stores) {
+                            Button {
+                                selectStore(match.id)
+                            } label: {
+                                Label(L.t("storeMatched", "store", match.name), systemImage: "link")
+                            }
+                        } else if !newStoreName.trimmingCharacters(in: .whitespaces).isEmpty {
+                            Text(L.t("addAsNewStore", "name", newStoreName.trimmingCharacters(in: .whitespaces)))
+                                .font(.footnote).foregroundStyle(Palette.muted)
                         }
                     }
                 }
@@ -54,9 +84,11 @@ struct ExpenseFormView: View {
                             Label(CategoryName.of(category), systemImage: Symbols.symbol(forIconName: category.icon)).tag(category.id)
                         }
                     }
-                    Picker(L.t("propertyKind"), selection: $propertyId) {
-                        ForEach(allowedProperties) { property in
-                            Label(PropertyName.of(property), systemImage: Symbols.property(property.kind)).tag(property.id)
+                    if allowedProperties.count > 1 {
+                        Picker(L.t("property"), selection: $propertyId) {
+                            ForEach(allowedProperties) { property in
+                                Label(PropertyName.of(property), systemImage: Symbols.property(property.kind)).tag(property.id)
+                            }
                         }
                     }
                     Picker(L.t("method"), selection: $method) {
@@ -64,20 +96,63 @@ struct ExpenseFormView: View {
                             Text(L.t("em_\(m.rawValue)")).tag(m)
                         }
                     }
+                    if !isStaff {
+                        Picker(L.t("paidBy"), selection: $paidBy) {
+                            Text(L.t("you")).tag("me")
+                            ForEach(workers) { Text($0.name).tag($0.id) }
+                        }
+                    }
+                    AmountField(title: L.t("vat"), text: $vat)
                 }
                 Section(L.t("note")) {
                     TextField(L.t("optional"), text: $note, axis: .vertical)
+                    if let original = existing?.noteOriginal, original != existing?.note {
+                        Text(L.t("corrected", "text", original)).font(.footnote).foregroundStyle(Palette.muted)
+                    }
                 }
-                if !auth.isAdmin {
+                if !isStaff && (!assets.isEmpty || !projects.isEmpty) {
+                    Section(L.t("linkTo")) {
+                        if !assets.isEmpty {
+                            Picker(L.t("asset"), selection: $assetId) {
+                                Text(L.t("none")).tag("")
+                                ForEach(assets) { Text($0.name).tag($0.id) }
+                            }
+                        }
+                        if !projects.isEmpty {
+                            Picker(L.t("project"), selection: $projectId) {
+                                Text(L.t("none")).tag("")
+                                ForEach(projects) { Text($0.name).tag($0.id) }
+                            }
+                        }
+                    }
+                }
+                if isStaff {
                     Section { NoteText(text: L.t("staffExpenseApproval")) }
                 }
+                if let duplicateOf {
+                    Section {
+                        Label {
+                            Text(L.t("duplicateWarning", [
+                                "store": store.shop(duplicateOf.storeId)?.name ?? "—",
+                                "amount": Fmt.money(duplicateOf.amount),
+                                "date": Fmt.date(duplicateOf.date),
+                            ]))
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Palette.warning)
+                        }
+                        Button(L.t("saveAnyway")) { save(force: true) }
+                    }
+                }
             }
-            .navigationTitle(existing == nil ? L.t("addExpense") : L.t("editExpense"))
+            .navigationTitle(existing == nil ? L.t("newExpense") : L.t("editExpense"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                SheetToolbar(confirmTitle: L.t("save"), onCancel: { dismiss() }, onConfirm: save)
+                SheetToolbar(confirmTitle: L.t("save"), onCancel: { dismiss() }) { save(force: false) }
             }
             .onAppear(perform: load)
+            .onChange(of: amount) { duplicateOf = nil }
+            .onChange(of: date) { duplicateOf = nil }
+            .onChange(of: storeId) { duplicateOf = nil }
         }
     }
 
@@ -89,8 +164,9 @@ struct ExpenseFormView: View {
 
     private func selectStore(_ id: String) {
         storeId = id.isEmpty ? nil : id
-        if let shop = store.shop(id), let category = shop.defaultCategoryId, store.category(category) != nil {
-            categoryId = category
+        if let shop = store.shop(id) {
+            newStoreName = ""
+            if let category = shop.defaultCategoryId, store.category(category) != nil { categoryId = category }
         }
     }
 
@@ -99,21 +175,39 @@ struct ExpenseFormView: View {
         loaded = true
         if let existing {
             amount = Amounts.editable(existing.amount)
+            vat = existing.vat.map(Amounts.editable) ?? ""
             date = existing.date
             storeId = existing.storeId
             categoryId = existing.categoryId
             propertyId = existing.propertyId
             method = existing.method
+            paidBy = existing.paidByStaffId ?? "me"
             note = existing.note ?? ""
-        } else {
-            categoryId = store.data.categories.first?.id ?? ""
-            let active = store.effectivePropertyFilter
-            propertyId = allowedProperties.contains { $0.id == active } ? active : (allowedProperties.first?.id ?? "")
-            if !auth.isAdmin { method = .staffCash }
+            assetId = existing.links?.assetId ?? ""
+            projectId = existing.links?.projectId ?? ""
+            return
+        }
+        categoryId = store.data.categories.first { $0.id == "cat-groceries" }?.id ?? store.data.categories.first?.id ?? ""
+        let active = store.effectivePropertyFilter
+        propertyId = allowedProperties.contains { $0.id == active } ? active : (allowedProperties.first?.id ?? "")
+        if !auth.isAdmin {
+            method = .staffCash
+            paidBy = auth.session?.staffId ?? "me"
+        }
+        if let qr {
+            amount = Amounts.editable(qr.total)
+            vat = qr.vat > 0 ? Amounts.editable(qr.vat) : ""
+            if let receiptDate = Zatca.date(qr) { date = receiptDate }
+            if let match = Match.shop(named: qr.seller, vatNumber: qr.vatNumber, in: store.data.stores) {
+                selectStore(match.id)
+            } else {
+                storeId = Self.newStoreTag
+                newStoreName = qr.seller
+            }
         }
     }
 
-    private func save() {
+    private func save(force: Bool) {
         guard let value = Amounts.positive(amount) else {
             error = L.t("invalidAmount")
             return
@@ -122,28 +216,61 @@ struct ExpenseFormView: View {
             error = L.t("required")
             return
         }
-        var finalStoreId = storeId
-        if storeId == Self.newStoreTag {
-            let typed = newStoreName.trimmingCharacters(in: .whitespaces)
-            finalStoreId = typed.isEmpty ? nil : store.shopForTypedName(typed, defaultCategoryId: categoryId).id
-        }
         let isStaff = !auth.isAdmin
+        var finalStoreId = storeId == Self.newStoreTag ? nil : storeId
+        let typed = newStoreName.trimmingCharacters(in: .whitespaces)
+        if !force, let duplicate = ExpenseMath.findDuplicate(store.data.expenses, id: existing?.id, date: date, amount: value,
+                                                            storeId: finalStoreId ?? (typed.isEmpty ? nil : store.matchingShop(named: typed)?.id),
+                                                            qr: qr ?? existing?.receipt?.qr) {
+            duplicateOf = duplicate
+            return
+        }
+        if storeId == Self.newStoreTag, !typed.isEmpty {
+            if let match = Match.shop(named: typed, vatNumber: qr?.vatNumber, in: store.data.stores) {
+                finalStoreId = match.id
+            } else {
+                var shop = store.shopForTypedName(typed, defaultCategoryId: categoryId)
+                if let qr, typed == qr.seller, !qr.vatNumber.isEmpty, shop.vatNumber == nil {
+                    shop.vatNumber = qr.vatNumber
+                    store.save(shop)
+                }
+                finalStoreId = shop.id
+            }
+        }
+        let payer = paidBy != "me" ? store.staff(paidBy) : nil
         var expense = existing ?? Expense(
             id: IDs.new("exp"), date: date, amount: value, categoryId: categoryId, propertyId: propertyId,
-            method: method, paidByName: auth.displayName, status: isStaff ? .pending : .approved, source: .manual
+            method: method, paidByName: auth.displayName, status: isStaff ? .pending : .approved, source: qr == nil ? .manual : .qr
         )
         expense.date = date
         expense.amount = value
+        expense.vat = Amounts.positive(vat)
         expense.storeId = finalStoreId
         expense.categoryId = categoryId
         expense.propertyId = propertyId
         expense.method = method
         expense.note = HouseholdStore.clean(note)
-        if existing == nil {
-            expense.createdBy = auth.session?.userId
-            if isStaff { expense.paidByStaffId = auth.session?.staffId }
+        if isStaff {
+            if existing == nil {
+                expense.paidByStaffId = auth.session?.staffId
+                expense.paidByName = auth.displayName
+            }
+        } else {
+            expense.paidByStaffId = payer?.id
+            expense.paidByName = payer?.name ?? (existing?.paidByStaffId == nil ? (existing?.paidByName ?? auth.displayName) : auth.displayName)
+            var links = expense.links ?? ExpenseLinks()
+            links.assetId = assetId.isEmpty ? nil : assetId
+            links.projectId = projectId.isEmpty ? nil : projectId
+            let empty = links == ExpenseLinks()
+            expense.links = empty ? nil : links
         }
-        store.save(expense)
+        if let qr {
+            var receipt = expense.receipt ?? ExpenseReceipt()
+            receipt.qr = qr
+            expense.receipt = receipt
+        }
+        if existing == nil { expense.createdBy = auth.session?.userId }
+        store.saveExpense(expense, byStaff: isStaff)
         dismiss()
     }
 }
@@ -152,11 +279,14 @@ struct ExpenseDetailView: View {
     let expenseID: String
     @Environment(HouseholdStore.self) private var store
     @Environment(AuthService.self) private var auth
+    @Environment(\.dismiss) private var dismiss
     @State private var showEdit = false
+    @State private var confirmDelete = false
 
     var body: some View {
         if let expense = store.data.expenses.first(where: { $0.id == expenseID }) {
             let shop = store.shop(expense.storeId)
+            let canEdit = auth.isAdmin || (expense.paidByStaffId != nil && expense.paidByStaffId == auth.session?.staffId && expense.status == .pending)
             Form {
                 Section {
                     HStack(spacing: 14) {
@@ -171,13 +301,20 @@ struct ExpenseDetailView: View {
                 Section {
                     LabeledContent(L.t("date"), value: Fmt.date(expense.date))
                     LabeledContent(L.t("category"), value: CategoryName.of(store.category(expense.categoryId)))
-                    LabeledContent(L.t("propertyKind"), value: PropertyName.of(id: expense.propertyId, in: store))
+                    LabeledContent(L.t("property"), value: PropertyName.of(id: expense.propertyId, in: store))
                     LabeledContent(L.t("method"), value: L.t("em_\(expense.method.rawValue)"))
                     LabeledContent(L.t("paidBy"), value: expense.paidByName)
                     if let vat = expense.vat { LabeledContent(L.t("vat"), value: Fmt.money(vat)) }
                     LabeledContent(L.t("status")) {
                         StatusBadge(text: L.t("status_\(expense.status.rawValue)"),
                                     tone: expense.status == .approved ? .success : expense.status == .pending ? .warning : .danger)
+                    }
+                }
+                if let qr = expense.receipt?.qr {
+                    Section(L.t("fromReceipt")) {
+                        LabeledContent(L.t("seller"), value: qr.seller)
+                        if !qr.vatNumber.isEmpty { LabeledContent(L.t("vatNumber"), value: qr.vatNumber) }
+                        LabeledContent(L.t("total"), value: Fmt.money(qr.total))
                     }
                 }
                 if let note = expense.note {
@@ -188,26 +325,46 @@ struct ExpenseDetailView: View {
                         }
                     }
                 }
-                if let projectId = expense.links?.projectId, let project = store.project(projectId) {
-                    Section { LabeledContent(L.t("projects"), value: project.name) }
+                let asset = store.asset(expense.links?.assetId)
+                let project = store.project(expense.links?.projectId)
+                if asset != nil || project != nil {
+                    Section(L.t("linkTo")) {
+                        if let asset {
+                            NavigationLink(value: AppRoute.asset(asset.id)) { LabeledContent(L.t("asset"), value: asset.name) }
+                        }
+                        if let project {
+                            NavigationLink(value: AppRoute.project(project.id)) { LabeledContent(L.t("project"), value: project.name) }
+                        }
+                    }
                 }
                 if auth.isAdmin && expense.status == .pending {
                     Section {
-                        Button { store.approve(expense) } label: { Label(L.t("approve"), systemImage: "checkmark.circle") }
-                        Button(role: .destructive) { store.reject(expense) } label: { Label(L.t("reject"), systemImage: "xmark.circle") }
+                        Button { store.setStatus(expense, .approved) } label: { Label(L.t("approve"), systemImage: "checkmark.circle") }
+                        Button(role: .destructive) { store.setStatus(expense, .rejected) } label: { Label(L.t("reject"), systemImage: "xmark.circle") }
+                    }
+                }
+                if canEdit {
+                    Section {
+                        Button(L.t("delete"), role: .destructive) { confirmDelete = true }
                     }
                 }
             }
             .navigationTitle(shop?.name ?? L.t("expense"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if auth.isAdmin || expense.createdBy == auth.session?.userId {
+                if canEdit {
                     ToolbarItem(placement: .primaryAction) {
                         Button { showEdit = true } label: { Label(L.t("edit"), systemImage: "pencil") }
                     }
                 }
             }
             .sheet(isPresented: $showEdit) { ExpenseFormView(existing: expense) }
+            .confirmationDialog(L.t("confirmDelete"), isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button(L.t("deleteConfirm"), role: .destructive) {
+                    store.deleteExpense(expense)
+                    dismiss()
+                }
+            }
         } else {
             ContentUnavailableView(L.t("expense"), systemImage: "creditcard")
         }

@@ -1,48 +1,217 @@
 import SwiftUI
 
-/// Maintenance jobs: due and overdue first, then scheduled, then done.
+enum MaintenanceSegment: String, CaseIterable, Identifiable {
+    case due, repairs, reports, history
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .due: L.t("segDue")
+        case .repairs: L.t("segRepairs")
+        case .reports: L.t("segReports")
+        case .history: L.t("segHistory")
+        }
+    }
+}
+
+/// Maintenance (maintenance/index.tsx): recurring jobs due, open repairs, problem reports (turn
+/// them into repair jobs or dismiss them), and history.
 struct MaintenanceListView: View {
+    var initialSegment: MaintenanceSegment = .due
+
     @Environment(HouseholdStore.self) private var store
+    @State private var segment: MaintenanceSegment = .due
     @State private var showAdd = false
+    @State private var showReport = false
+    @State private var openedJob: String?
+    @State private var started = false
 
     var body: some View {
         let jobs = store.data.jobs.filter { store.isVisible(propertyId: $0.propertyId) }
-        let open = jobs.filter { $0.status != .done }.sorted { ($0.nextDue ?? "9999") < ($1.nextDue ?? "9999") }
-        let done = jobs.filter { $0.status == .done }.sorted { $0.title < $1.title }
+        let due = jobs.filter { $0.kind == .recurring && $0.status != .done }.sorted { ($0.nextDue ?? "9999") < ($1.nextDue ?? "9999") }
+        let repairs = jobs.filter { $0.kind == .repair && $0.status != .done }
+        let reports = store.data.reports.filter { store.isVisible(propertyId: $0.propertyId) }.sorted { $0.date > $1.date }
+        let jobIds = Set(jobs.map(\.id))
+        let history = store.data.jobLogs.filter { jobIds.contains($0.jobId) }.sorted { $0.date > $1.date }
         List {
-            if !open.isEmpty {
-                Section(L.t("jobsOpen")) {
-                    ForEach(open) { job in
-                        NavigationLink(value: AppRoute.job(job.id)) { JobRow(job: job) }
-                            .swipeActions(edge: .leading) {
-                                Button { store.completeJob(job, cost: nil, providerId: nil, note: nil) } label: {
-                                    Label(L.t("markJobDone"), systemImage: "checkmark")
-                                }
-                                .tint(Palette.success)
-                            }
+            Picker(L.t("maintenance"), selection: $segment) {
+                ForEach(MaintenanceSegment.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+
+            switch segment {
+            case .due:
+                jobRows(due)
+            case .repairs:
+                jobRows(repairs)
+            case .reports:
+                if reports.isEmpty {
+                    Text(L.t("noReports")).foregroundStyle(Palette.muted)
+                }
+                ForEach(reports) { report in
+                    ReportRow(report: report) { job in openedJob = job.id }
+                }
+            case .history:
+                if history.isEmpty {
+                    Text(L.t("noHistory")).foregroundStyle(Palette.muted)
+                }
+                ForEach(history) { log in
+                    LabeledContent {
+                        Text(log.cost.map(Fmt.money) ?? "").monospacedDigit()
+                    } label: {
+                        Text(store.job(log.jobId)?.title ?? "")
+                        Text([Fmt.date(log.date), store.provider(log.providerId)?.name, log.note].compactMap { $0 }.joined(separator: " · "))
                     }
                 }
-            }
-            if !done.isEmpty {
-                Section(L.t("jobsDone")) {
-                    ForEach(done) { job in
-                        NavigationLink(value: AppRoute.job(job.id)) { JobRow(job: job) }
-                    }
-                }
-            }
-        }
-        .overlay {
-            if jobs.isEmpty {
-                ContentUnavailableView(L.t("noJobs"), systemImage: "wrench.and.screwdriver", description: Text(L.t("noJobsBody")))
             }
         }
         .navigationTitle(L.t("maintenance"))
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button { showReport = true } label: { Label(L.t("reportProblem"), systemImage: "exclamationmark.bubble") }
                 Button { showAdd = true } label: { Label(L.t("addJob"), systemImage: "plus") }
             }
         }
         .sheet(isPresented: $showAdd) { JobFormView(existing: nil) }
+        .sheet(isPresented: $showReport) { ReportProblemSheet(presetAssetId: nil) }
+        .navigationDestination(item: $openedJob) { JobDetailView(jobID: $0) }
+        .onAppear {
+            if !started {
+                started = true
+                segment = initialSegment
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func jobRows(_ jobs: [MaintenanceJob]) -> some View {
+        if jobs.isEmpty {
+            Text(L.t("noJobs")).foregroundStyle(Palette.muted)
+        }
+        ForEach(jobs) { job in
+            NavigationLink(value: AppRoute.job(job.id)) { JobRow(job: job) }
+                .swipeActions(edge: .leading) {
+                    Button { store.completeJob(job, cost: nil, providerId: nil, note: nil) } label: {
+                        Label(L.t("markJobDone"), systemImage: "checkmark")
+                    }
+                    .tint(Palette.success)
+                }
+        }
+    }
+}
+
+/// A problem report with "Create repair job" and "Dismiss" while it's new.
+private struct ReportRow: View {
+    var report: ProblemReport
+    var onConverted: (MaintenanceJob) -> Void
+    @Environment(HouseholdStore.self) private var store
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top, spacing: 14) {
+                IconTile(systemImage: "exclamationmark.bubble", tone: report.status == .new ? .warning : .neutral)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(report.description).font(.body.weight(.semibold))
+                    Text([store.asset(report.assetId)?.name, L.t("reportedBy", "name", report.reportedByName), Fmt.date(report.date)]
+                        .compactMap { $0 }.joined(separator: " · "))
+                        .font(.subheadline).foregroundStyle(Palette.muted)
+                    if let original = report.descriptionOriginal, original != report.description {
+                        Text(L.t("corrected", "text", original)).font(.footnote).foregroundStyle(Palette.muted)
+                    }
+                }
+            }
+            if report.status == .new {
+                HStack(spacing: 8) {
+                    Button {
+                        onConverted(store.convertToJob(report))
+                    } label: {
+                        Label(L.t("convertToJob"), systemImage: "wrench.and.screwdriver")
+                    }
+                    .buttonStyle(.glass)
+                    Button(L.t("dismiss")) { store.dismiss(report) }
+                        .buttonStyle(.glass)
+                }
+                .controlSize(.small)
+            } else {
+                StatusBadge(text: L.t("report_\(report.status.rawValue)"), tone: report.status == .converted ? .success : .neutral)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// Report a problem (reports/new.tsx), optionally for one asset. Staff and Admins can report;
+/// Admins turn reports into repair jobs in Maintenance.
+struct ReportProblemSheet: View {
+    let presetAssetId: String?
+    @Environment(HouseholdStore.self) private var store
+    @Environment(AuthService.self) private var auth
+    @Environment(\.dismiss) private var dismiss
+    @State private var propertyId = ""
+    @State private var assetId = ""
+    @State private var text = ""
+    @State private var error: String?
+
+    var body: some View {
+        let choices = store.data.assets.filter { $0.propertyId == propertyId && ![.wishlist, .sold, .disposed].contains($0.status) }
+        NavigationStack {
+            Form {
+                if properties.count > 1 {
+                    Picker(L.t("property"), selection: $propertyId) {
+                        ForEach(properties) { Text(PropertyName.of($0)).tag($0.id) }
+                    }
+                    .onChange(of: propertyId) { _, _ in
+                        if presetAssetId == nil { assetId = "" }
+                    }
+                }
+                if !choices.isEmpty {
+                    Picker(L.t("whichItem"), selection: $assetId) {
+                        Text(L.t("none")).tag("")
+                        ForEach(choices) { asset in
+                            Label(asset.name, systemImage: Symbols.asset(asset.type)).tag(asset.id)
+                        }
+                    }
+                }
+                Section {
+                    TextField(L.t("problemDescription"), text: $text, axis: .vertical)
+                        .lineLimit(3...8)
+                    if let error { Text(error).font(.footnote).foregroundStyle(Palette.danger) }
+                } footer: {
+                    Text(L.t("autocorrectNote"))
+                }
+            }
+            .navigationTitle(L.t("reportProblem"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                SheetToolbar(confirmTitle: L.t("sendReport"), onCancel: { dismiss() }) {
+                    guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !propertyId.isEmpty else {
+                        error = L.t("required")
+                        return
+                    }
+                    store.addReport(propertyId: propertyId, assetId: assetId.isEmpty ? nil : assetId, description: text,
+                                    reportedByName: auth.displayName, staffId: auth.isAdmin ? nil : auth.session?.staffId)
+                    dismiss()
+                }
+            }
+            .onAppear {
+                if let preset = store.asset(presetAssetId) {
+                    propertyId = preset.propertyId
+                    assetId = preset.id
+                } else if propertyId.isEmpty {
+                    let active = store.effectivePropertyFilter
+                    propertyId = properties.contains { $0.id == active } ? active : (properties.first?.id ?? "")
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    /// Staff report at the properties they work at.
+    private var properties: [Property] {
+        guard !auth.isAdmin, let ids = auth.session?.propertyIds, !ids.isEmpty else { return store.data.properties }
+        return store.data.properties.filter { ids.contains($0.id) }
     }
 }
 

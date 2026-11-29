@@ -9,6 +9,7 @@ enum AppTab: String, Hashable, CaseIterable {
 struct MainTabView: View {
     @Environment(AuthService.self) private var auth
     @SceneStorage("selectedTab") private var selection: AppTab = .home
+    @State private var openAsset: String?
 
     var body: some View {
         TabView(selection: $selection) {
@@ -24,7 +25,7 @@ struct MainTabView: View {
                 ExpensesSplitView()
             }
             Tab(L.t("tabAssets"), systemImage: "shippingbox", value: AppTab.assets) {
-                AssetsSplitView()
+                AssetsSplitView(selectedID: $openAsset)
             }
             Tab(L.t("tabMore"), systemImage: "ellipsis.circle", value: AppTab.more) {
                 MoreSplitView()
@@ -34,6 +35,12 @@ struct MainTabView: View {
         .tabBarMinimizeBehavior(.onScrollDown)
         .onAppear {
             if !auth.isAdmin && selection == .staff { selection = .home }
+        }
+        .onOpenURL { url in
+            if let id = DeepLink.assetID(from: url) {
+                selection = .assets
+                openAsset = id
+            }
         }
     }
 }

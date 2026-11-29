@@ -108,16 +108,32 @@ extension ExpenseMath {
         return statement.amount > average * 1.6
     }
 
-    /// The renewal after `nextRenewal`: a year later, or a month later (day clamped to the month).
+    /// The renewal after `nextRenewal`: a year later, or a month later, with the day clamped to the
+    /// month (unlike the web, a 29 Feb yearly renewal becomes 28 Feb instead of an invalid date).
     static func nextRenewal(_ sub: SubscriptionItem) -> ISODate {
-        let d = Dates.parse(sub.nextRenewal)
-        if sub.cycle == .yearly {
-            return "\(d.year + 1)-\(Dates.pad(d.month))-\(Dates.pad(d.day))"
-        }
-        return Dates.addMonths(toDate: sub.nextRenewal, 1)
+        Dates.addMonths(toDate: sub.nextRenewal, sub.cycle == .yearly ? 12 : 1)
     }
 
     static func monthlyCost(_ sub: SubscriptionItem) -> Double {
         sub.cycle == .yearly ? round2(sub.amount / 12) : sub.amount
+    }
+}
+
+extension ExpenseMath {
+    private static func csvCell(_ value: String?) -> String {
+        let s = value ?? ""
+        guard s.contains(",") || s.contains("\"") || s.contains("\n") else { return s }
+        return "\"\(s.replacingOccurrences(of: "\"", with: "\"\""))\""
+    }
+
+    /// CSV for a month of expenses (`expensesCSV` in expenses.ts). Starts with a byte-order mark so
+    /// Excel reads Arabic text correctly.
+    static func csv(_ expenses: [Expense], storeName: (String?) -> String?, category: (String) -> String, property: (String) -> String) -> String {
+        let header = ["Date", "Amount (SAR)", "VAT", "Store", "Category", "Property", "Paid by", "Method", "Status", "Note"]
+        let rows = expenses.sorted { $0.date < $1.date }.map { e -> [String?] in
+            [e.date, String(format: "%.2f", e.amount), e.vat.map { String(format: "%.2f", $0) }, storeName(e.storeId),
+             category(e.categoryId), property(e.propertyId), e.paidByName, e.method.rawValue, e.status.rawValue, e.note]
+        }
+        return "\u{FEFF}" + ([header.map { Optional($0) }] + rows).map { $0.map(csvCell).joined(separator: ",") }.joined(separator: "\n")
     }
 }

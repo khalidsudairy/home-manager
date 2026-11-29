@@ -227,6 +227,47 @@ final class AuthService {
         }
     }
 
+    // MARK: - Invites and the activity log
+
+    /// Creates an invite code for another Admin (`household_invites`; the server fills in the code).
+    func createInvite() async throws -> String {
+        guard let client, let householdId = session?.householdId, session?.isPreview == false else { throw SupabaseError.notConfigured }
+        let body = try JSONEncoder().encode([["household_id": householdId]])
+        let rows: [InviteRow] = try await client.insert("household_invites", body: body, select: "code")
+        guard let code = rows.first?.code else { throw SupabaseError.decoding("No invite code returned") }
+        return code
+    }
+
+    struct ActivityItem: Identifiable, Sendable {
+        var id: Int
+        var who: String
+        var collection: String
+        var recordId: String
+        var action: String
+        var at: Date?
+    }
+
+    /// The server's activity log (Admins only), newest first, with member names.
+    func loadActivity(limit: Int = 200) async throws -> [ActivityItem] {
+        guard let client, let householdId = session?.householdId, session?.isPreview == false else { return [] }
+        let rows: [ActivityRow] = try await client.select("activity", query: [
+            .init(name: "select", value: "id,user_id,collection,record_id,action,at"),
+            .init(name: "household_id", value: "eq.\(householdId)"),
+            .init(name: "order", value: "at.desc"),
+            .init(name: "limit", value: String(limit)),
+        ])
+        let members: [MemberNameRow] = (try? await client.select("household_members", query: [
+            .init(name: "select", value: "user_id,display_name"),
+            .init(name: "household_id", value: "eq.\(householdId)"),
+        ])) ?? []
+        let names = Dictionary(members.map { ($0.userId, $0.displayName) }, uniquingKeysWith: { a, _ in a })
+        return rows.map { row in
+            let name = row.userId.flatMap { names[$0] }.flatMap { $0.isEmpty ? nil : $0 } ?? "—"
+            return ActivityItem(id: row.id, who: name, collection: row.collection, recordId: row.recordId, action: row.action,
+                                at: Fmt.timestamp(row.at))
+        }
+    }
+
     // MARK: - Staff logins (Admin only, `staff-login` edge function)
 
     func createStaffLogin(for staff: Staff, username: String, pin: String) async throws {
@@ -234,7 +275,7 @@ final class AuthService {
         guard Self.isValidUsername(username) else { throw AuthError.badUsername }
         guard Self.isValidPIN(pin) else { throw AuthError.badPIN }
         let body = try JSONEncoder().encode(StaffLoginRequest(action: "create", staffId: staff.id, username: Self.normalizedUsername(username),
-                                                              pin: pin, propertyIds: staff.propertyIds))
+                                                              pin: pin, propertyIds: staff.propertyIds, displayName: staff.name))
         let result: StaffLoginResult = try await client.invokeFunction("staff-login", body: body)
         var updated = staff
         updated.userId = result.userId
@@ -318,4 +359,34 @@ private struct StaffLoginRequest: Encodable, Sendable {
     var username: String?
     var pin: String?
     var propertyIds: [String]?
+    var displayName: String?
+}
+
+private struct InviteRow: Decodable, Sendable {
+    var code: String
+}
+
+private struct ActivityRow: Decodable, Sendable {
+    var id: Int
+    var userId: String?
+    var collection: String
+    var recordId: String
+    var action: String
+    var at: String
+
+    enum CodingKeys: String, CodingKey {
+        case id, collection, action, at
+        case userId = "user_id"
+        case recordId = "record_id"
+    }
+}
+
+private struct MemberNameRow: Decodable, Sendable {
+    var userId: String
+    var displayName: String
+
+    enum CodingKeys: String, CodingKey {
+        case userId = "user_id"
+        case displayName = "display_name"
+    }
 }

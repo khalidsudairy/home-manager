@@ -69,6 +69,20 @@ struct SettingsView: View {
                 }
             }
 
+            if !auth.isPreview && auth.isAdmin {
+                InviteSection()
+            }
+
+            if auth.isAdmin {
+                Section {
+                    NavigationLink {
+                        ActivityView()
+                    } label: {
+                        Label(L.t("activityLog"), systemImage: "clock.arrow.circlepath")
+                    }
+                }
+            }
+
             if !auth.isPreview {
                 Section(L.t("account")) {
                     LabeledContent(L.t("syncStatus"), value: syncStatusText)

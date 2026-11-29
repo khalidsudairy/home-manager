@@ -190,7 +190,8 @@ struct StoreTests {
     @Test func staffFormKeepsRaises() {
         let base = PayrollTests.person(levels: [("2024-01", 2000), ("2025-01", 2200)])
         let input = StaffInput(name: " New Name ", role: .cook, nationality: "X", phone: "", startDate: "2024-02-01", salary: 9999,
-                               propertyIds: ["p1"], mainPropertyId: "p9", status: .active, endDate: nil, iqama: nil, passport: nil, contract: nil)
+                               propertyIds: ["p1"], mainPropertyId: "p9", status: .active, endDate: nil, iqama: nil, passport: nil, contract: nil,
+                               leaveAllowanceDays: 30)
         let updated = HouseholdStore.apply(input, to: base)
         #expect(updated.name == "New Name")
         #expect(updated.phone == nil)

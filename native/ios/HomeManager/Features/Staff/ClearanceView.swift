@@ -39,23 +39,24 @@ struct ClearanceView: View {
                     ISODatePicker(title: L.t("lastWorkingDay"), value: $lastDay)
                 }
 
-                ForEach($lines) { $line in
+                ForEach(lines) { item in
+                    let line = binding(item.id)
                     Section {
-                        Picker(L.t("owed"), selection: $line.kind) {
+                        Picker(L.t("owed"), selection: line.kind) {
                             Text(L.t("owed")).tag(ClearanceLineKind.owed)
                             Text(L.t("deducted")).tag(ClearanceLineKind.deducted)
                         }
                         .pickerStyle(.segmented)
-                        TextField(L.t("lineLabelEn"), text: $line.labelEn)
+                        TextField(L.t("lineLabelEn"), text: line.labelEn)
                             .environment(\.layoutDirection, .leftToRight)
-                        TextField(L.t("lineLabelAr"), text: $line.labelAr)
+                        TextField(L.t("lineLabelAr"), text: line.labelAr)
                             .environment(\.layoutDirection, .rightToLeft)
                         AmountField(title: L.t("amount"), text: Binding(
-                            get: { Amounts.editable(line.amount) },
-                            set: { line.amount = Amounts.parse($0) ?? 0 }
+                            get: { Amounts.editable(line.wrappedValue.amount) },
+                            set: { line.wrappedValue.amount = Amounts.parse($0) ?? 0 }
                         ))
                         Button(L.t("delete"), role: .destructive) {
-                            lines.removeAll { $0.id == line.id }
+                            lines.removeAll { $0.id == item.id }
                         }
                     }
                 }
@@ -128,6 +129,16 @@ struct ClearanceView: View {
             }
             .onAppear(perform: load)
         }
+    }
+
+    /// A binding to one line by id (safe while lines are being removed).
+    private func binding(_ id: String) -> Binding<ClearanceLine> {
+        Binding(
+            get: { lines.first { $0.id == id } ?? ClearanceLine(id: id, labelEn: "", labelAr: "", amount: 0, kind: .owed) },
+            set: { newValue in
+                if let index = lines.firstIndex(where: { $0.id == id }) { lines[index] = newValue }
+            }
+        )
     }
 
     private var householdName: String {

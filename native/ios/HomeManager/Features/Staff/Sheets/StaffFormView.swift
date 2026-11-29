@@ -25,6 +25,7 @@ struct StaffFormView: View {
     @State private var passportExpiry: ISODate?
     @State private var contractStart: ISODate?
     @State private var contractEnd: ISODate?
+    @State private var allowance = "30"
     @State private var errors: [String: String] = [:]
     @State private var loaded = false
 
@@ -108,6 +109,11 @@ struct StaffFormView: View {
                     OptionalDatePicker(title: L.t("contractStart"), value: $contractStart)
                     OptionalDatePicker(title: L.t("contractEnd"), value: $contractEnd)
                 }
+                Section {
+                    AmountFieldPlain(title: L.t("leaveAllowance"), unit: L.t("daysUnit"), text: $allowance)
+                } footer: {
+                    Text(L.t("leaveAllowanceHint"))
+                }
             }
             .navigationTitle(existing == nil ? L.t("newStaffTitle") : L.t("editStaffTitle"))
             .navigationBarTitleDisplayMode(.inline)
@@ -159,6 +165,7 @@ struct StaffFormView: View {
         passportExpiry = existing.passport?.expiry
         contractStart = existing.contract?.start
         contractEnd = existing.contract?.end
+        allowance = existing.leaveAllowanceDays.map(Amounts.editable) ?? ""
     }
 
     private func save(levels: [SalaryLevel]) {
@@ -189,7 +196,8 @@ struct StaffFormView: View {
             endDate: status == .left ? endDate : nil,
             iqama: !iqama.isEmpty ? iqamaExpiry.map { NumberedPaper(number: iqama, expiry: $0) } : nil,
             passport: !passport.isEmpty ? passportExpiry.map { NumberedPaper(number: passport, expiry: $0) } : nil,
-            contract: contract
+            contract: contract,
+            leaveAllowanceDays: Amounts.positive(allowance)
         )
         if let existing {
             store.updateStaff(existing.id, input)

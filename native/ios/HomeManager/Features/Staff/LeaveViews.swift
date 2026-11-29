@@ -224,7 +224,7 @@ struct StaffCalendarView: View {
                             Avatar(name: person.name, hue: person.hue, size: 36)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(person.name).font(.body.weight(.semibold))
-                                Text("\(L.t("leave_\(leave.type.rawValue)")) · \(LeaveText.range(leave))")
+                                Text(verbatim: "\(L.t("leave_\(leave.type.rawValue)")) · \(LeaveText.range(leave))")
                                     .font(.subheadline).foregroundStyle(Palette.muted)
                             }
                         }
@@ -242,7 +242,7 @@ struct StaffCalendarView: View {
                             Avatar(name: person.name, hue: person.hue, size: 40)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(person.name).font(.body.weight(.semibold))
-                                Text("\(L.t("leave_\(leave.type.rawValue)")) · \(LeaveText.range(leave))")
+                                Text(verbatim: "\(L.t("leave_\(leave.type.rawValue)")) · \(LeaveText.range(leave))")
                                     .font(.subheadline).foregroundStyle(Palette.muted)
                             }
                             Spacer(minLength: 8)
