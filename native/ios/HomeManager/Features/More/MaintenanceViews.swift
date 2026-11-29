@@ -59,7 +59,7 @@ struct JobRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(job.title).font(.body.weight(.semibold))
                 Text([store.asset(job.assetId)?.name, PropertyName.of(id: job.propertyId, in: store),
-                      job.everyMonths.map { L.t("everyMonths", "n", String($0)) }]
+                      job.everyMonths.map { L.plural("everyNMonths", $0) }]
                     .compactMap { $0 }.joined(separator: " · "))
                     .font(.subheadline)
                     .foregroundStyle(Palette.muted)
@@ -92,7 +92,7 @@ struct JobDetailView: View {
                     if let asset = store.asset(job.assetId) {
                         NavigationLink(value: AppRoute.asset(asset.id)) { LabeledContent(L.t("asset"), value: asset.name) }
                     }
-                    if let months = job.everyMonths { LabeledContent(L.t("repeatLabel"), value: L.t("everyMonths", "n", String(months))) }
+                    if let months = job.everyMonths { LabeledContent(L.t("repeatLabel"), value: L.plural("everyNMonths", months)) }
                     if let due = job.nextDue { LabeledContent(L.t("nextDue"), value: Fmt.date(due)) }
                     if let provider = store.provider(job.providerId) {
                         NavigationLink(value: AppRoute.provider(provider.id)) { LabeledContent(L.t("providerLabel"), value: provider.name) }
@@ -194,7 +194,7 @@ struct JobFormView: View {
                     .pickerStyle(.segmented)
                     if kind == .recurring {
                         Stepper(value: $everyMonths, in: 1...36) {
-                            LabeledContent(L.t("repeatLabel"), value: L.t("everyMonths", "n", String(everyMonths)))
+                            LabeledContent(L.t("repeatLabel"), value: L.plural("everyNMonths", everyMonths))
                         }
                     }
                     OptionalDatePicker(title: L.t("nextDue"), value: $nextDue)

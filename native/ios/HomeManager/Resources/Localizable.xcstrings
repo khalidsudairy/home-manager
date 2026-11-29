@@ -273,6 +273,23 @@
         }
       }
     },
+    "actions": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجراءات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions"
+          }
+        }
+      }
+    },
     "activeLabel": {
       "extractionState": "manual",
       "localizations": {
@@ -2109,6 +2126,23 @@
         }
       }
     },
+    "call": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصال"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call"
+          }
+        }
+      }
+    },
     "cancel": {
       "extractionState": "manual",
       "localizations": {
@@ -2228,6 +2262,23 @@
         }
       }
     },
+    "cat_unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون تصنيف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uncategorized"
+          }
+        }
+      }
+    },
     "category": {
       "extractionState": "manual",
       "localizations": {
@@ -2292,6 +2343,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose a photo or PDF"
+          }
+        }
+      }
+    },
+    "chooseFileFromFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر من الملفات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose from Files"
+          }
+        }
+      }
+    },
+    "choosePhoto": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر صورة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a photo"
           }
         }
       }
@@ -3588,6 +3673,23 @@
         }
       }
     },
+    "deleteAsset": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف الأصل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete asset"
+          }
+        }
+      }
+    },
     "deleteConfirm": {
       "extractionState": "manual",
       "localizations": {
@@ -3601,6 +3703,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yes, delete"
+          }
+        }
+      }
+    },
+    "details": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفاصيل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
           }
         }
       }
@@ -4183,6 +4302,23 @@
         }
       }
     },
+    "editJob": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل الصيانة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit maintenance"
+          }
+        }
+      }
+    },
     "editProfile": {
       "extractionState": "manual",
       "localizations": {
@@ -4200,6 +4336,40 @@
         }
       }
     },
+    "editProject": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل المشروع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit project"
+          }
+        }
+      }
+    },
+    "editProvider": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل مقدم الخدمة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit provider"
+          }
+        }
+      }
+    },
     "editStaffTitle": {
       "extractionState": "manual",
       "localizations": {
@@ -4213,6 +4383,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Edit profile"
+          }
+        }
+      }
+    },
+    "editStore": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل المتجر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit store"
           }
         }
       }
@@ -4574,6 +4761,57 @@
         }
       }
     },
+    "errorInvalidCredentials": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That email or password isn't right."
+          }
+        }
+      }
+    },
+    "errorNotConfigured": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخادم غير متصل في هذه النسخة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server isn't connected in this build."
+          }
+        }
+      }
+    },
+    "errorSignedOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تسجيل خروجك. سجّل الدخول من جديد."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You were signed out. Sign in again."
+          }
+        }
+      }
+    },
     "everyMonths": {
       "extractionState": "manual",
       "localizations": {
@@ -4587,6 +4825,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every (months)"
+          }
+        }
+      }
+    },
+    "everyNMonths_few": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل {n} أشهر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every {n} months"
+          }
+        }
+      }
+    },
+    "everyNMonths_many": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل {n} شهرًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every {n} months"
+          }
+        }
+      }
+    },
+    "everyNMonths_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شهر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every month"
+          }
+        }
+      }
+    },
+    "everyNMonths_other": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل {n} شهر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every {n} months"
+          }
+        }
+      }
+    },
+    "everyNMonths_two": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شهرين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 2 months"
           }
         }
       }
@@ -4625,6 +4948,23 @@
         }
       }
     },
+    "expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مصروف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expense"
+          }
+        }
+      }
+    },
     "expensesBody": {
       "extractionState": "manual",
       "localizations": {
@@ -4638,6 +4978,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Receipts and bills, stores with icons, budgets, and charts of where the money goes."
+          }
+        }
+      }
+    },
+    "expensesCount_few": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} مصاريف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} expenses"
+          }
+        }
+      }
+    },
+    "expensesCount_many": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} مصروفًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} expenses"
+          }
+        }
+      }
+    },
+    "expensesCount_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مصروف واحد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 expense"
+          }
+        }
+      }
+    },
+    "expensesCount_other": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} مصروف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} expenses"
+          }
+        }
+      }
+    },
+    "expensesCount_two": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مصروفان"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 expenses"
           }
         }
       }
@@ -4978,6 +5403,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "In this preview only the file name is saved. Camera scanning comes with the phone app."
+          }
+        }
+      }
+    },
+    "fileNoteNative": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحفظ الملفات على هذا الجهاز، وتُرفع إلى حسابك عند ربط الخادم."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files are saved on this device. They upload to your account once the server is connected."
           }
         }
       }
@@ -5696,6 +6138,91 @@
         }
       }
     },
+    "itemsToBuy_few": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} أغراض للشراء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} items to buy"
+          }
+        }
+      }
+    },
+    "itemsToBuy_many": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} غرضًا للشراء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} items to buy"
+          }
+        }
+      }
+    },
+    "itemsToBuy_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غرض واحد للشراء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 item to buy"
+          }
+        }
+      }
+    },
+    "itemsToBuy_other": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} غرض للشراء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} items to buy"
+          }
+        }
+      }
+    },
+    "itemsToBuy_two": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غرضان للشراء"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 items to buy"
+          }
+        }
+      }
+    },
     "jobDoneTitle": {
       "extractionState": "manual",
       "localizations": {
@@ -5798,6 +6325,23 @@
         }
       }
     },
+    "jobTitleHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثال: صيانة المكيف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. AC service"
+          }
+        }
+      }
+    },
     "jobsCount": {
       "extractionState": "manual",
       "localizations": {
@@ -5811,6 +6355,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jobs"
+          }
+        }
+      }
+    },
+    "jobsDone": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منجزة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "jobsOpen": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مطلوبة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To do"
           }
         }
       }
@@ -6002,6 +6580,23 @@
         }
       }
     },
+    "kmUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km"
+          }
+        }
+      }
+    },
     "kmValue": {
       "extractionState": "manual",
       "localizations": {
@@ -6049,6 +6644,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arabic switches the whole app to right-to-left."
+          }
+        }
+      }
+    },
+    "languageSystemNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتبع التطبيق اللغة التي تختارها له في إعدادات iOS. افتح الإعدادات ثم اللغة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Manager follows the language you pick for it in iOS Settings. Open Settings, then Language."
           }
         }
       }
@@ -6597,6 +7209,23 @@
         }
       }
     },
+    "locationHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثال: السطح، المطبخ، الحديقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. roof, kitchen, garden"
+          }
+        }
+      }
+    },
     "logPurchase": {
       "extractionState": "manual",
       "localizations": {
@@ -6988,6 +7617,23 @@
         }
       }
     },
+    "money": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السعر والقيمة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price and value"
+          }
+        }
+      }
+    },
     "monthly": {
       "extractionState": "manual",
       "localizations": {
@@ -7362,6 +8008,23 @@
         }
       }
     },
+    "newPIN": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز جديد (6 أرقام)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New PIN (6 digits)"
+          }
+        }
+      }
+    },
     "newStaffTitle": {
       "extractionState": "manual",
       "localizations": {
@@ -7532,6 +8195,40 @@
         }
       }
     },
+    "noExpensesTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مصاريف بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No expenses yet"
+          }
+        }
+      }
+    },
+    "noFileAttached": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد ملف مرفق بهذا المستند."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No file was attached to this document."
+          }
+        }
+      }
+    },
     "noHistory": {
       "extractionState": "manual",
       "localizations": {
@@ -7562,6 +8259,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing due."
+          }
+        }
+      }
+    },
+    "noJobsBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف أعمالًا دورية مثل صيانة المكيف أو تنظيف الخزان، أو إصلاحات لمرة واحدة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add recurring jobs like AC service or tank cleaning, or one-off repairs."
           }
         }
       }
@@ -7617,6 +8331,23 @@
         }
       }
     },
+    "noProjectsBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطّط لتنسيق الحديقة أو تجديد الواجهة أو أعمال السطح أو التصميم الداخلي."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan landscaping, a facelift, roof work or interior design."
+          }
+        }
+      }
+    },
     "noProviders": {
       "extractionState": "manual",
       "localizations": {
@@ -7630,6 +8361,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "No providers yet."
+          }
+        }
+      }
+    },
+    "noProvidersBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف السباك والكهربائي وفني المكيفات وغيرهم."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your plumber, electrician, AC technician and others."
           }
         }
       }
@@ -7698,6 +8446,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "No staff member at this property to ask."
+          }
+        }
+      }
+    },
+    "noStore": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون متجر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No store"
           }
         }
       }
@@ -7787,6 +8552,23 @@
         }
       }
     },
+    "notSyncedYet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تتم المزامنة بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not synced yet"
+          }
+        }
+      }
+    },
     "note": {
       "extractionState": "manual",
       "localizations": {
@@ -7872,6 +8654,23 @@
         }
       }
     },
+    "oilDueAtKm": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير الزيت القادم عند"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next oil change at"
+          }
+        }
+      }
+    },
     "oilEveryKm": {
       "extractionState": "manual",
       "localizations": {
@@ -7953,6 +8752,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start count"
+          }
+        }
+      }
+    },
+    "openLanguageSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الإعدادات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
           }
         }
       }
@@ -8722,6 +9538,23 @@
         }
       }
     },
+    "pickAsset": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر أصلًا لعرض تفاصيله."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an asset to see its details."
+          }
+        }
+      }
+    },
     "pickAtLeastOne": {
       "extractionState": "manual",
       "localizations": {
@@ -8735,6 +9568,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pick at least one property"
+          }
+        }
+      }
+    },
+    "pickExpense": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مصروفًا لعرض تفاصيله."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an expense to see its details."
+          }
+        }
+      }
+    },
+    "pickSection": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر قسمًا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a section."
+          }
+        }
+      }
+    },
+    "pickStaff": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر شخصًا لعرض ملفه."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose someone to see their profile."
           }
         }
       }
@@ -9092,6 +9976,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Project"
+          }
+        }
+      }
+    },
+    "projectKindLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
           }
         }
       }
@@ -9487,6 +10388,23 @@
         }
       }
     },
+    "quote": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض سعر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quote"
+          }
+        }
+      }
+    },
     "quotes": {
       "extractionState": "manual",
       "localizations": {
@@ -9534,6 +10452,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rating"
+          }
+        }
+      }
+    },
+    "ratingOf": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقييم {n} من 5"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rated {n} of 5"
           }
         }
       }
@@ -9636,6 +10571,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reject"
+          }
+        }
+      }
+    },
+    "remaining": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remaining"
           }
         }
       }
@@ -10660,6 +11612,40 @@
         }
       }
     },
+    "saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحفظ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "savedOnDevice": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحفظ على هذا الجهاز."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved on this device."
+          }
+        }
+      }
+    },
     "savedToAccount": {
       "extractionState": "manual",
       "localizations": {
@@ -10673,6 +11659,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved to your account, so it follows you to every device."
+          }
+        }
+      }
+    },
+    "scanDocument": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امسح بالكاميرا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan with the camera"
           }
         }
       }
@@ -10707,6 +11710,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search"
+          }
+        }
+      }
+    },
+    "searchAssets": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث في الممتلكات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search assets"
+          }
+        }
+      }
+    },
+    "searchExpenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث في المصاريف"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search expenses"
+          }
+        }
+      }
+    },
+    "searchStaff": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث في العمالة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search staff"
           }
         }
       }
@@ -11357,6 +12411,23 @@
         }
       }
     },
+    "signOutNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتم مزامنة تعديلاتك أولًا، ثم تُحذف بيانات هذا المنزل من الجهاز."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your changes are synced first, then this household's data is removed from this device."
+          }
+        }
+      }
+    },
     "signedOnLabel": {
       "extractionState": "manual",
       "localizations": {
@@ -11455,6 +12526,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Specs"
+          }
+        }
+      }
+    },
+    "specsHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثال: 1.5 حصان، 24,000 وحدة حرارية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. 1.5 hp, 24,000 BTU"
           }
         }
       }
@@ -11629,6 +12717,40 @@
         }
       }
     },
+    "staffExpenseApproval": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعتمد مدير المنزل المصروف قبل احتسابه في الإجماليات."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An Admin approves your expense before it counts in the totals."
+          }
+        }
+      }
+    },
+    "staffExpensesHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل ما اشتريته من نقود المنزل."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log what you bought with the household's cash."
+          }
+        }
+      }
+    },
     "staffHello": {
       "extractionState": "manual",
       "localizations": {
@@ -11663,6 +12785,57 @@
         }
       }
     },
+    "staffLoginNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعطِ اسم المستخدم والرمز للعامل، ليسجّل الدخول من خيار دخول العمالة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give the username and PIN to the staff member. They sign in with Staff sign-in."
+          }
+        }
+      }
+    },
+    "staffMember": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عامل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staff"
+          }
+        }
+      }
+    },
+    "staffNotFound": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الشخص لم يعد موجودًا."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This person isn't here any more."
+          }
+        }
+      }
+    },
     "staffPreviewBanner": {
       "extractionState": "manual",
       "localizations": {
@@ -11693,6 +12866,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Staff sign-in"
+          }
+        }
+      }
+    },
+    "staffSignInHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعطيك مدير المنزل اسم مستخدم ورمزًا من 6 أرقام."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your household Admin gives you a username and a 6-digit PIN."
           }
         }
       }
@@ -12118,6 +13308,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sync now"
+          }
+        }
+      }
+    },
+    "syncStatus": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحالة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
           }
         }
       }
@@ -12836,6 +14043,23 @@
         }
       }
     },
+    "unitHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثال: كجم، لتر، أكياس"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. kg, L, bags"
+          }
+        }
+      }
+    },
     "unpaid": {
       "extractionState": "manual",
       "localizations": {
@@ -12934,6 +14158,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use these details"
+          }
+        }
+      }
+    },
+    "usedUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نفد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used up"
           }
         }
       }
@@ -13274,6 +14515,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yearly"
+          }
+        }
+      }
+    },
+    "yearsUnit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنوات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "years"
           }
         }
       }

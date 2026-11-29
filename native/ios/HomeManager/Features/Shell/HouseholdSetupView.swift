@@ -19,7 +19,7 @@ struct HouseholdSetupView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(L.t("setupHouseholdBody", "email", email))
+                    Text("\(L.t("setupHouseholdBody"))\n\(email)")
                         .foregroundStyle(Palette.muted)
                 }
                 Section {
