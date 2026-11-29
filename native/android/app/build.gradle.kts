@@ -109,6 +109,12 @@ dependencies {
     implementation(libs.ktor.client.okhttp)
 
     implementation(libs.mlkit.document.scanner)
+    implementation(libs.mlkit.code.scanner)
+    implementation(libs.mlkit.barcode.scanning)
+    implementation(libs.zxing.core)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+    implementation(libs.androidx.work.runtime)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

@@ -28,8 +28,22 @@ struct Preferences: Codable, Sendable, Equatable {
     var mode: AppearanceMode = .system
     var activeProperty: String = Preferences.allProperties
     var householdName: String = ""
+    /// Local notifications for the things Home flags (Settings › Reminders).
+    var remindersEnabled = false
 
     static let allProperties = "all"
+
+    init() {}
+
+    /// Missing keys keep their defaults, so adding a preference never resets the others.
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        accent = (try? c.decodeIfPresent(AccentKey.self, forKey: .accent)) ?? .coral
+        mode = (try? c.decodeIfPresent(AppearanceMode.self, forKey: .mode)) ?? .system
+        activeProperty = (try? c.decodeIfPresent(String.self, forKey: .activeProperty)) ?? Preferences.allProperties
+        householdName = (try? c.decodeIfPresent(String.self, forKey: .householdName)) ?? ""
+        remindersEnabled = (try? c.decodeIfPresent(Bool.self, forKey: .remindersEnabled)) ?? false
+    }
 }
 
 enum AppearanceMode: String, Codable, Sendable, CaseIterable, Identifiable {

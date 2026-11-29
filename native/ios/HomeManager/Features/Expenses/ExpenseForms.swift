@@ -9,8 +9,10 @@ struct ExpenseFormView: View {
 
     @Environment(HouseholdStore.self) private var store
     @Environment(AuthService.self) private var auth
+    @Environment(AppServices.self) private var services
     @Environment(\.dismiss) private var dismiss
 
+    @State private var saving = false
     @State private var amount = ""
     @State private var vat = ""
     @State private var date = Dates.todayISO()
@@ -147,7 +149,7 @@ struct ExpenseFormView: View {
             .navigationTitle(existing == nil ? L.t("newExpense") : L.t("editExpense"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                SheetToolbar(confirmTitle: L.t("save"), onCancel: { dismiss() }) { save(force: false) }
+                SheetToolbar(confirmTitle: L.t("save"), canConfirm: !saving, onCancel: { dismiss() }) { save(force: false) }
             }
             .onAppear(perform: load)
             .onChange(of: amount) { duplicateOf = nil }
@@ -217,61 +219,73 @@ struct ExpenseFormView: View {
             return
         }
         let isStaff = !auth.isAdmin
-        var finalStoreId = storeId == Self.newStoreTag ? nil : storeId
+        let pickedStoreId = storeId == Self.newStoreTag ? nil : storeId
         let typed = newStoreName.trimmingCharacters(in: .whitespaces)
         if !force, let duplicate = ExpenseMath.findDuplicate(store.data.expenses, id: existing?.id, date: date, amount: value,
-                                                            storeId: finalStoreId ?? (typed.isEmpty ? nil : store.matchingShop(named: typed)?.id),
+                                                            storeId: pickedStoreId ?? (typed.isEmpty ? nil : store.matchingShop(named: typed)?.id),
                                                             qr: qr ?? existing?.receipt?.qr) {
             duplicateOf = duplicate
             return
         }
-        if storeId == Self.newStoreTag, !typed.isEmpty {
-            if let match = Match.shop(named: typed, vatNumber: qr?.vatNumber, in: store.data.stores) {
-                finalStoreId = match.id
-            } else {
-                var shop = store.shopForTypedName(typed, defaultCategoryId: categoryId)
-                if let qr, typed == qr.seller, !qr.vatNumber.isEmpty, shop.vatNumber == nil {
-                    shop.vatNumber = qr.vatNumber
-                    store.save(shop)
+        let typedNote = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        saving = true
+        Task {
+            defer { saving = false }
+            // Notes go through auto-correct when they changed (expenses/new.tsx).
+            var fixed = Corrected(text: typedNote)
+            if !typedNote.isEmpty && typedNote != existing?.note {
+                fixed = await services.autocorrect.correct(typedNote)
+            }
+            var finalStoreId = pickedStoreId
+            if storeId == Self.newStoreTag, !typed.isEmpty {
+                if let match = Match.shop(named: typed, vatNumber: qr?.vatNumber, in: store.data.stores) {
+                    finalStoreId = match.id
+                } else {
+                    var shop = store.shopForTypedName(typed, defaultCategoryId: categoryId)
+                    if let qr, typed == qr.seller, !qr.vatNumber.isEmpty, shop.vatNumber == nil {
+                        shop.vatNumber = qr.vatNumber
+                        store.save(shop)
+                    }
+                    finalStoreId = shop.id
                 }
-                finalStoreId = shop.id
             }
-        }
-        let payer = paidBy != "me" ? store.staff(paidBy) : nil
-        var expense = existing ?? Expense(
-            id: IDs.new("exp"), date: date, amount: value, categoryId: categoryId, propertyId: propertyId,
-            method: method, paidByName: auth.displayName, status: isStaff ? .pending : .approved, source: qr == nil ? .manual : .qr
-        )
-        expense.date = date
-        expense.amount = value
-        expense.vat = Amounts.positive(vat)
-        expense.storeId = finalStoreId
-        expense.categoryId = categoryId
-        expense.propertyId = propertyId
-        expense.method = method
-        expense.note = HouseholdStore.clean(note)
-        if isStaff {
-            if existing == nil {
-                expense.paidByStaffId = auth.session?.staffId
-                expense.paidByName = auth.displayName
+            let payer = paidBy != "me" ? store.staff(paidBy) : nil
+            var expense = existing ?? Expense(
+                id: IDs.new("exp"), date: date, amount: value, categoryId: categoryId, propertyId: propertyId,
+                method: method, paidByName: auth.displayName, status: isStaff ? .pending : .approved, source: qr == nil ? .manual : .qr
+            )
+            expense.date = date
+            expense.amount = value
+            expense.vat = Amounts.positive(vat)
+            expense.storeId = finalStoreId
+            expense.categoryId = categoryId
+            expense.propertyId = propertyId
+            expense.method = method
+            expense.note = fixed.text.isEmpty ? nil : fixed.text
+            expense.noteOriginal = fixed.original ?? existing?.noteOriginal
+            if isStaff {
+                if existing == nil {
+                    expense.paidByStaffId = auth.session?.staffId
+                    expense.paidByName = auth.displayName
+                }
+            } else {
+                expense.paidByStaffId = payer?.id
+                expense.paidByName = payer?.name ?? (existing?.paidByStaffId == nil ? (existing?.paidByName ?? auth.displayName) : auth.displayName)
+                var links = expense.links ?? ExpenseLinks()
+                links.assetId = assetId.isEmpty ? nil : assetId
+                links.projectId = projectId.isEmpty ? nil : projectId
+                let empty = links == ExpenseLinks()
+                expense.links = empty ? nil : links
             }
-        } else {
-            expense.paidByStaffId = payer?.id
-            expense.paidByName = payer?.name ?? (existing?.paidByStaffId == nil ? (existing?.paidByName ?? auth.displayName) : auth.displayName)
-            var links = expense.links ?? ExpenseLinks()
-            links.assetId = assetId.isEmpty ? nil : assetId
-            links.projectId = projectId.isEmpty ? nil : projectId
-            let empty = links == ExpenseLinks()
-            expense.links = empty ? nil : links
+            if let qr {
+                var receipt = expense.receipt ?? ExpenseReceipt()
+                receipt.qr = qr
+                expense.receipt = receipt
+            }
+            if existing == nil { expense.createdBy = auth.session?.userId }
+            store.saveExpense(expense, byStaff: isStaff)
+            dismiss()
         }
-        if let qr {
-            var receipt = expense.receipt ?? ExpenseReceipt()
-            receipt.qr = qr
-            expense.receipt = receipt
-        }
-        if existing == nil { expense.createdBy = auth.session?.userId }
-        store.saveExpense(expense, byStaff: isStaff)
-        dismiss()
     }
 }
 
@@ -371,48 +385,6 @@ struct ExpenseDetailView: View {
     }
 }
 
-/// Stores with their tile, default category and VAT number.
-struct StoresView: View {
-    @Environment(HouseholdStore.self) private var store
-    @Environment(\.dismiss) private var dismiss
-    @State private var editing: Shop?
-    @State private var showAdd = false
-
-    var body: some View {
-        List {
-            ForEach(store.data.stores.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }) { shop in
-                Button { editing = shop } label: {
-                    HStack(spacing: 14) {
-                        ShopTile(shop: shop)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(shop.name).font(.body.weight(.semibold)).foregroundStyle(Palette.ink)
-                            Text(CategoryName.of(store.category(shop.defaultCategoryId)))
-                                .font(.subheadline).foregroundStyle(Palette.muted)
-                        }
-                        Spacer()
-                        let count = store.data.expenses.filter { $0.storeId == shop.id }.count
-                        Text(L.plural("expensesCount", count)).font(.caption).foregroundStyle(Palette.muted)
-                    }
-                }
-                .swipeActions {
-                    Button(role: .destructive) { store.delete(shop) } label: { Label(L.t("delete"), systemImage: "trash") }
-                }
-            }
-        }
-        .navigationTitle(L.t("segStores"))
-        .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button { dismiss() } label: { Label(L.t("close"), systemImage: "xmark") }
-            }
-            ToolbarItem(placement: .primaryAction) {
-                Button { showAdd = true } label: { Label(L.t("newStore"), systemImage: "plus") }
-            }
-        }
-        .sheet(item: $editing) { StoreFormView(existing: $0) }
-        .sheet(isPresented: $showAdd) { StoreFormView(existing: nil) }
-    }
-}
-
 struct StoreFormView: View {
     let existing: Shop?
     @Environment(HouseholdStore.self) private var store
@@ -422,6 +394,7 @@ struct StoreFormView: View {
     @State private var color = "#2C9A5A"
     @State private var categoryId = ""
     @State private var vatNumber = ""
+    @State private var aliases = ""
     @State private var loaded = false
 
     private static let colors = ["#2C9A5A", "#1F62D1", "#C62F2F", "#EE6C1F", "#0F9585", "#A14FCF", "#DC2F62", "#3D3D3D"]
@@ -444,6 +417,13 @@ struct StoreFormView: View {
                         ForEach(store.data.categories) { Text(CategoryName.of($0)).tag($0.id) }
                     }
                     TextField(L.t("vatNumber"), text: $vatNumber).keyboardType(.numberPad)
+                }
+                Section {
+                    TextField(L.t("otherNames"), text: $aliases, axis: .vertical)
+                } header: {
+                    Text(L.t("otherNames"))
+                } footer: {
+                    Text(L.t("otherNamesHint"))
                 }
                 Section(L.t("iconLabel")) {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 12) {
@@ -486,6 +466,7 @@ struct StoreFormView: View {
                     color = existing.color
                     categoryId = existing.defaultCategoryId ?? ""
                     vatNumber = existing.vatNumber ?? ""
+                    aliases = (existing.aliases ?? []).joined(separator: ", ")
                 }
             }
         }
@@ -498,6 +479,10 @@ struct StoreFormView: View {
         shop.color = color
         shop.defaultCategoryId = categoryId.isEmpty ? nil : categoryId
         shop.vatNumber = HouseholdStore.clean(vatNumber)
+        let names = aliases.split(whereSeparator: { $0 == "," || $0 == "،" })
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+        shop.aliases = names
         store.save(shop)
         dismiss()
     }

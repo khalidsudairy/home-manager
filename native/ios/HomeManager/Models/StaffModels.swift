@@ -3,6 +3,21 @@ import Foundation
 // Mirrors src/data/types.ts. Field names are the JSON keys (camelCase). Dates are
 // 'YYYY-MM-DD' strings (ISODate), months 'YYYY-MM' (MonthKey), money is SAR as a number.
 
+/* ========== Files ========== */
+
+/// A stored file or photo (`StoredFile` in types.ts). With an account connected the file lives in
+/// Supabase storage at `path` (bucket `household-files`); in sample-data mode a small copy is kept
+/// on the device as `dataUrl`, which is never pushed to the server.
+struct StoredFile: Codable, Sendable, Equatable, Hashable {
+    var path: String?
+    var dataUrl: String?
+    var mime: String?
+    var size: Double?
+
+    var hasContent: Bool { (path?.isEmpty == false) || (dataUrl?.isEmpty == false) }
+    var isImage: Bool { (mime ?? "").hasPrefix("image/") }
+}
+
 /* ========== Properties ========== */
 
 enum PropertyKind: String, LenientStringEnum {
@@ -89,6 +104,8 @@ struct Staff: RecordModel {
     var contract: Contract?
     /// Paid annual leave days per year.
     var leaveAllowanceDays: Double?
+    /// Profile photo (replaces the initials).
+    var photo: StoredFile?
     /// Staff login, if one was created (Supabase auth user id).
     var userId: String?
     var username: String?
@@ -272,12 +289,28 @@ struct StaffDocument: RecordModel {
     var fileName: String?
     /// Path in the Supabase storage bucket `household-files`.
     var path: String?
+    /// Sample-data mode only: the file itself, kept on the device.
+    var dataUrl: String?
+    var mime: String?
+    var size: Double?
+
+    /// The attached file, as a `StoredFile`.
+    var file: StoredFile {
+        get { StoredFile(path: path, dataUrl: dataUrl, mime: mime, size: size) }
+        set {
+            path = newValue.path
+            dataUrl = newValue.dataUrl
+            mime = newValue.mime
+            size = newValue.size
+        }
+    }
 
     static let collection = CollectionKey.documents
     static var keyPath: WritableKeyPath<AppData, [StaffDocument]> { \.documents }
 
     init(id: String, ownerType: DocumentOwner, ownerId: String, name: String, type: DocumentType, addedOn: ISODate,
-         expiry: ISODate? = nil, pages: Int? = nil, fileName: String? = nil, path: String? = nil) {
+         expiry: ISODate? = nil, pages: Int? = nil, fileName: String? = nil, path: String? = nil,
+         dataUrl: String? = nil, mime: String? = nil, size: Double? = nil) {
         self.id = id
         self.ownerType = ownerType
         self.ownerId = ownerId
@@ -288,10 +321,13 @@ struct StaffDocument: RecordModel {
         self.pages = pages
         self.fileName = fileName
         self.path = path
+        self.dataUrl = dataUrl
+        self.mime = mime
+        self.size = size
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, ownerType, ownerId, name, type, addedOn, expiry, pages, fileName, path
+        case id, ownerType, ownerId, name, type, addedOn, expiry, pages, fileName, path, dataUrl, mime, size
         /// Older web builds stored staff papers with `staffId` instead of ownerType/ownerId.
         case legacyStaffId = "staffId"
     }
@@ -312,6 +348,9 @@ struct StaffDocument: RecordModel {
         pages = try c.decodeIfPresent(Int.self, forKey: .pages)
         fileName = try c.decodeIfPresent(String.self, forKey: .fileName)
         path = try c.decodeIfPresent(String.self, forKey: .path)
+        dataUrl = try c.decodeIfPresent(String.self, forKey: .dataUrl)
+        mime = try c.decodeIfPresent(String.self, forKey: .mime)
+        size = try c.decodeIfPresent(Double.self, forKey: .size)
     }
 
     func encode(to encoder: any Encoder) throws {
@@ -326,5 +365,8 @@ struct StaffDocument: RecordModel {
         try c.encodeIfPresent(pages, forKey: .pages)
         try c.encodeIfPresent(fileName, forKey: .fileName)
         try c.encodeIfPresent(path, forKey: .path)
+        try c.encodeIfPresent(dataUrl, forKey: .dataUrl)
+        try c.encodeIfPresent(mime, forKey: .mime)
+        try c.encodeIfPresent(size, forKey: .size)
     }
 }

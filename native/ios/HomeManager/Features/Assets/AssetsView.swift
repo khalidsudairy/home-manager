@@ -114,15 +114,8 @@ struct AssetRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
-                .fill(Palette.photoGradient(asset.hue))
-                .frame(width: 52, height: 52)
-                .overlay {
-                    Image(systemName: Symbols.asset(asset.type))
-                        .font(.system(size: 22, weight: .medium))
-                        .foregroundStyle(.white)
-                }
-                .accessibilityHidden(true)
+            AssetCoverView(asset: asset, cornerRadius: Radius.tile)
+                .frame(width: 60, height: 60)
             VStack(alignment: .leading, spacing: 3) {
                 Text(asset.name).font(.body.weight(.semibold))
                 Text([asset.location, PropertyName.of(id: asset.propertyId, in: store)].compactMap { $0 }.joined(separator: " · "))

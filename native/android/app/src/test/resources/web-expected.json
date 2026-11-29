@@ -1,0 +1,5733 @@
+{
+ "generatedFrom": "src/lib + src/data/seed.ts via tools/web-expected/generate.mjs",
+ "now": "2026-11-29T12:00:00.000Z",
+ "today": "2026-11-29",
+ "seed": {
+  "properties": [
+   {
+    "id": "prop-home",
+    "name": "",
+    "kind": "home"
+   },
+   {
+    "id": "prop-farm",
+    "name": "",
+    "kind": "farm"
+   }
+  ],
+  "staff": [
+   {
+    "id": "staff-driver",
+    "name": "Rahim Uddin",
+    "role": "driver",
+    "nationality": "Bangladesh",
+    "phone": "050 123 4567",
+    "startDate": "2022-04-10",
+    "status": "active",
+    "propertyIds": [
+     "prop-home",
+     "prop-farm"
+    ],
+    "mainPropertyId": "prop-home",
+    "salaryLevels": [
+     {
+      "id": "sl-d1",
+      "effectiveMonth": "2022-04",
+      "amount": 1800
+     },
+     {
+      "id": "sl-d2",
+      "effectiveMonth": "2023-06",
+      "amount": 2000,
+      "note": "After first year"
+     },
+     {
+      "id": "sl-d3",
+      "effectiveMonth": "2025-01",
+      "amount": 2300,
+      "note": "Took on farm trips"
+     }
+    ],
+    "iqama": {
+     "number": "2451 8890 12",
+     "expiry": "2026-12-20"
+    },
+    "passport": {
+     "number": "BX0912734",
+     "expiry": "2028-01-13"
+    },
+    "contract": {
+     "start": "2024-04-09",
+     "end": "2026-04-08",
+     "extensions": [
+      {
+       "id": "ext-d1",
+       "newEnd": "2027-04-10",
+       "addedOn": "2026-04-13",
+       "note": "Extended one year"
+      }
+     ]
+    },
+    "leaveAllowanceDays": 30,
+    "hue": 0
+   },
+   {
+    "id": "staff-nanny",
+    "name": "Maria Santos",
+    "role": "nanny",
+    "nationality": "Philippines",
+    "phone": "055 987 6543",
+    "startDate": "2023-09-01",
+    "status": "active",
+    "propertyIds": [
+     "prop-home"
+    ],
+    "mainPropertyId": "prop-home",
+    "salaryLevels": [
+     {
+      "id": "sl-n1",
+      "effectiveMonth": "2023-09",
+      "amount": 2000
+     },
+     {
+      "id": "sl-n2",
+      "effectiveMonth": "2024-09",
+      "amount": 2200
+     },
+     {
+      "id": "sl-n3",
+      "effectiveMonth": "2025-09",
+      "amount": 2500,
+      "note": "Second child"
+     }
+    ],
+    "iqama": {
+     "number": "2398 1102 77",
+     "expiry": "2027-04-18"
+    },
+    "passport": {
+     "number": "P4471209B",
+     "expiry": "2027-02-11"
+    },
+    "contract": {
+     "start": "2023-09-01",
+     "end": "2025-08-30",
+     "extensions": [
+      {
+       "id": "ext-n1",
+       "newEnd": "2028-08-30",
+       "addedOn": "2026-08-26"
+      }
+     ]
+    },
+    "leaveAllowanceDays": 30,
+    "hue": 3
+   },
+   {
+    "id": "staff-cook",
+    "name": "Lakshmi Perera",
+    "role": "cook",
+    "nationality": "Sri Lanka",
+    "phone": "053 444 2210",
+    "startDate": "2021-02-15",
+    "status": "active",
+    "propertyIds": [
+     "prop-home"
+    ],
+    "mainPropertyId": "prop-home",
+    "salaryLevels": [
+     {
+      "id": "sl-c1",
+      "effectiveMonth": "2021-02",
+      "amount": 1700
+     },
+     {
+      "id": "sl-c2",
+      "effectiveMonth": "2022-03",
+      "amount": 1900
+     },
+     {
+      "id": "sl-c3",
+      "effectiveMonth": "2023-03",
+      "amount": 2100
+     },
+     {
+      "id": "sl-c4",
+      "effectiveMonth": "2024-03",
+      "amount": 2300
+     },
+     {
+      "id": "sl-c5",
+      "effectiveMonth": "2025-03",
+      "amount": 2500
+     },
+     {
+      "id": "sl-c6",
+      "effectiveMonth": "2026-03",
+      "amount": 2700,
+      "note": "Yearly raise"
+     }
+    ],
+    "iqama": {
+     "number": "2310 5567 40",
+     "expiry": "2026-11-26"
+    },
+    "passport": {
+     "number": "N8834521",
+     "expiry": "2029-02-26"
+    },
+    "contract": {
+     "start": "2025-01-13",
+     "end": "2027-01-13",
+     "extensions": []
+    },
+    "leaveAllowanceDays": 30,
+    "hue": 1
+   },
+   {
+    "id": "staff-farm",
+    "name": "Abdul Kareem",
+    "role": "farmWorker",
+    "nationality": "Pakistan",
+    "phone": "058 300 7781",
+    "startDate": "2024-11-20",
+    "status": "active",
+    "propertyIds": [
+     "prop-farm"
+    ],
+    "mainPropertyId": "prop-farm",
+    "salaryLevels": [
+     {
+      "id": "sl-f1",
+      "effectiveMonth": "2024-11",
+      "amount": 1500
+     },
+     {
+      "id": "sl-f2",
+      "effectiveMonth": "2025-12",
+      "amount": 1650
+     }
+    ],
+    "iqama": {
+     "number": "2477 0031 85",
+     "expiry": "2027-09-25"
+    },
+    "passport": {
+     "number": "AK5510293",
+     "expiry": "2029-05-17"
+    },
+    "contract": {
+     "start": "2024-11-20",
+     "end": "2026-11-19",
+     "extensions": [
+      {
+       "id": "ext-f1",
+       "newEnd": "2028-11-18",
+       "addedOn": "2026-10-20"
+      }
+     ]
+    },
+    "leaveAllowanceDays": 30,
+    "hue": 2
+   }
+  ],
+  "payments": [
+   {
+    "id": "pay-staff-driver-2022-04",
+    "staffId": "staff-driver",
+    "month": "2022-04",
+    "amount": 1800,
+    "paidOn": "2022-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2022-05",
+    "staffId": "staff-driver",
+    "month": "2022-05",
+    "amount": 1800,
+    "paidOn": "2022-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2022-06",
+    "staffId": "staff-driver",
+    "month": "2022-06",
+    "amount": 1800,
+    "paidOn": "2022-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2022-07",
+    "staffId": "staff-driver",
+    "month": "2022-07",
+    "amount": 1800,
+    "paidOn": "2022-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2022-08",
+    "staffId": "staff-driver",
+    "month": "2022-08",
+    "amount": 1800,
+    "paidOn": "2022-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2022-09",
+    "staffId": "staff-driver",
+    "month": "2022-09",
+    "amount": 1800,
+    "paidOn": "2022-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2022-10",
+    "staffId": "staff-driver",
+    "month": "2022-10",
+    "amount": 1800,
+    "paidOn": "2022-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2022-11",
+    "staffId": "staff-driver",
+    "month": "2022-11",
+    "amount": 1800,
+    "paidOn": "2022-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2022-12",
+    "staffId": "staff-driver",
+    "month": "2022-12",
+    "amount": 1800,
+    "paidOn": "2022-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-01",
+    "staffId": "staff-driver",
+    "month": "2023-01",
+    "amount": 1800,
+    "paidOn": "2023-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-02",
+    "staffId": "staff-driver",
+    "month": "2023-02",
+    "amount": 1800,
+    "paidOn": "2023-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-03",
+    "staffId": "staff-driver",
+    "month": "2023-03",
+    "amount": 1800,
+    "paidOn": "2023-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-04",
+    "staffId": "staff-driver",
+    "month": "2023-04",
+    "amount": 1800,
+    "paidOn": "2023-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-05",
+    "staffId": "staff-driver",
+    "month": "2023-05",
+    "amount": 1800,
+    "paidOn": "2023-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-06",
+    "staffId": "staff-driver",
+    "month": "2023-06",
+    "amount": 2000,
+    "paidOn": "2023-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-07",
+    "staffId": "staff-driver",
+    "month": "2023-07",
+    "amount": 2000,
+    "paidOn": "2023-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-08",
+    "staffId": "staff-driver",
+    "month": "2023-08",
+    "amount": 2000,
+    "paidOn": "2023-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-09",
+    "staffId": "staff-driver",
+    "month": "2023-09",
+    "amount": 2000,
+    "paidOn": "2023-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-10",
+    "staffId": "staff-driver",
+    "month": "2023-10",
+    "amount": 2000,
+    "paidOn": "2023-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-11",
+    "staffId": "staff-driver",
+    "month": "2023-11",
+    "amount": 2000,
+    "paidOn": "2023-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2023-12",
+    "staffId": "staff-driver",
+    "month": "2023-12",
+    "amount": 2000,
+    "paidOn": "2023-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-01",
+    "staffId": "staff-driver",
+    "month": "2024-01",
+    "amount": 2000,
+    "paidOn": "2024-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-02",
+    "staffId": "staff-driver",
+    "month": "2024-02",
+    "amount": 2000,
+    "paidOn": "2024-02-28",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-03",
+    "staffId": "staff-driver",
+    "month": "2024-03",
+    "amount": 2000,
+    "paidOn": "2024-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-04",
+    "staffId": "staff-driver",
+    "month": "2024-04",
+    "amount": 2000,
+    "paidOn": "2024-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-05",
+    "staffId": "staff-driver",
+    "month": "2024-05",
+    "amount": 2000,
+    "paidOn": "2024-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-06",
+    "staffId": "staff-driver",
+    "month": "2024-06",
+    "amount": 2000,
+    "paidOn": "2024-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-07",
+    "staffId": "staff-driver",
+    "month": "2024-07",
+    "amount": 2000,
+    "paidOn": "2024-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-08",
+    "staffId": "staff-driver",
+    "month": "2024-08",
+    "amount": 2000,
+    "paidOn": "2024-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-09",
+    "staffId": "staff-driver",
+    "month": "2024-09",
+    "amount": 2000,
+    "paidOn": "2024-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-10",
+    "staffId": "staff-driver",
+    "month": "2024-10",
+    "amount": 2000,
+    "paidOn": "2024-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-11",
+    "staffId": "staff-driver",
+    "month": "2024-11",
+    "amount": 2000,
+    "paidOn": "2024-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2024-12",
+    "staffId": "staff-driver",
+    "month": "2024-12",
+    "amount": 2000,
+    "paidOn": "2024-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-01",
+    "staffId": "staff-driver",
+    "month": "2025-01",
+    "amount": 2300,
+    "paidOn": "2025-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-02",
+    "staffId": "staff-driver",
+    "month": "2025-02",
+    "amount": 2300,
+    "paidOn": "2025-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-03",
+    "staffId": "staff-driver",
+    "month": "2025-03",
+    "amount": 2300,
+    "paidOn": "2025-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-04",
+    "staffId": "staff-driver",
+    "month": "2025-04",
+    "amount": 2300,
+    "paidOn": "2025-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-05",
+    "staffId": "staff-driver",
+    "month": "2025-05",
+    "amount": 2300,
+    "paidOn": "2025-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-06",
+    "staffId": "staff-driver",
+    "month": "2025-06",
+    "amount": 2300,
+    "paidOn": "2025-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-07",
+    "staffId": "staff-driver",
+    "month": "2025-07",
+    "amount": 2300,
+    "paidOn": "2025-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-08",
+    "staffId": "staff-driver",
+    "month": "2025-08",
+    "amount": 2300,
+    "paidOn": "2025-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-09",
+    "staffId": "staff-driver",
+    "month": "2025-09",
+    "amount": 2300,
+    "paidOn": "2025-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-10",
+    "staffId": "staff-driver",
+    "month": "2025-10",
+    "amount": 2300,
+    "paidOn": "2025-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-11",
+    "staffId": "staff-driver",
+    "month": "2025-11",
+    "amount": 2300,
+    "paidOn": "2025-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2025-12",
+    "staffId": "staff-driver",
+    "month": "2025-12",
+    "amount": 2300,
+    "paidOn": "2025-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-01",
+    "staffId": "staff-driver",
+    "month": "2026-01",
+    "amount": 2300,
+    "paidOn": "2026-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-02",
+    "staffId": "staff-driver",
+    "month": "2026-02",
+    "amount": 2300,
+    "paidOn": "2026-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-03",
+    "staffId": "staff-driver",
+    "month": "2026-03",
+    "amount": 2300,
+    "paidOn": "2026-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-04",
+    "staffId": "staff-driver",
+    "month": "2026-04",
+    "amount": 2300,
+    "paidOn": "2026-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-05",
+    "staffId": "staff-driver",
+    "month": "2026-05",
+    "amount": 2300,
+    "paidOn": "2026-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-06",
+    "staffId": "staff-driver",
+    "month": "2026-06",
+    "amount": 2300,
+    "paidOn": "2026-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-07",
+    "staffId": "staff-driver",
+    "month": "2026-07",
+    "amount": 1800,
+    "paidOn": "2026-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-08",
+    "staffId": "staff-driver",
+    "month": "2026-08",
+    "amount": 1800,
+    "paidOn": "2026-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-09",
+    "staffId": "staff-driver",
+    "month": "2026-09",
+    "amount": 1800,
+    "paidOn": "2026-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-driver-2026-10",
+    "staffId": "staff-driver",
+    "month": "2026-10",
+    "amount": 1800,
+    "paidOn": "2026-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2023-09",
+    "staffId": "staff-nanny",
+    "month": "2023-09",
+    "amount": 2000,
+    "paidOn": "2023-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2023-10",
+    "staffId": "staff-nanny",
+    "month": "2023-10",
+    "amount": 2000,
+    "paidOn": "2023-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2023-11",
+    "staffId": "staff-nanny",
+    "month": "2023-11",
+    "amount": 2000,
+    "paidOn": "2023-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2023-12",
+    "staffId": "staff-nanny",
+    "month": "2023-12",
+    "amount": 2000,
+    "paidOn": "2023-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-01",
+    "staffId": "staff-nanny",
+    "month": "2024-01",
+    "amount": 2000,
+    "paidOn": "2024-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-02",
+    "staffId": "staff-nanny",
+    "month": "2024-02",
+    "amount": 2000,
+    "paidOn": "2024-02-28",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-03",
+    "staffId": "staff-nanny",
+    "month": "2024-03",
+    "amount": 2000,
+    "paidOn": "2024-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-04",
+    "staffId": "staff-nanny",
+    "month": "2024-04",
+    "amount": 2000,
+    "paidOn": "2024-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-05",
+    "staffId": "staff-nanny",
+    "month": "2024-05",
+    "amount": 2000,
+    "paidOn": "2024-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-06",
+    "staffId": "staff-nanny",
+    "month": "2024-06",
+    "amount": 2000,
+    "paidOn": "2024-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-07",
+    "staffId": "staff-nanny",
+    "month": "2024-07",
+    "amount": 2000,
+    "paidOn": "2024-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-08",
+    "staffId": "staff-nanny",
+    "month": "2024-08",
+    "amount": 2000,
+    "paidOn": "2024-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-09",
+    "staffId": "staff-nanny",
+    "month": "2024-09",
+    "amount": 2200,
+    "paidOn": "2024-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-10",
+    "staffId": "staff-nanny",
+    "month": "2024-10",
+    "amount": 2200,
+    "paidOn": "2024-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-11",
+    "staffId": "staff-nanny",
+    "month": "2024-11",
+    "amount": 2200,
+    "paidOn": "2024-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2024-12",
+    "staffId": "staff-nanny",
+    "month": "2024-12",
+    "amount": 2200,
+    "paidOn": "2024-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-01",
+    "staffId": "staff-nanny",
+    "month": "2025-01",
+    "amount": 2200,
+    "paidOn": "2025-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-02",
+    "staffId": "staff-nanny",
+    "month": "2025-02",
+    "amount": 2200,
+    "paidOn": "2025-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-03",
+    "staffId": "staff-nanny",
+    "month": "2025-03",
+    "amount": 2200,
+    "paidOn": "2025-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-04",
+    "staffId": "staff-nanny",
+    "month": "2025-04",
+    "amount": 2200,
+    "paidOn": "2025-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-05",
+    "staffId": "staff-nanny",
+    "month": "2025-05",
+    "amount": 2200,
+    "paidOn": "2025-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-06",
+    "staffId": "staff-nanny",
+    "month": "2025-06",
+    "amount": 2200,
+    "paidOn": "2025-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-07",
+    "staffId": "staff-nanny",
+    "month": "2025-07",
+    "amount": 2200,
+    "paidOn": "2025-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-08",
+    "staffId": "staff-nanny",
+    "month": "2025-08",
+    "amount": 2200,
+    "paidOn": "2025-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-09",
+    "staffId": "staff-nanny",
+    "month": "2025-09",
+    "amount": 2500,
+    "paidOn": "2025-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-10",
+    "staffId": "staff-nanny",
+    "month": "2025-10",
+    "amount": 2500,
+    "paidOn": "2025-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-11",
+    "staffId": "staff-nanny",
+    "month": "2025-11",
+    "amount": 2500,
+    "paidOn": "2025-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2025-12",
+    "staffId": "staff-nanny",
+    "month": "2025-12",
+    "amount": 2500,
+    "paidOn": "2025-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-01",
+    "staffId": "staff-nanny",
+    "month": "2026-01",
+    "amount": 2500,
+    "paidOn": "2026-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-02",
+    "staffId": "staff-nanny",
+    "month": "2026-02",
+    "amount": 2500,
+    "paidOn": "2026-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-03",
+    "staffId": "staff-nanny",
+    "month": "2026-03",
+    "amount": 2500,
+    "paidOn": "2026-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-04",
+    "staffId": "staff-nanny",
+    "month": "2026-04",
+    "amount": 2500,
+    "paidOn": "2026-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-05",
+    "staffId": "staff-nanny",
+    "month": "2026-05",
+    "amount": 2500,
+    "paidOn": "2026-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-06",
+    "staffId": "staff-nanny",
+    "month": "2026-06",
+    "amount": 2500,
+    "paidOn": "2026-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-07",
+    "staffId": "staff-nanny",
+    "month": "2026-07",
+    "amount": 2500,
+    "paidOn": "2026-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-08",
+    "staffId": "staff-nanny",
+    "month": "2026-08",
+    "amount": 2500,
+    "paidOn": "2026-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-09",
+    "staffId": "staff-nanny",
+    "month": "2026-09",
+    "amount": 2500,
+    "paidOn": "2026-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-10",
+    "staffId": "staff-nanny",
+    "month": "2026-10",
+    "amount": 2340,
+    "paidOn": "2026-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-nanny-2026-11",
+    "staffId": "staff-nanny",
+    "month": "2026-11",
+    "amount": 2500,
+    "paidOn": "2026-11-28",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-02",
+    "staffId": "staff-cook",
+    "month": "2021-02",
+    "amount": 1700,
+    "paidOn": "2021-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-03",
+    "staffId": "staff-cook",
+    "month": "2021-03",
+    "amount": 1700,
+    "paidOn": "2021-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-04",
+    "staffId": "staff-cook",
+    "month": "2021-04",
+    "amount": 1700,
+    "paidOn": "2021-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-05",
+    "staffId": "staff-cook",
+    "month": "2021-05",
+    "amount": 1700,
+    "paidOn": "2021-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-06",
+    "staffId": "staff-cook",
+    "month": "2021-06",
+    "amount": 1700,
+    "paidOn": "2021-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-07",
+    "staffId": "staff-cook",
+    "month": "2021-07",
+    "amount": 1700,
+    "paidOn": "2021-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-08",
+    "staffId": "staff-cook",
+    "month": "2021-08",
+    "amount": 1700,
+    "paidOn": "2021-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-09",
+    "staffId": "staff-cook",
+    "month": "2021-09",
+    "amount": 1700,
+    "paidOn": "2021-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-10",
+    "staffId": "staff-cook",
+    "month": "2021-10",
+    "amount": 1700,
+    "paidOn": "2021-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-11",
+    "staffId": "staff-cook",
+    "month": "2021-11",
+    "amount": 1700,
+    "paidOn": "2021-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2021-12",
+    "staffId": "staff-cook",
+    "month": "2021-12",
+    "amount": 1700,
+    "paidOn": "2021-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-01",
+    "staffId": "staff-cook",
+    "month": "2022-01",
+    "amount": 1700,
+    "paidOn": "2022-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-02",
+    "staffId": "staff-cook",
+    "month": "2022-02",
+    "amount": 1700,
+    "paidOn": "2022-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-03",
+    "staffId": "staff-cook",
+    "month": "2022-03",
+    "amount": 1900,
+    "paidOn": "2022-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-04",
+    "staffId": "staff-cook",
+    "month": "2022-04",
+    "amount": 1900,
+    "paidOn": "2022-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-05",
+    "staffId": "staff-cook",
+    "month": "2022-05",
+    "amount": 1900,
+    "paidOn": "2022-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-06",
+    "staffId": "staff-cook",
+    "month": "2022-06",
+    "amount": 1900,
+    "paidOn": "2022-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-07",
+    "staffId": "staff-cook",
+    "month": "2022-07",
+    "amount": 1900,
+    "paidOn": "2022-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-08",
+    "staffId": "staff-cook",
+    "month": "2022-08",
+    "amount": 1900,
+    "paidOn": "2022-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-09",
+    "staffId": "staff-cook",
+    "month": "2022-09",
+    "amount": 1900,
+    "paidOn": "2022-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-10",
+    "staffId": "staff-cook",
+    "month": "2022-10",
+    "amount": 1900,
+    "paidOn": "2022-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-11",
+    "staffId": "staff-cook",
+    "month": "2022-11",
+    "amount": 1900,
+    "paidOn": "2022-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2022-12",
+    "staffId": "staff-cook",
+    "month": "2022-12",
+    "amount": 1900,
+    "paidOn": "2022-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-01",
+    "staffId": "staff-cook",
+    "month": "2023-01",
+    "amount": 1900,
+    "paidOn": "2023-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-02",
+    "staffId": "staff-cook",
+    "month": "2023-02",
+    "amount": 1900,
+    "paidOn": "2023-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-03",
+    "staffId": "staff-cook",
+    "month": "2023-03",
+    "amount": 2100,
+    "paidOn": "2023-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-04",
+    "staffId": "staff-cook",
+    "month": "2023-04",
+    "amount": 2100,
+    "paidOn": "2023-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-05",
+    "staffId": "staff-cook",
+    "month": "2023-05",
+    "amount": 2100,
+    "paidOn": "2023-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-06",
+    "staffId": "staff-cook",
+    "month": "2023-06",
+    "amount": 2100,
+    "paidOn": "2023-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-07",
+    "staffId": "staff-cook",
+    "month": "2023-07",
+    "amount": 2100,
+    "paidOn": "2023-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-08",
+    "staffId": "staff-cook",
+    "month": "2023-08",
+    "amount": 2100,
+    "paidOn": "2023-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-09",
+    "staffId": "staff-cook",
+    "month": "2023-09",
+    "amount": 2100,
+    "paidOn": "2023-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-10",
+    "staffId": "staff-cook",
+    "month": "2023-10",
+    "amount": 2100,
+    "paidOn": "2023-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-11",
+    "staffId": "staff-cook",
+    "month": "2023-11",
+    "amount": 2100,
+    "paidOn": "2023-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2023-12",
+    "staffId": "staff-cook",
+    "month": "2023-12",
+    "amount": 2100,
+    "paidOn": "2023-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-01",
+    "staffId": "staff-cook",
+    "month": "2024-01",
+    "amount": 2100,
+    "paidOn": "2024-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-02",
+    "staffId": "staff-cook",
+    "month": "2024-02",
+    "amount": 2100,
+    "paidOn": "2024-02-28",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-03",
+    "staffId": "staff-cook",
+    "month": "2024-03",
+    "amount": 2300,
+    "paidOn": "2024-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-04",
+    "staffId": "staff-cook",
+    "month": "2024-04",
+    "amount": 2300,
+    "paidOn": "2024-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-05",
+    "staffId": "staff-cook",
+    "month": "2024-05",
+    "amount": 2300,
+    "paidOn": "2024-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-06",
+    "staffId": "staff-cook",
+    "month": "2024-06",
+    "amount": 2300,
+    "paidOn": "2024-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-07",
+    "staffId": "staff-cook",
+    "month": "2024-07",
+    "amount": 2300,
+    "paidOn": "2024-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-08",
+    "staffId": "staff-cook",
+    "month": "2024-08",
+    "amount": 2300,
+    "paidOn": "2024-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-09",
+    "staffId": "staff-cook",
+    "month": "2024-09",
+    "amount": 2300,
+    "paidOn": "2024-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-10",
+    "staffId": "staff-cook",
+    "month": "2024-10",
+    "amount": 2300,
+    "paidOn": "2024-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-11",
+    "staffId": "staff-cook",
+    "month": "2024-11",
+    "amount": 2300,
+    "paidOn": "2024-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2024-12",
+    "staffId": "staff-cook",
+    "month": "2024-12",
+    "amount": 2300,
+    "paidOn": "2024-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-01",
+    "staffId": "staff-cook",
+    "month": "2025-01",
+    "amount": 2300,
+    "paidOn": "2025-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-02",
+    "staffId": "staff-cook",
+    "month": "2025-02",
+    "amount": 2300,
+    "paidOn": "2025-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-03",
+    "staffId": "staff-cook",
+    "month": "2025-03",
+    "amount": 2500,
+    "paidOn": "2025-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-04",
+    "staffId": "staff-cook",
+    "month": "2025-04",
+    "amount": 2500,
+    "paidOn": "2025-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-05",
+    "staffId": "staff-cook",
+    "month": "2025-05",
+    "amount": 2500,
+    "paidOn": "2025-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-06",
+    "staffId": "staff-cook",
+    "month": "2025-06",
+    "amount": 2500,
+    "paidOn": "2025-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-07",
+    "staffId": "staff-cook",
+    "month": "2025-07",
+    "amount": 2500,
+    "paidOn": "2025-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-08",
+    "staffId": "staff-cook",
+    "month": "2025-08",
+    "amount": 2500,
+    "paidOn": "2025-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-09",
+    "staffId": "staff-cook",
+    "month": "2025-09",
+    "amount": 2500,
+    "paidOn": "2025-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-10",
+    "staffId": "staff-cook",
+    "month": "2025-10",
+    "amount": 2500,
+    "paidOn": "2025-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-11",
+    "staffId": "staff-cook",
+    "month": "2025-11",
+    "amount": 2500,
+    "paidOn": "2025-11-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2025-12",
+    "staffId": "staff-cook",
+    "month": "2025-12",
+    "amount": 2500,
+    "paidOn": "2025-12-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-01",
+    "staffId": "staff-cook",
+    "month": "2026-01",
+    "amount": 2500,
+    "paidOn": "2026-01-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-02",
+    "staffId": "staff-cook",
+    "month": "2026-02",
+    "amount": 2500,
+    "paidOn": "2026-02-27",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-03",
+    "staffId": "staff-cook",
+    "month": "2026-03",
+    "amount": 2700,
+    "paidOn": "2026-03-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-04",
+    "staffId": "staff-cook",
+    "month": "2026-04",
+    "amount": 2700,
+    "paidOn": "2026-04-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-05",
+    "staffId": "staff-cook",
+    "month": "2026-05",
+    "amount": 2700,
+    "paidOn": "2026-05-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-06",
+    "staffId": "staff-cook",
+    "month": "2026-06",
+    "amount": 2700,
+    "paidOn": "2026-06-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-07",
+    "staffId": "staff-cook",
+    "month": "2026-07",
+    "amount": 2700,
+    "paidOn": "2026-07-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-08",
+    "staffId": "staff-cook",
+    "month": "2026-08",
+    "amount": 2700,
+    "paidOn": "2026-08-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-09",
+    "staffId": "staff-cook",
+    "month": "2026-09",
+    "amount": 2700,
+    "paidOn": "2026-09-29",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-cook-2026-10",
+    "staffId": "staff-cook",
+    "month": "2026-10",
+    "amount": 2700,
+    "paidOn": "2026-10-30",
+    "method": "bank"
+   },
+   {
+    "id": "pay-staff-farm-2024-11",
+    "staffId": "staff-farm",
+    "month": "2024-11",
+    "amount": 1500,
+    "paidOn": "2024-11-29",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2024-12",
+    "staffId": "staff-farm",
+    "month": "2024-12",
+    "amount": 1500,
+    "paidOn": "2024-12-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-01",
+    "staffId": "staff-farm",
+    "month": "2025-01",
+    "amount": 1500,
+    "paidOn": "2025-01-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-02",
+    "staffId": "staff-farm",
+    "month": "2025-02",
+    "amount": 1500,
+    "paidOn": "2025-02-27",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-03",
+    "staffId": "staff-farm",
+    "month": "2025-03",
+    "amount": 1500,
+    "paidOn": "2025-03-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-04",
+    "staffId": "staff-farm",
+    "month": "2025-04",
+    "amount": 1500,
+    "paidOn": "2025-04-29",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-05",
+    "staffId": "staff-farm",
+    "month": "2025-05",
+    "amount": 1500,
+    "paidOn": "2025-05-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-06",
+    "staffId": "staff-farm",
+    "month": "2025-06",
+    "amount": 1500,
+    "paidOn": "2025-06-29",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-07",
+    "staffId": "staff-farm",
+    "month": "2025-07",
+    "amount": 1500,
+    "paidOn": "2025-07-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-08",
+    "staffId": "staff-farm",
+    "month": "2025-08",
+    "amount": 1500,
+    "paidOn": "2025-08-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-09",
+    "staffId": "staff-farm",
+    "month": "2025-09",
+    "amount": 1500,
+    "paidOn": "2025-09-29",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-10",
+    "staffId": "staff-farm",
+    "month": "2025-10",
+    "amount": 1500,
+    "paidOn": "2025-10-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-11",
+    "staffId": "staff-farm",
+    "month": "2025-11",
+    "amount": 1500,
+    "paidOn": "2025-11-29",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2025-12",
+    "staffId": "staff-farm",
+    "month": "2025-12",
+    "amount": 1650,
+    "paidOn": "2025-12-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-01",
+    "staffId": "staff-farm",
+    "month": "2026-01",
+    "amount": 1650,
+    "paidOn": "2026-01-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-02",
+    "staffId": "staff-farm",
+    "month": "2026-02",
+    "amount": 1650,
+    "paidOn": "2026-02-27",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-03",
+    "staffId": "staff-farm",
+    "month": "2026-03",
+    "amount": 1650,
+    "paidOn": "2026-03-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-04",
+    "staffId": "staff-farm",
+    "month": "2026-04",
+    "amount": 1650,
+    "paidOn": "2026-04-29",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-05",
+    "staffId": "staff-farm",
+    "month": "2026-05",
+    "amount": 1650,
+    "paidOn": "2026-05-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-06",
+    "staffId": "staff-farm",
+    "month": "2026-06",
+    "amount": 1650,
+    "paidOn": "2026-06-29",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-07",
+    "staffId": "staff-farm",
+    "month": "2026-07",
+    "amount": 1650,
+    "paidOn": "2026-07-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-08",
+    "staffId": "staff-farm",
+    "month": "2026-08",
+    "amount": 1650,
+    "paidOn": "2026-08-30",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-09",
+    "staffId": "staff-farm",
+    "month": "2026-09",
+    "amount": 1650,
+    "paidOn": "2026-09-29",
+    "method": "cash"
+   },
+   {
+    "id": "pay-staff-farm-2026-10",
+    "staffId": "staff-farm",
+    "month": "2026-10",
+    "amount": 1650,
+    "paidOn": "2026-10-30",
+    "method": "cash"
+   }
+  ],
+  "deductions": [
+   {
+    "id": "ded-n1",
+    "staffId": "staff-nanny",
+    "month": "2026-10",
+    "amount": 160,
+    "reason": "2 days unpaid leave"
+   }
+  ],
+  "loans": [
+   {
+    "id": "loan-d1",
+    "staffId": "staff-driver",
+    "date": "2026-06-15",
+    "amount": 3000,
+    "installment": 500,
+    "startMonth": "2026-07",
+    "reason": "Family emergency at home"
+   }
+  ],
+  "benefits": [
+   {
+    "id": "ben-d1",
+    "staffId": "staff-driver",
+    "date": "2025-07-03",
+    "type": "ticket",
+    "amount": 2450,
+    "note": "Dhaka return ticket"
+   },
+   {
+    "id": "ben-d2",
+    "staffId": "staff-driver",
+    "date": "2026-01-12",
+    "type": "insurance",
+    "amount": 1200
+   },
+   {
+    "id": "ben-d3",
+    "staffId": "staff-driver",
+    "date": "2026-03-21",
+    "type": "medical",
+    "amount": 380,
+    "note": "Dental"
+   },
+   {
+    "id": "ben-d4",
+    "staffId": "staff-driver",
+    "date": "2025-12-02",
+    "type": "iqama",
+    "amount": 650
+   },
+   {
+    "id": "ben-n1",
+    "staffId": "staff-nanny",
+    "date": "2025-12-18",
+    "type": "ticket",
+    "amount": 2900,
+    "note": "Manila return ticket"
+   },
+   {
+    "id": "ben-n2",
+    "staffId": "staff-nanny",
+    "date": "2026-02-05",
+    "type": "insurance",
+    "amount": 1200
+   },
+   {
+    "id": "ben-c1",
+    "staffId": "staff-cook",
+    "date": "2026-05-09",
+    "type": "visa",
+    "amount": 200,
+    "note": "Vacation to Colombo"
+   },
+   {
+    "id": "ben-c2",
+    "staffId": "staff-cook",
+    "date": "2026-05-09",
+    "type": "ticket",
+    "amount": 2100
+   },
+   {
+    "id": "ben-f1",
+    "staffId": "staff-farm",
+    "date": "2026-08-27",
+    "type": "medical",
+    "amount": 540,
+    "note": "Clinic visit"
+   }
+  ],
+  "documents": [
+   {
+    "id": "doc-staff-driver-p",
+    "ownerType": "staff",
+    "ownerId": "staff-driver",
+    "name": "Passport",
+    "type": "passport",
+    "addedOn": "2022-04-10",
+    "expiry": "2028-01-13",
+    "pages": 2
+   },
+   {
+    "id": "doc-staff-driver-i",
+    "ownerType": "staff",
+    "ownerId": "staff-driver",
+    "name": "Iqama",
+    "type": "iqama",
+    "addedOn": "2026-08-01",
+    "expiry": "2026-12-20",
+    "pages": 2
+   },
+   {
+    "id": "doc-staff-driver-c",
+    "ownerType": "staff",
+    "ownerId": "staff-driver",
+    "name": "Employment contract",
+    "type": "contract",
+    "addedOn": "2024-04-09",
+    "pages": 3
+   },
+   {
+    "id": "doc-staff-nanny-p",
+    "ownerType": "staff",
+    "ownerId": "staff-nanny",
+    "name": "Passport",
+    "type": "passport",
+    "addedOn": "2023-09-01",
+    "expiry": "2027-02-11",
+    "pages": 2
+   },
+   {
+    "id": "doc-staff-nanny-i",
+    "ownerType": "staff",
+    "ownerId": "staff-nanny",
+    "name": "Iqama",
+    "type": "iqama",
+    "addedOn": "2026-07-02",
+    "expiry": "2027-04-18",
+    "pages": 2
+   },
+   {
+    "id": "doc-staff-nanny-c",
+    "ownerType": "staff",
+    "ownerId": "staff-nanny",
+    "name": "Employment contract",
+    "type": "contract",
+    "addedOn": "2023-09-01",
+    "pages": 3
+   },
+   {
+    "id": "doc-staff-cook-p",
+    "ownerType": "staff",
+    "ownerId": "staff-cook",
+    "name": "Passport",
+    "type": "passport",
+    "addedOn": "2021-02-15",
+    "expiry": "2029-02-26",
+    "pages": 2
+   },
+   {
+    "id": "doc-staff-cook-i",
+    "ownerType": "staff",
+    "ownerId": "staff-cook",
+    "name": "Iqama",
+    "type": "iqama",
+    "addedOn": "2026-06-02",
+    "expiry": "2026-11-26",
+    "pages": 2
+   },
+   {
+    "id": "doc-staff-cook-c",
+    "ownerType": "staff",
+    "ownerId": "staff-cook",
+    "name": "Employment contract",
+    "type": "contract",
+    "addedOn": "2025-01-13",
+    "pages": 3
+   },
+   {
+    "id": "doc-staff-farm-p",
+    "ownerType": "staff",
+    "ownerId": "staff-farm",
+    "name": "Passport",
+    "type": "passport",
+    "addedOn": "2024-11-20",
+    "expiry": "2029-05-17",
+    "pages": 2
+   },
+   {
+    "id": "doc-staff-farm-i",
+    "ownerType": "staff",
+    "ownerId": "staff-farm",
+    "name": "Iqama",
+    "type": "iqama",
+    "addedOn": "2026-05-03",
+    "expiry": "2027-09-25",
+    "pages": 2
+   },
+   {
+    "id": "doc-staff-farm-c",
+    "ownerType": "staff",
+    "ownerId": "staff-farm",
+    "name": "Employment contract",
+    "type": "contract",
+    "addedOn": "2024-11-20",
+    "pages": 3
+   },
+   {
+    "id": "doc-car1-reg",
+    "ownerType": "asset",
+    "ownerId": "as-car1",
+    "name": "Istimara",
+    "type": "registration",
+    "addedOn": "2026-02-02",
+    "expiry": "2027-01-06",
+    "pages": 1
+   },
+   {
+    "id": "doc-car1-ins",
+    "ownerType": "asset",
+    "ownerId": "as-car1",
+    "name": "Insurance policy",
+    "type": "insurance",
+    "addedOn": "2026-04-15",
+    "expiry": "2027-05-08",
+    "pages": 4
+   },
+   {
+    "id": "doc-ac1-war",
+    "ownerType": "asset",
+    "ownerId": "as-ac1",
+    "name": "Warranty card",
+    "type": "warranty",
+    "addedOn": "2024-04-20",
+    "pages": 1
+   },
+   {
+    "id": "doc-ac1-man",
+    "ownerType": "asset",
+    "ownerId": "as-ac1",
+    "name": "User manual",
+    "type": "manual",
+    "addedOn": "2024-04-20",
+    "pages": 24
+   },
+   {
+    "id": "doc-house-deed",
+    "ownerType": "asset",
+    "ownerId": "as-house",
+    "name": "Title deed",
+    "type": "contract",
+    "addedOn": "2023-07-01",
+    "pages": 2
+   },
+   {
+    "id": "doc-house-dwg",
+    "ownerType": "asset",
+    "ownerId": "as-house",
+    "name": "Original drawings (AutoCAD)",
+    "type": "drawing",
+    "addedOn": "2023-07-01",
+    "fileName": "villa-plans.dwg"
+   }
+  ],
+  "leaves": [
+   {
+    "id": "lv-c1",
+    "staffId": "staff-cook",
+    "type": "annual",
+    "start": "2026-12-19",
+    "end": "2027-01-01",
+    "note": "Visiting family"
+   },
+   {
+    "id": "lv-d1",
+    "staffId": "staff-driver",
+    "type": "annual",
+    "start": "2026-12-27",
+    "end": "2027-01-05"
+   },
+   {
+    "id": "lv-n1",
+    "staffId": "staff-nanny",
+    "type": "sick",
+    "start": "2026-10-20",
+    "end": "2026-10-21"
+   },
+   {
+    "id": "lv-n2",
+    "staffId": "staff-nanny",
+    "type": "unpaid",
+    "start": "2026-10-10",
+    "end": "2026-10-11",
+    "note": "Personal"
+   },
+   {
+    "id": "lv-f1",
+    "staffId": "staff-farm",
+    "type": "annual",
+    "start": "2026-08-01",
+    "end": "2026-08-20"
+   }
+  ],
+  "clearances": [],
+  "tasks": [
+   {
+    "id": "task-c1",
+    "staffId": "staff-cook",
+    "propertyId": "prop-home",
+    "title": "Prepare lunch and dinner menu",
+    "repeat": "daily",
+    "active": true
+   },
+   {
+    "id": "task-c2",
+    "staffId": "staff-cook",
+    "propertyId": "prop-home",
+    "title": "Fridge and pantry check",
+    "repeat": "daily",
+    "active": true,
+    "kind": "stockCheck"
+   },
+   {
+    "id": "task-d1",
+    "staffId": "staff-driver",
+    "propertyId": "prop-home",
+    "title": "School run at 6:45",
+    "repeat": "weekly",
+    "weekdays": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "active": true
+   },
+   {
+    "id": "task-d2",
+    "staffId": "staff-driver",
+    "propertyId": "prop-home",
+    "title": "Wash both cars",
+    "repeat": "weekly",
+    "weekdays": [
+     5
+    ],
+    "active": true
+   },
+   {
+    "id": "task-n1",
+    "staffId": "staff-nanny",
+    "propertyId": "prop-home",
+    "title": "Kids' homework and reading",
+    "repeat": "daily",
+    "active": true
+   },
+   {
+    "id": "task-f1",
+    "staffId": "staff-farm",
+    "propertyId": "prop-farm",
+    "title": "Water the palm trees",
+    "repeat": "daily",
+    "active": true
+   },
+   {
+    "id": "task-f2",
+    "staffId": "staff-farm",
+    "propertyId": "prop-farm",
+    "title": "Check generator fuel level",
+    "repeat": "weekly",
+    "weekdays": [
+     6
+    ],
+    "active": true
+   }
+  ],
+  "taskCompletions": [
+   {
+    "id": "tc-1",
+    "taskId": "task-c1",
+    "date": "2026-11-29",
+    "doneBy": "Lakshmi Perera"
+   },
+   {
+    "id": "tc-2",
+    "taskId": "task-f1",
+    "date": "2026-11-29",
+    "doneBy": "Abdul Kareem"
+   }
+  ],
+  "categories": [
+   {
+    "id": "cat-groceries",
+    "name": "Groceries",
+    "nameAr": "بقالة",
+    "icon": "cart",
+    "builtIn": true
+   },
+   {
+    "id": "cat-utilities",
+    "name": "Utilities",
+    "nameAr": "فواتير",
+    "icon": "bolt",
+    "builtIn": true
+   },
+   {
+    "id": "cat-maintenance",
+    "name": "Maintenance",
+    "nameAr": "صيانة",
+    "icon": "wrench",
+    "builtIn": true
+   },
+   {
+    "id": "cat-fuel",
+    "name": "Fuel",
+    "nameAr": "وقود",
+    "icon": "fuel",
+    "builtIn": true
+   },
+   {
+    "id": "cat-household",
+    "name": "Household supplies",
+    "nameAr": "مستلزمات المنزل",
+    "icon": "box",
+    "builtIn": true
+   },
+   {
+    "id": "cat-dining",
+    "name": "Dining",
+    "nameAr": "مطاعم",
+    "icon": "utensils",
+    "builtIn": true
+   },
+   {
+    "id": "cat-health",
+    "name": "Health",
+    "nameAr": "صحة",
+    "icon": "pulse",
+    "builtIn": true
+   },
+   {
+    "id": "cat-kids",
+    "name": "Kids",
+    "nameAr": "الأطفال",
+    "icon": "smile",
+    "builtIn": true
+   },
+   {
+    "id": "cat-subscriptions",
+    "name": "Subscriptions",
+    "nameAr": "اشتراكات",
+    "icon": "repeat",
+    "builtIn": true
+   },
+   {
+    "id": "cat-garden",
+    "name": "Garden and farm",
+    "nameAr": "الحديقة والمزرعة",
+    "icon": "leaf",
+    "builtIn": true
+   },
+   {
+    "id": "cat-projects",
+    "name": "Home projects",
+    "nameAr": "مشاريع المنزل",
+    "icon": "hammer",
+    "builtIn": true
+   },
+   {
+    "id": "cat-other",
+    "name": "Other",
+    "nameAr": "أخرى",
+    "icon": "tag",
+    "builtIn": true
+   }
+  ],
+  "stores": [
+   {
+    "id": "st-panda",
+    "name": "Panda",
+    "icon": "cart",
+    "color": "#2F8F5B",
+    "defaultCategoryId": "cat-groceries",
+    "vatNumber": "300000000000003"
+   },
+   {
+    "id": "st-danube",
+    "name": "Danube",
+    "icon": "cart",
+    "color": "#B4472E",
+    "defaultCategoryId": "cat-groceries"
+   },
+   {
+    "id": "st-tamimi",
+    "name": "Tamimi Markets",
+    "icon": "cart",
+    "color": "#C0392B",
+    "defaultCategoryId": "cat-groceries",
+    "aliases": [
+     "Tamimi"
+    ]
+   },
+   {
+    "id": "st-nahdi",
+    "name": "Nahdi Pharmacy",
+    "icon": "pulse",
+    "color": "#1F7A8C",
+    "defaultCategoryId": "cat-health",
+    "aliases": [
+     "Nahdi"
+    ]
+   },
+   {
+    "id": "st-saco",
+    "name": "SACO",
+    "icon": "wrench",
+    "color": "#D9822B",
+    "defaultCategoryId": "cat-maintenance"
+   },
+   {
+    "id": "st-ikea",
+    "name": "IKEA",
+    "icon": "box",
+    "color": "#2C5AA0",
+    "defaultCategoryId": "cat-household"
+   },
+   {
+    "id": "st-aldrees",
+    "name": "Aldrees",
+    "icon": "fuel",
+    "color": "#5B6770",
+    "defaultCategoryId": "cat-fuel"
+   },
+   {
+    "id": "st-jarir",
+    "name": "Jarir Bookstore",
+    "icon": "box",
+    "color": "#C41E3A",
+    "defaultCategoryId": "cat-kids",
+    "aliases": [
+     "Jarir"
+    ]
+   },
+   {
+    "id": "st-albaik",
+    "name": "Albaik",
+    "icon": "utensils",
+    "color": "#D62828",
+    "defaultCategoryId": "cat-dining"
+   },
+   {
+    "id": "st-nursery",
+    "name": "Green Valley Nursery",
+    "icon": "leaf",
+    "color": "#4F7A47",
+    "defaultCategoryId": "cat-garden"
+   }
+  ],
+  "expenses": [
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-11-03",
+    "amount": 842,
+    "storeId": "st-panda",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "vat": 109.8,
+    "id": "exp-1"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-11-11",
+    "amount": 615,
+    "storeId": "st-danube",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "credit",
+    "id": "exp-2"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-11-19",
+    "amount": 488,
+    "storeId": "st-tamimi",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-3"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-11-07",
+    "amount": 260,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-home",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car1"
+    },
+    "id": "exp-4"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-11-22",
+    "amount": 180,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-farm",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car2"
+    },
+    "id": "exp-5"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-11-14",
+    "amount": 145,
+    "storeId": "st-albaik",
+    "categoryId": "cat-dining",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-6"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-11-25",
+    "amount": 230,
+    "storeId": "st-nahdi",
+    "categoryId": "cat-health",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "id": "exp-7"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-10-03",
+    "amount": 873,
+    "storeId": "st-panda",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "vat": 109.8,
+    "id": "exp-8"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-10-11",
+    "amount": 603,
+    "storeId": "st-danube",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "credit",
+    "id": "exp-9"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-10-19",
+    "amount": 558,
+    "storeId": "st-tamimi",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-10"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-10-07",
+    "amount": 260,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-home",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car1"
+    },
+    "id": "exp-11"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-10-22",
+    "amount": 180,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-farm",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car2"
+    },
+    "id": "exp-12"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-10-14",
+    "amount": 154,
+    "storeId": "st-albaik",
+    "categoryId": "cat-dining",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-13"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-10-09",
+    "amount": 390,
+    "storeId": "st-nursery",
+    "categoryId": "cat-garden",
+    "propertyId": "prop-farm",
+    "method": "cash",
+    "note": "Fertilizer and seedlings",
+    "id": "exp-14"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-09-03",
+    "amount": 904,
+    "storeId": "st-panda",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "vat": 109.8,
+    "id": "exp-15"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-09-11",
+    "amount": 591,
+    "storeId": "st-danube",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "credit",
+    "id": "exp-16"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-09-19",
+    "amount": 488,
+    "storeId": "st-tamimi",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-17"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-09-07",
+    "amount": 260,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-home",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car1"
+    },
+    "id": "exp-18"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-09-22",
+    "amount": 180,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-farm",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car2"
+    },
+    "id": "exp-19"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-09-14",
+    "amount": 163,
+    "storeId": "st-albaik",
+    "categoryId": "cat-dining",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-20"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-09-25",
+    "amount": 230,
+    "storeId": "st-nahdi",
+    "categoryId": "cat-health",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "id": "exp-21"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-08-03",
+    "amount": 935,
+    "storeId": "st-panda",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "vat": 109.8,
+    "id": "exp-22"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-08-11",
+    "amount": 579,
+    "storeId": "st-danube",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "credit",
+    "id": "exp-23"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-08-19",
+    "amount": 558,
+    "storeId": "st-tamimi",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-24"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-08-07",
+    "amount": 260,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-home",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car1"
+    },
+    "id": "exp-25"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-08-22",
+    "amount": 180,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-farm",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car2"
+    },
+    "id": "exp-26"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-08-14",
+    "amount": 172,
+    "storeId": "st-albaik",
+    "categoryId": "cat-dining",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-27"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-07-03",
+    "amount": 966,
+    "storeId": "st-panda",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "vat": 109.8,
+    "id": "exp-28"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-07-11",
+    "amount": 567,
+    "storeId": "st-danube",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "credit",
+    "id": "exp-29"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-07-19",
+    "amount": 488,
+    "storeId": "st-tamimi",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-30"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-07-07",
+    "amount": 260,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-home",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car1"
+    },
+    "id": "exp-31"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-07-22",
+    "amount": 180,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-farm",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car2"
+    },
+    "id": "exp-32"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-07-14",
+    "amount": 181,
+    "storeId": "st-albaik",
+    "categoryId": "cat-dining",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-33"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-07-25",
+    "amount": 230,
+    "storeId": "st-nahdi",
+    "categoryId": "cat-health",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "id": "exp-34"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-07-09",
+    "amount": 390,
+    "storeId": "st-nursery",
+    "categoryId": "cat-garden",
+    "propertyId": "prop-farm",
+    "method": "cash",
+    "note": "Fertilizer and seedlings",
+    "id": "exp-35"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-06-03",
+    "amount": 997,
+    "storeId": "st-panda",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "vat": 109.8,
+    "id": "exp-36"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-06-11",
+    "amount": 555,
+    "storeId": "st-danube",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "credit",
+    "id": "exp-37"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-06-19",
+    "amount": 558,
+    "storeId": "st-tamimi",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-38"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-06-07",
+    "amount": 260,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-home",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car1"
+    },
+    "id": "exp-39"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "Rahim Uddin",
+    "date": "2026-06-22",
+    "amount": 180,
+    "storeId": "st-aldrees",
+    "categoryId": "cat-fuel",
+    "propertyId": "prop-farm",
+    "method": "staffCash",
+    "paidByStaffId": "staff-driver",
+    "links": {
+     "assetId": "as-car2"
+    },
+    "id": "exp-40"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-06-14",
+    "amount": 190,
+    "storeId": "st-albaik",
+    "categoryId": "cat-dining",
+    "propertyId": "prop-home",
+    "method": "applePay",
+    "id": "exp-41"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-10-16",
+    "amount": 1290,
+    "storeId": "st-ikea",
+    "categoryId": "cat-household",
+    "propertyId": "prop-home",
+    "method": "credit",
+    "note": "Shelves for the storage room",
+    "id": "exp-42"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-09-05",
+    "amount": 340,
+    "storeId": "st-jarir",
+    "categoryId": "cat-kids",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "note": "School supplies",
+    "id": "exp-43"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-11-02",
+    "amount": 175,
+    "storeId": "st-saco",
+    "categoryId": "cat-maintenance",
+    "propertyId": "prop-home",
+    "method": "mada",
+    "note": "AC filters 20×25",
+    "links": {
+     "assetId": "as-ac1"
+    },
+    "id": "exp-44"
+   },
+   {
+    "status": "pending",
+    "source": "manual",
+    "paidByName": "Lakshmi Perera",
+    "date": "2026-11-29",
+    "amount": 96.5,
+    "storeId": "st-panda",
+    "categoryId": "cat-groceries",
+    "propertyId": "prop-home",
+    "method": "staffCash",
+    "paidByStaffId": "staff-cook",
+    "note": "Vegetables and milk",
+    "id": "exp-45"
+   },
+   {
+    "status": "approved",
+    "source": "manual",
+    "paidByName": "You",
+    "date": "2026-10-21",
+    "amount": 4800,
+    "categoryId": "cat-projects",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "note": "Landscaping deposit",
+    "links": {
+     "projectId": "prj-garden"
+    },
+    "id": "exp-46"
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2025-12",
+    "date": "2025-12-20",
+    "amount": 390,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2025-12"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2025-12",
+    "date": "2025-12-20",
+    "amount": 233,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2025-12"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2025-12",
+    "date": "2025-12-15",
+    "amount": 164,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2025-12"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2025-12",
+    "date": "2025-12-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2025-12"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-01",
+    "date": "2026-01-20",
+    "amount": 364,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-01"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-01",
+    "date": "2026-01-20",
+    "amount": 217,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-01"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-01",
+    "date": "2026-01-15",
+    "amount": 152,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-01"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-01",
+    "date": "2026-01-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-01"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-02",
+    "date": "2026-02-20",
+    "amount": 364,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-02"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-02",
+    "date": "2026-02-20",
+    "amount": 217,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-02"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-02",
+    "date": "2026-02-15",
+    "amount": 140,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-02"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-02",
+    "date": "2026-02-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-02"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-03",
+    "date": "2026-03-20",
+    "amount": 416,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-03"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-03",
+    "date": "2026-03-20",
+    "amount": 248,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-03"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-03",
+    "date": "2026-03-15",
+    "amount": 164,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-03"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-03",
+    "date": "2026-03-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-03"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-04",
+    "date": "2026-04-20",
+    "amount": 572,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-04"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-04",
+    "date": "2026-04-20",
+    "amount": 341,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-04"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-04",
+    "date": "2026-04-15",
+    "amount": 152,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-04"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-04",
+    "date": "2026-04-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-04"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-05",
+    "date": "2026-05-20",
+    "amount": 832,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-05"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-05",
+    "date": "2026-05-20",
+    "amount": 496,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-05"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-05",
+    "date": "2026-05-15",
+    "amount": 140,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-05"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-05",
+    "date": "2026-05-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-05"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-06",
+    "date": "2026-06-20",
+    "amount": 1248,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-06"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-06",
+    "date": "2026-06-20",
+    "amount": 744,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-06"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-06",
+    "date": "2026-06-15",
+    "amount": 164,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-06"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-06",
+    "date": "2026-06-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-06"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-07",
+    "date": "2026-07-20",
+    "amount": 1508,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-07"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-07",
+    "date": "2026-07-20",
+    "amount": 899,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-07"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-07",
+    "date": "2026-07-15",
+    "amount": 152,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-07"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-07",
+    "date": "2026-07-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-07"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-08",
+    "date": "2026-08-20",
+    "amount": 1560,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-08"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-08",
+    "date": "2026-08-20",
+    "amount": 930,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-08"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-08",
+    "date": "2026-08-15",
+    "amount": 140,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-08"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-08",
+    "date": "2026-08-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-08"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-09",
+    "date": "2026-09-20",
+    "amount": 1300,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-09"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-09",
+    "date": "2026-09-20",
+    "amount": 775,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-09"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-09",
+    "date": "2026-09-15",
+    "amount": 164,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-09"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-09",
+    "date": "2026-09-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-09"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-10",
+    "date": "2026-10-20",
+    "amount": 780,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-10"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-10",
+    "date": "2026-10-20",
+    "amount": 465,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-10"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-10",
+    "date": "2026-10-15",
+    "amount": 152,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-10"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-10",
+    "date": "2026-10-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-10"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-home-2026-11",
+    "date": "2026-11-20",
+    "amount": 468,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-home-2026-11"
+    }
+   },
+   {
+    "id": "exp-bill-bill-elec-farm-2026-11",
+    "date": "2026-11-20",
+    "amount": 279,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-farm",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Electricity",
+    "links": {
+     "billStatementId": "bs-bill-elec-farm-2026-11"
+    }
+   },
+   {
+    "id": "exp-bill-bill-water-home-2026-11",
+    "date": "2026-11-15",
+    "amount": 140,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Water",
+    "links": {
+     "billStatementId": "bs-bill-water-home-2026-11"
+    }
+   },
+   {
+    "id": "exp-bill-bill-net-home-2026-11",
+    "date": "2026-11-01",
+    "amount": 299,
+    "categoryId": "cat-utilities",
+    "propertyId": "prop-home",
+    "method": "bank",
+    "paidByName": "You",
+    "status": "approved",
+    "source": "bill",
+    "note": "Home fiber",
+    "links": {
+     "billStatementId": "bs-bill-net-home-2026-11"
+    }
+   }
+  ],
+  "bills": [
+   {
+    "id": "bill-elec-home",
+    "kind": "electricity",
+    "name": "Electricity",
+    "propertyId": "prop-home",
+    "provider": "Saudi Electricity",
+    "accountNumber": "30 0123 4567",
+    "dueDay": 20
+   },
+   {
+    "id": "bill-elec-farm",
+    "kind": "electricity",
+    "name": "Electricity",
+    "propertyId": "prop-farm",
+    "provider": "Saudi Electricity",
+    "accountNumber": "30 0987 6543",
+    "dueDay": 20
+   },
+   {
+    "id": "bill-water-home",
+    "kind": "water",
+    "name": "Water",
+    "propertyId": "prop-home",
+    "provider": "National Water Company",
+    "dueDay": 15
+   },
+   {
+    "id": "bill-net-home",
+    "kind": "internet",
+    "name": "Home fiber",
+    "propertyId": "prop-home",
+    "provider": "Fiber provider",
+    "dueDay": 1
+   }
+  ],
+  "billStatements": [
+   {
+    "id": "bs-bill-elec-home-2025-12",
+    "billId": "bill-elec-home",
+    "month": "2025-12",
+    "amount": 390,
+    "dueDate": "2025-12-20",
+    "paidOn": "2025-12-20",
+    "expenseId": "exp-bill-bill-elec-home-2025-12"
+   },
+   {
+    "id": "bs-bill-elec-farm-2025-12",
+    "billId": "bill-elec-farm",
+    "month": "2025-12",
+    "amount": 233,
+    "dueDate": "2025-12-20",
+    "paidOn": "2025-12-20",
+    "expenseId": "exp-bill-bill-elec-farm-2025-12"
+   },
+   {
+    "id": "bs-bill-water-home-2025-12",
+    "billId": "bill-water-home",
+    "month": "2025-12",
+    "amount": 164,
+    "dueDate": "2025-12-15",
+    "paidOn": "2025-12-15",
+    "expenseId": "exp-bill-bill-water-home-2025-12"
+   },
+   {
+    "id": "bs-bill-net-home-2025-12",
+    "billId": "bill-net-home",
+    "month": "2025-12",
+    "amount": 299,
+    "dueDate": "2025-12-01",
+    "paidOn": "2025-12-01",
+    "expenseId": "exp-bill-bill-net-home-2025-12"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-01",
+    "billId": "bill-elec-home",
+    "month": "2026-01",
+    "amount": 364,
+    "dueDate": "2026-01-20",
+    "paidOn": "2026-01-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-01"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-01",
+    "billId": "bill-elec-farm",
+    "month": "2026-01",
+    "amount": 217,
+    "dueDate": "2026-01-20",
+    "paidOn": "2026-01-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-01"
+   },
+   {
+    "id": "bs-bill-water-home-2026-01",
+    "billId": "bill-water-home",
+    "month": "2026-01",
+    "amount": 152,
+    "dueDate": "2026-01-15",
+    "paidOn": "2026-01-15",
+    "expenseId": "exp-bill-bill-water-home-2026-01"
+   },
+   {
+    "id": "bs-bill-net-home-2026-01",
+    "billId": "bill-net-home",
+    "month": "2026-01",
+    "amount": 299,
+    "dueDate": "2026-01-01",
+    "paidOn": "2026-01-01",
+    "expenseId": "exp-bill-bill-net-home-2026-01"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-02",
+    "billId": "bill-elec-home",
+    "month": "2026-02",
+    "amount": 364,
+    "dueDate": "2026-02-20",
+    "paidOn": "2026-02-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-02"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-02",
+    "billId": "bill-elec-farm",
+    "month": "2026-02",
+    "amount": 217,
+    "dueDate": "2026-02-20",
+    "paidOn": "2026-02-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-02"
+   },
+   {
+    "id": "bs-bill-water-home-2026-02",
+    "billId": "bill-water-home",
+    "month": "2026-02",
+    "amount": 140,
+    "dueDate": "2026-02-15",
+    "paidOn": "2026-02-15",
+    "expenseId": "exp-bill-bill-water-home-2026-02"
+   },
+   {
+    "id": "bs-bill-net-home-2026-02",
+    "billId": "bill-net-home",
+    "month": "2026-02",
+    "amount": 299,
+    "dueDate": "2026-02-01",
+    "paidOn": "2026-02-01",
+    "expenseId": "exp-bill-bill-net-home-2026-02"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-03",
+    "billId": "bill-elec-home",
+    "month": "2026-03",
+    "amount": 416,
+    "dueDate": "2026-03-20",
+    "paidOn": "2026-03-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-03"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-03",
+    "billId": "bill-elec-farm",
+    "month": "2026-03",
+    "amount": 248,
+    "dueDate": "2026-03-20",
+    "paidOn": "2026-03-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-03"
+   },
+   {
+    "id": "bs-bill-water-home-2026-03",
+    "billId": "bill-water-home",
+    "month": "2026-03",
+    "amount": 164,
+    "dueDate": "2026-03-15",
+    "paidOn": "2026-03-15",
+    "expenseId": "exp-bill-bill-water-home-2026-03"
+   },
+   {
+    "id": "bs-bill-net-home-2026-03",
+    "billId": "bill-net-home",
+    "month": "2026-03",
+    "amount": 299,
+    "dueDate": "2026-03-01",
+    "paidOn": "2026-03-01",
+    "expenseId": "exp-bill-bill-net-home-2026-03"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-04",
+    "billId": "bill-elec-home",
+    "month": "2026-04",
+    "amount": 572,
+    "dueDate": "2026-04-20",
+    "paidOn": "2026-04-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-04"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-04",
+    "billId": "bill-elec-farm",
+    "month": "2026-04",
+    "amount": 341,
+    "dueDate": "2026-04-20",
+    "paidOn": "2026-04-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-04"
+   },
+   {
+    "id": "bs-bill-water-home-2026-04",
+    "billId": "bill-water-home",
+    "month": "2026-04",
+    "amount": 152,
+    "dueDate": "2026-04-15",
+    "paidOn": "2026-04-15",
+    "expenseId": "exp-bill-bill-water-home-2026-04"
+   },
+   {
+    "id": "bs-bill-net-home-2026-04",
+    "billId": "bill-net-home",
+    "month": "2026-04",
+    "amount": 299,
+    "dueDate": "2026-04-01",
+    "paidOn": "2026-04-01",
+    "expenseId": "exp-bill-bill-net-home-2026-04"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-05",
+    "billId": "bill-elec-home",
+    "month": "2026-05",
+    "amount": 832,
+    "dueDate": "2026-05-20",
+    "paidOn": "2026-05-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-05"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-05",
+    "billId": "bill-elec-farm",
+    "month": "2026-05",
+    "amount": 496,
+    "dueDate": "2026-05-20",
+    "paidOn": "2026-05-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-05"
+   },
+   {
+    "id": "bs-bill-water-home-2026-05",
+    "billId": "bill-water-home",
+    "month": "2026-05",
+    "amount": 140,
+    "dueDate": "2026-05-15",
+    "paidOn": "2026-05-15",
+    "expenseId": "exp-bill-bill-water-home-2026-05"
+   },
+   {
+    "id": "bs-bill-net-home-2026-05",
+    "billId": "bill-net-home",
+    "month": "2026-05",
+    "amount": 299,
+    "dueDate": "2026-05-01",
+    "paidOn": "2026-05-01",
+    "expenseId": "exp-bill-bill-net-home-2026-05"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-06",
+    "billId": "bill-elec-home",
+    "month": "2026-06",
+    "amount": 1248,
+    "dueDate": "2026-06-20",
+    "paidOn": "2026-06-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-06"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-06",
+    "billId": "bill-elec-farm",
+    "month": "2026-06",
+    "amount": 744,
+    "dueDate": "2026-06-20",
+    "paidOn": "2026-06-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-06"
+   },
+   {
+    "id": "bs-bill-water-home-2026-06",
+    "billId": "bill-water-home",
+    "month": "2026-06",
+    "amount": 164,
+    "dueDate": "2026-06-15",
+    "paidOn": "2026-06-15",
+    "expenseId": "exp-bill-bill-water-home-2026-06"
+   },
+   {
+    "id": "bs-bill-net-home-2026-06",
+    "billId": "bill-net-home",
+    "month": "2026-06",
+    "amount": 299,
+    "dueDate": "2026-06-01",
+    "paidOn": "2026-06-01",
+    "expenseId": "exp-bill-bill-net-home-2026-06"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-07",
+    "billId": "bill-elec-home",
+    "month": "2026-07",
+    "amount": 1508,
+    "dueDate": "2026-07-20",
+    "paidOn": "2026-07-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-07"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-07",
+    "billId": "bill-elec-farm",
+    "month": "2026-07",
+    "amount": 899,
+    "dueDate": "2026-07-20",
+    "paidOn": "2026-07-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-07"
+   },
+   {
+    "id": "bs-bill-water-home-2026-07",
+    "billId": "bill-water-home",
+    "month": "2026-07",
+    "amount": 152,
+    "dueDate": "2026-07-15",
+    "paidOn": "2026-07-15",
+    "expenseId": "exp-bill-bill-water-home-2026-07"
+   },
+   {
+    "id": "bs-bill-net-home-2026-07",
+    "billId": "bill-net-home",
+    "month": "2026-07",
+    "amount": 299,
+    "dueDate": "2026-07-01",
+    "paidOn": "2026-07-01",
+    "expenseId": "exp-bill-bill-net-home-2026-07"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-08",
+    "billId": "bill-elec-home",
+    "month": "2026-08",
+    "amount": 1560,
+    "dueDate": "2026-08-20",
+    "paidOn": "2026-08-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-08"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-08",
+    "billId": "bill-elec-farm",
+    "month": "2026-08",
+    "amount": 930,
+    "dueDate": "2026-08-20",
+    "paidOn": "2026-08-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-08"
+   },
+   {
+    "id": "bs-bill-water-home-2026-08",
+    "billId": "bill-water-home",
+    "month": "2026-08",
+    "amount": 140,
+    "dueDate": "2026-08-15",
+    "paidOn": "2026-08-15",
+    "expenseId": "exp-bill-bill-water-home-2026-08"
+   },
+   {
+    "id": "bs-bill-net-home-2026-08",
+    "billId": "bill-net-home",
+    "month": "2026-08",
+    "amount": 299,
+    "dueDate": "2026-08-01",
+    "paidOn": "2026-08-01",
+    "expenseId": "exp-bill-bill-net-home-2026-08"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-09",
+    "billId": "bill-elec-home",
+    "month": "2026-09",
+    "amount": 1300,
+    "dueDate": "2026-09-20",
+    "paidOn": "2026-09-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-09"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-09",
+    "billId": "bill-elec-farm",
+    "month": "2026-09",
+    "amount": 775,
+    "dueDate": "2026-09-20",
+    "paidOn": "2026-09-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-09"
+   },
+   {
+    "id": "bs-bill-water-home-2026-09",
+    "billId": "bill-water-home",
+    "month": "2026-09",
+    "amount": 164,
+    "dueDate": "2026-09-15",
+    "paidOn": "2026-09-15",
+    "expenseId": "exp-bill-bill-water-home-2026-09"
+   },
+   {
+    "id": "bs-bill-net-home-2026-09",
+    "billId": "bill-net-home",
+    "month": "2026-09",
+    "amount": 299,
+    "dueDate": "2026-09-01",
+    "paidOn": "2026-09-01",
+    "expenseId": "exp-bill-bill-net-home-2026-09"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-10",
+    "billId": "bill-elec-home",
+    "month": "2026-10",
+    "amount": 780,
+    "dueDate": "2026-10-20",
+    "paidOn": "2026-10-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-10"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-10",
+    "billId": "bill-elec-farm",
+    "month": "2026-10",
+    "amount": 465,
+    "dueDate": "2026-10-20",
+    "paidOn": "2026-10-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-10"
+   },
+   {
+    "id": "bs-bill-water-home-2026-10",
+    "billId": "bill-water-home",
+    "month": "2026-10",
+    "amount": 152,
+    "dueDate": "2026-10-15",
+    "paidOn": "2026-10-15",
+    "expenseId": "exp-bill-bill-water-home-2026-10"
+   },
+   {
+    "id": "bs-bill-net-home-2026-10",
+    "billId": "bill-net-home",
+    "month": "2026-10",
+    "amount": 299,
+    "dueDate": "2026-10-01",
+    "paidOn": "2026-10-01",
+    "expenseId": "exp-bill-bill-net-home-2026-10"
+   },
+   {
+    "id": "bs-bill-elec-home-2026-11",
+    "billId": "bill-elec-home",
+    "month": "2026-11",
+    "amount": 468,
+    "dueDate": "2026-11-20",
+    "paidOn": "2026-11-20",
+    "expenseId": "exp-bill-bill-elec-home-2026-11"
+   },
+   {
+    "id": "bs-bill-elec-farm-2026-11",
+    "billId": "bill-elec-farm",
+    "month": "2026-11",
+    "amount": 279,
+    "dueDate": "2026-11-20",
+    "paidOn": "2026-11-20",
+    "expenseId": "exp-bill-bill-elec-farm-2026-11"
+   },
+   {
+    "id": "bs-bill-water-home-2026-11",
+    "billId": "bill-water-home",
+    "month": "2026-11",
+    "amount": 140,
+    "dueDate": "2026-11-15",
+    "paidOn": "2026-11-15",
+    "expenseId": "exp-bill-bill-water-home-2026-11"
+   },
+   {
+    "id": "bs-bill-net-home-2026-11",
+    "billId": "bill-net-home",
+    "month": "2026-11",
+    "amount": 299,
+    "dueDate": "2026-11-01",
+    "paidOn": "2026-11-01",
+    "expenseId": "exp-bill-bill-net-home-2026-11"
+   }
+  ],
+  "subscriptions": [
+   {
+    "id": "sub-1",
+    "name": "Streaming service",
+    "amount": 49,
+    "cycle": "monthly",
+    "nextRenewal": "2026-12-05",
+    "categoryId": "cat-subscriptions",
+    "method": "credit",
+    "active": true
+   },
+   {
+    "id": "sub-2",
+    "name": "Cloud storage 2 TB",
+    "amount": 39.99,
+    "cycle": "monthly",
+    "nextRenewal": "2026-12-16",
+    "categoryId": "cat-subscriptions",
+    "method": "credit",
+    "active": true
+   },
+   {
+    "id": "sub-3",
+    "name": "Family gym",
+    "amount": 3600,
+    "cycle": "yearly",
+    "nextRenewal": "2027-01-22",
+    "categoryId": "cat-health",
+    "method": "bank",
+    "active": true
+   },
+   {
+    "id": "sub-4",
+    "name": "Car wash membership",
+    "amount": 120,
+    "cycle": "monthly",
+    "nextRenewal": "2026-12-01",
+    "categoryId": "cat-fuel",
+    "method": "mada",
+    "active": true
+   }
+  ],
+  "budgets": [
+   {
+    "id": "bud-1",
+    "categoryId": "cat-groceries",
+    "monthlyLimit": 2200
+   },
+   {
+    "id": "bud-2",
+    "categoryId": "cat-dining",
+    "monthlyLimit": 600
+   },
+   {
+    "id": "bud-3",
+    "categoryId": "cat-fuel",
+    "monthlyLimit": 900
+   },
+   {
+    "id": "bud-4",
+    "categoryId": "cat-utilities",
+    "monthlyLimit": 1500
+   }
+  ],
+  "cash": [
+   {
+    "id": "cash-d1",
+    "staffId": "staff-driver",
+    "date": "2026-10-01",
+    "amount": 1000,
+    "kind": "topup"
+   },
+   {
+    "id": "cash-d2",
+    "staffId": "staff-driver",
+    "date": "2026-11-01",
+    "amount": 1000,
+    "kind": "topup"
+   },
+   {
+    "id": "cash-c1",
+    "staffId": "staff-cook",
+    "date": "2026-11-01",
+    "amount": 500,
+    "kind": "topup"
+   },
+   {
+    "id": "cash-exp-4",
+    "staffId": "staff-driver",
+    "date": "2026-11-07",
+    "amount": -260,
+    "kind": "expense",
+    "expenseId": "exp-4"
+   },
+   {
+    "id": "cash-exp-5",
+    "staffId": "staff-driver",
+    "date": "2026-11-22",
+    "amount": -180,
+    "kind": "expense",
+    "expenseId": "exp-5"
+   },
+   {
+    "id": "cash-exp-11",
+    "staffId": "staff-driver",
+    "date": "2026-10-07",
+    "amount": -260,
+    "kind": "expense",
+    "expenseId": "exp-11"
+   },
+   {
+    "id": "cash-exp-12",
+    "staffId": "staff-driver",
+    "date": "2026-10-22",
+    "amount": -180,
+    "kind": "expense",
+    "expenseId": "exp-12"
+   }
+  ],
+  "assets": [
+   {
+    "id": "as-car1",
+    "propertyId": "prop-home",
+    "type": "vehicle",
+    "name": "Family SUV",
+    "brand": "Toyota",
+    "model": "Land Cruiser 2022",
+    "purchaseDate": "2023-07-12",
+    "warrantyEnd": "2027-03-04",
+    "status": "working",
+    "vehicle": {
+     "plate": "ر س ط 4821",
+     "vin": "JTMHV05J804123456",
+     "istimaraExpiry": "2027-01-06",
+     "insuranceCompany": "Motor insurer",
+     "insuranceExpiry": "2027-05-08",
+     "fahasExpiry": "2026-12-11",
+     "mileage": [
+      {
+       "date": "2026-05-01",
+       "km": 58200
+      },
+      {
+       "date": "2026-08-01",
+       "km": 61900
+      },
+      {
+       "date": "2026-11-01",
+       "km": 65400
+      }
+     ],
+     "oilEveryKm": 5000,
+     "oilEveryMonths": 6,
+     "lastOil": {
+      "date": "2026-07-10",
+      "km": 60800
+     },
+     "driverStaffId": "staff-driver"
+    },
+    "lifeYears": 10,
+    "hue": 0
+   },
+   {
+    "id": "as-car2",
+    "propertyId": "prop-farm",
+    "type": "vehicle",
+    "name": "Farm pickup",
+    "brand": "Toyota",
+    "model": "Hilux 2019",
+    "purchaseDate": "2020-09-03",
+    "status": "working",
+    "vehicle": {
+     "plate": "ح ق ن 1190",
+     "istimaraExpiry": "2027-06-27",
+     "insuranceExpiry": "2026-12-24",
+     "fahasExpiry": "2027-04-18",
+     "mileage": [
+      {
+       "date": "2026-10-05",
+       "km": 148300
+      }
+     ],
+     "oilEveryKm": 5000,
+     "oilEveryMonths": 6,
+     "lastOil": {
+      "date": "2026-09-18",
+      "km": 146900
+     },
+     "driverStaffId": "staff-driver"
+    },
+    "lifeYears": 10,
+    "hue": 5
+   },
+   {
+    "id": "as-pump",
+    "propertyId": "prop-home",
+    "type": "system",
+    "name": "Water pump",
+    "location": "Roof",
+    "brand": "Grundfos",
+    "model": "CMB 5-46",
+    "specs": "1.5 HP booster pump",
+    "purchaseDate": "2024-05-08",
+    "warrantyEnd": "2026-10-20",
+    "status": "needsRepair",
+    "lifeYears": 8,
+    "hue": 0
+   },
+   {
+    "id": "as-tank",
+    "propertyId": "prop-home",
+    "type": "system",
+    "name": "Water tank",
+    "location": "Roof",
+    "specs": "5,000 liters",
+    "status": "working",
+    "hue": 6
+   },
+   {
+    "id": "as-heater",
+    "propertyId": "prop-home",
+    "type": "system",
+    "name": "Water heater",
+    "location": "Upstairs bathroom",
+    "brand": "Ariston",
+    "specs": "80 liters",
+    "purchaseDate": "2025-02-02",
+    "warrantyEnd": "2028-01-03",
+    "status": "working",
+    "lifeYears": 10,
+    "hue": 7
+   },
+   {
+    "id": "as-ac1",
+    "propertyId": "prop-home",
+    "type": "appliance",
+    "name": "Living room AC",
+    "location": "Living room",
+    "brand": "Gree",
+    "model": "Split unit",
+    "specs": "18,000 BTU",
+    "purchaseDate": "2024-03-20",
+    "warrantyEnd": "2028-03-23",
+    "status": "working",
+    "spareParts": [
+     {
+      "id": "sp-1",
+      "name": "Filter",
+      "spec": "20×25×1 in"
+     }
+    ],
+    "lifeYears": 12,
+    "hue": 4
+   },
+   {
+    "id": "as-fridge",
+    "propertyId": "prop-home",
+    "type": "appliance",
+    "name": "Fridge",
+    "location": "Kitchen",
+    "brand": "Samsung",
+    "model": "French door",
+    "purchaseDate": "2025-09-14",
+    "warrantyEnd": "2028-11-28",
+    "status": "working",
+    "lifeYears": 12,
+    "hue": 1
+   },
+   {
+    "id": "as-washer",
+    "propertyId": "prop-home",
+    "type": "appliance",
+    "name": "Washing machine",
+    "location": "Laundry",
+    "brand": "LG",
+    "specs": "9 kg",
+    "purchaseDate": "2022-10-09",
+    "status": "working",
+    "lifeYears": 10,
+    "hue": 7
+   },
+   {
+    "id": "as-gen",
+    "propertyId": "prop-farm",
+    "type": "system",
+    "name": "Generator",
+    "location": "Pump house",
+    "brand": "Perkins",
+    "specs": "20 kVA diesel",
+    "purchaseDate": "2021-11-01",
+    "status": "working",
+    "lifeYears": 15,
+    "hue": 2
+   },
+   {
+    "id": "as-cctv",
+    "propertyId": "prop-home",
+    "type": "electronics",
+    "name": "CCTV recorder",
+    "location": "Majlis cabinet",
+    "brand": "Hikvision",
+    "specs": "8 cameras",
+    "purchaseDate": "2025-11-03",
+    "warrantyEnd": "2027-11-24",
+    "status": "working",
+    "lifeYears": 6,
+    "hue": 6
+   },
+   {
+    "id": "as-aqara",
+    "propertyId": "prop-home",
+    "type": "smartDevice",
+    "name": "Smart home hub",
+    "brand": "Aqara",
+    "model": "Hub M3",
+    "smart": {
+     "app": "Aqara Home",
+     "hub": "Matter bridge"
+    },
+    "status": "working",
+    "hue": 4
+   },
+   {
+    "id": "as-ha",
+    "propertyId": "prop-home",
+    "type": "smartDevice",
+    "name": "Home Assistant",
+    "brand": "Home Assistant",
+    "model": "Green",
+    "smart": {
+     "app": "Home Assistant"
+    },
+    "status": "working",
+    "hue": 6
+   },
+   {
+    "id": "as-echo",
+    "propertyId": "prop-home",
+    "type": "smartDevice",
+    "name": "Kitchen speaker",
+    "brand": "Amazon",
+    "model": "Echo",
+    "smart": {
+     "app": "Alexa"
+    },
+    "location": "Kitchen",
+    "status": "working",
+    "hue": 3
+   },
+   {
+    "id": "as-house",
+    "propertyId": "prop-home",
+    "type": "property",
+    "name": "The house",
+    "specs": "Villa, 2 floors",
+    "notes": "Deed and original drawings in Documents",
+    "status": "working",
+    "hue": 1
+   },
+   {
+    "id": "as-wish1",
+    "propertyId": "prop-home",
+    "type": "appliance",
+    "name": "Robot vacuum",
+    "brand": "Roborock",
+    "status": "wishlist",
+    "wishlist": {
+     "expectedPrice": 2400
+    },
+    "hue": 7
+   }
+  ],
+  "assetCosts": [
+   {
+    "id": "ac-car1",
+    "assetId": "as-car1",
+    "purchasePrice": 315000
+   },
+   {
+    "id": "ac-car2",
+    "assetId": "as-car2",
+    "purchasePrice": 98000
+   },
+   {
+    "id": "ac-pump",
+    "assetId": "as-pump",
+    "purchasePrice": 2800
+   },
+   {
+    "id": "ac-heater",
+    "assetId": "as-heater",
+    "purchasePrice": 1150
+   },
+   {
+    "id": "ac-ac1",
+    "assetId": "as-ac1",
+    "purchasePrice": 3400
+   },
+   {
+    "id": "ac-fridge",
+    "assetId": "as-fridge",
+    "purchasePrice": 7900
+   },
+   {
+    "id": "ac-washer",
+    "assetId": "as-washer",
+    "purchasePrice": 2300
+   },
+   {
+    "id": "ac-gen",
+    "assetId": "as-gen",
+    "purchasePrice": 26000
+   },
+   {
+    "id": "ac-cctv",
+    "assetId": "as-cctv",
+    "purchasePrice": 3900
+   }
+  ],
+  "vehicleEvents": [
+   {
+    "id": "ve-1",
+    "assetId": "as-car1",
+    "kind": "fine",
+    "date": "2026-09-13",
+    "amount": 300,
+    "note": "Speed camera"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "job-ac",
+    "propertyId": "prop-home",
+    "assetId": "as-ac1",
+    "title": "AC service and filter change",
+    "kind": "recurring",
+    "everyMonths": 6,
+    "nextDue": "2026-12-02",
+    "status": "scheduled",
+    "providerId": "pv-ac"
+   },
+   {
+    "id": "job-tank",
+    "propertyId": "prop-home",
+    "assetId": "as-tank",
+    "title": "Water tank cleaning",
+    "kind": "recurring",
+    "everyMonths": 6,
+    "nextDue": "2026-11-27",
+    "status": "open",
+    "providerId": "pv-plumb"
+   },
+   {
+    "id": "job-pest",
+    "propertyId": "prop-home",
+    "title": "Pest control",
+    "kind": "recurring",
+    "everyMonths": 12,
+    "nextDue": "2026-12-12",
+    "status": "open",
+    "providerId": "pv-pest"
+   },
+   {
+    "id": "job-gen",
+    "propertyId": "prop-farm",
+    "assetId": "as-gen",
+    "title": "Generator service",
+    "kind": "recurring",
+    "everyMonths": 6,
+    "nextDue": "2027-01-09",
+    "status": "open",
+    "providerId": "pv-gen"
+   },
+   {
+    "id": "job-pump",
+    "propertyId": "prop-home",
+    "assetId": "as-pump",
+    "title": "Pump is noisy",
+    "kind": "repair",
+    "status": "open",
+    "reportId": "rep-1",
+    "providerId": "pv-plumb"
+   }
+  ],
+  "jobLogs": [
+   {
+    "id": "jl-1",
+    "jobId": "job-ac",
+    "date": "2026-05-04",
+    "cost": 350,
+    "providerId": "pv-ac",
+    "note": "All units serviced"
+   },
+   {
+    "id": "jl-2",
+    "jobId": "job-tank",
+    "date": "2026-05-08",
+    "cost": 400,
+    "providerId": "pv-plumb"
+   },
+   {
+    "id": "jl-3",
+    "jobId": "job-pest",
+    "date": "2025-11-01",
+    "cost": 650,
+    "providerId": "pv-pest"
+   },
+   {
+    "id": "jl-4",
+    "jobId": "job-gen",
+    "date": "2026-06-03",
+    "cost": 900,
+    "providerId": "pv-gen",
+    "note": "Oil and filters"
+   }
+  ],
+  "reports": [
+   {
+    "id": "rep-1",
+    "propertyId": "prop-home",
+    "assetId": "as-pump",
+    "description": "Water pump is making a loud noise at night",
+    "reportedByName": "Rahim Uddin",
+    "reportedByStaffId": "staff-driver",
+    "date": "2026-11-27",
+    "status": "converted",
+    "jobId": "job-pump"
+   },
+   {
+    "id": "rep-2",
+    "propertyId": "prop-home",
+    "assetId": "as-fridge",
+    "description": "Fridge water dispenser is leaking",
+    "reportedByName": "Lakshmi Perera",
+    "reportedByStaffId": "staff-cook",
+    "date": "2026-11-29",
+    "status": "new"
+   }
+  ],
+  "providers": [
+   {
+    "id": "pv-ac",
+    "name": "Cool Air Co.",
+    "trade": "ac",
+    "phone": "011 400 1122",
+    "rating": 5,
+    "notes": "Ask for Imran"
+   },
+   {
+    "id": "pv-pest",
+    "name": "Shield Pest Control",
+    "trade": "pest",
+    "phone": "011 455 9031",
+    "rating": 4
+   },
+   {
+    "id": "pv-plumb",
+    "name": "Quick Plumbing",
+    "trade": "plumber",
+    "phone": "055 210 7788",
+    "rating": 4
+   },
+   {
+    "id": "pv-gen",
+    "name": "Farm Power Services",
+    "trade": "mechanic",
+    "phone": "050 880 1234",
+    "rating": 3,
+    "notes": "Generator and pumps"
+   },
+   {
+    "id": "pv-land",
+    "name": "Green Oasis Landscaping",
+    "trade": "landscaping",
+    "phone": "056 777 2020",
+    "rating": 5
+   }
+  ],
+  "projects": [
+   {
+    "id": "prj-garden",
+    "propertyId": "prop-farm",
+    "name": "Farm garden landscaping",
+    "kind": "landscape",
+    "status": "inProgress",
+    "budget": 45000,
+    "start": "2026-10-20",
+    "end": "2027-01-28",
+    "quotes": [
+     {
+      "id": "q-1",
+      "providerId": "pv-land",
+      "amount": 42000,
+      "note": "Includes irrigation",
+      "accepted": true
+     },
+     {
+      "id": "q-2",
+      "amount": 51000,
+      "note": "Second company"
+     }
+    ]
+   },
+   {
+    "id": "prj-facelift",
+    "propertyId": "prop-home",
+    "name": "House facelift",
+    "kind": "facelift",
+    "status": "planning",
+    "budget": 120000,
+    "quotes": [],
+    "notes": "New stone cladding and entrance lighting"
+   },
+   {
+    "id": "prj-roof",
+    "propertyId": "prop-home",
+    "name": "Roof insulation",
+    "kind": "roof",
+    "status": "idea",
+    "quotes": []
+   }
+  ],
+  "inventory": [
+   {
+    "id": "inv-1",
+    "propertyId": "prop-home",
+    "name": "Dish soap",
+    "unit": "bottles",
+    "quantity": 1,
+    "lowAt": 2
+   },
+   {
+    "id": "inv-2",
+    "propertyId": "prop-home",
+    "name": "AC filter 20×25",
+    "unit": "pcs",
+    "quantity": 1,
+    "lowAt": 2,
+    "assetId": "as-ac1"
+   },
+   {
+    "id": "inv-3",
+    "propertyId": "prop-home",
+    "name": "E27 bulbs 9W",
+    "unit": "pcs",
+    "quantity": 6,
+    "lowAt": 4
+   },
+   {
+    "id": "inv-4",
+    "propertyId": "prop-home",
+    "name": "Basmati rice 10 kg",
+    "unit": "bags",
+    "quantity": 1,
+    "lowAt": 1
+   },
+   {
+    "id": "inv-5",
+    "propertyId": "prop-home",
+    "name": "Drinking water",
+    "unit": "cartons",
+    "quantity": 5,
+    "lowAt": 2
+   },
+   {
+    "id": "inv-6",
+    "propertyId": "prop-home",
+    "name": "Laundry detergent",
+    "unit": "bags",
+    "quantity": 3,
+    "lowAt": 1
+   },
+   {
+    "id": "inv-7",
+    "propertyId": "prop-farm",
+    "name": "Palm fertilizer",
+    "unit": "bags",
+    "quantity": 1,
+    "lowAt": 2
+   },
+   {
+    "id": "inv-8",
+    "propertyId": "prop-farm",
+    "name": "Diesel",
+    "unit": "jerry cans",
+    "quantity": 3,
+    "lowAt": 2
+   }
+  ],
+  "shopping": [
+   {
+    "id": "sh-1",
+    "propertyId": "prop-home",
+    "name": "Dish soap",
+    "quantity": "2",
+    "addedByName": "Lakshmi Perera",
+    "done": false,
+    "inventoryItemId": "inv-1"
+   },
+   {
+    "id": "sh-2",
+    "propertyId": "prop-home",
+    "name": "Tomatoes",
+    "quantity": "2 kg",
+    "addedByName": "Lakshmi Perera",
+    "done": false
+   },
+   {
+    "id": "sh-3",
+    "propertyId": "prop-home",
+    "name": "Fresh milk",
+    "quantity": "4",
+    "addedByName": "You",
+    "done": false
+   },
+   {
+    "id": "sh-4",
+    "propertyId": "prop-home",
+    "name": "AC filter 20×25",
+    "quantity": "4",
+    "addedByName": "You",
+    "done": false,
+    "inventoryItemId": "inv-2"
+   },
+   {
+    "id": "sh-5",
+    "propertyId": "prop-farm",
+    "name": "Palm fertilizer",
+    "quantity": "3 bags",
+    "addedByName": "Abdul Kareem",
+    "done": false,
+    "inventoryItemId": "inv-7"
+   },
+   {
+    "id": "sh-6",
+    "propertyId": "prop-home",
+    "name": "Bread",
+    "addedByName": "You",
+    "done": true
+   }
+  ],
+  "stockChecks": [
+   {
+    "id": "chk-1",
+    "propertyId": "prop-home",
+    "at": "2026-11-28T10:00:00.000Z",
+    "byName": "Lakshmi Perera",
+    "staffId": "staff-cook"
+   }
+  ]
+ },
+ "cards": [
+  "sal-staff-driver-2026-11",
+  "sal-staff-cook-2026-11",
+  "sal-staff-farm-2026-11",
+  "iqama-staff-cook",
+  "reports",
+  "iqama-staff-driver",
+  "contract-staff-cook",
+  "as-as-car1-oil",
+  "job-job-tank",
+  "pending",
+  "job-job-ac",
+  "as-as-car1-fahas",
+  "job-job-pest",
+  "as-as-car2-insurance",
+  "ov-lv-c1-lv-d1",
+  "low",
+  "sub-sub-4"
+ ],
+ "overview": {
+  "spent": 4121,
+  "lastSpent": 10804,
+  "byCategory": [
+   {
+    "key": "cat-groceries",
+    "amount": 1945,
+    "count": 3
+   },
+   {
+    "key": "cat-utilities",
+    "amount": 1186,
+    "count": 4
+   },
+   {
+    "key": "cat-fuel",
+    "amount": 440,
+    "count": 2
+   },
+   {
+    "key": "cat-health",
+    "amount": 230,
+    "count": 1
+   },
+   {
+    "key": "cat-maintenance",
+    "amount": 175,
+    "count": 1
+   },
+   {
+    "key": "cat-dining",
+    "amount": 145,
+    "count": 1
+   }
+  ],
+  "byStore": [
+   {
+    "key": "st-panda",
+    "amount": 842,
+    "count": 1
+   },
+   {
+    "key": "st-danube",
+    "amount": 615,
+    "count": 1
+   },
+   {
+    "key": "st-tamimi",
+    "amount": 488,
+    "count": 1
+   },
+   {
+    "key": "st-aldrees",
+    "amount": 440,
+    "count": 2
+   },
+   {
+    "key": "st-nahdi",
+    "amount": 230,
+    "count": 1
+   },
+   {
+    "key": "st-saco",
+    "amount": 175,
+    "count": 1
+   },
+   {
+    "key": "st-albaik",
+    "amount": 145,
+    "count": 1
+   }
+  ],
+  "byPerson": [
+   {
+    "key": "You",
+    "amount": 3681,
+    "count": 10
+   },
+   {
+    "key": "Rahim Uddin",
+    "amount": 440,
+    "count": 2
+   }
+  ],
+  "byProperty": [
+   {
+    "key": "prop-home",
+    "amount": 3662,
+    "count": 10
+   },
+   {
+    "key": "prop-farm",
+    "amount": 459,
+    "count": 2
+   }
+  ],
+  "monthly6": [
+   {
+    "month": "2026-06",
+    "amount": 5195
+   },
+   {
+    "month": "2026-07",
+    "amount": 6120
+   },
+   {
+    "month": "2026-08",
+    "amount": 5613
+   },
+   {
+    "month": "2026-09",
+    "amount": 5694
+   },
+   {
+    "month": "2026-10",
+    "amount": 10804
+   },
+   {
+    "month": "2026-11",
+    "amount": 4121
+   }
+  ],
+  "budgets": [
+   {
+    "id": "bud-1",
+    "spent": 1945,
+    "fraction": 0.884090909090909,
+    "level": "warning"
+   },
+   {
+    "id": "bud-2",
+    "spent": 145,
+    "fraction": 0.24166666666666667,
+    "level": "ok"
+   },
+   {
+    "id": "bud-3",
+    "spent": 440,
+    "fraction": 0.4888888888888889,
+    "level": "ok"
+   },
+   {
+    "id": "bud-4",
+    "spent": 1186,
+    "fraction": 0.7906666666666666,
+    "level": "ok"
+   }
+  ],
+  "unpaidStatements": []
+ },
+ "bills": [
+  {
+   "id": "bill-elec-home",
+   "statements": [
+    "bs-bill-elec-home-2025-12",
+    "bs-bill-elec-home-2026-01",
+    "bs-bill-elec-home-2026-02",
+    "bs-bill-elec-home-2026-03",
+    "bs-bill-elec-home-2026-04",
+    "bs-bill-elec-home-2026-05",
+    "bs-bill-elec-home-2026-06",
+    "bs-bill-elec-home-2026-07",
+    "bs-bill-elec-home-2026-08",
+    "bs-bill-elec-home-2026-09",
+    "bs-bill-elec-home-2026-10",
+    "bs-bill-elec-home-2026-11"
+   ],
+   "unusual": [
+    "bs-bill-elec-home-2026-05",
+    "bs-bill-elec-home-2026-06",
+    "bs-bill-elec-home-2026-07",
+    "bs-bill-elec-home-2026-08"
+   ]
+  },
+  {
+   "id": "bill-elec-farm",
+   "statements": [
+    "bs-bill-elec-farm-2025-12",
+    "bs-bill-elec-farm-2026-01",
+    "bs-bill-elec-farm-2026-02",
+    "bs-bill-elec-farm-2026-03",
+    "bs-bill-elec-farm-2026-04",
+    "bs-bill-elec-farm-2026-05",
+    "bs-bill-elec-farm-2026-06",
+    "bs-bill-elec-farm-2026-07",
+    "bs-bill-elec-farm-2026-08",
+    "bs-bill-elec-farm-2026-09",
+    "bs-bill-elec-farm-2026-10",
+    "bs-bill-elec-farm-2026-11"
+   ],
+   "unusual": [
+    "bs-bill-elec-farm-2026-05",
+    "bs-bill-elec-farm-2026-06",
+    "bs-bill-elec-farm-2026-07",
+    "bs-bill-elec-farm-2026-08"
+   ]
+  },
+  {
+   "id": "bill-water-home",
+   "statements": [
+    "bs-bill-water-home-2025-12",
+    "bs-bill-water-home-2026-01",
+    "bs-bill-water-home-2026-02",
+    "bs-bill-water-home-2026-03",
+    "bs-bill-water-home-2026-04",
+    "bs-bill-water-home-2026-05",
+    "bs-bill-water-home-2026-06",
+    "bs-bill-water-home-2026-07",
+    "bs-bill-water-home-2026-08",
+    "bs-bill-water-home-2026-09",
+    "bs-bill-water-home-2026-10",
+    "bs-bill-water-home-2026-11"
+   ],
+   "unusual": []
+  },
+  {
+   "id": "bill-net-home",
+   "statements": [
+    "bs-bill-net-home-2025-12",
+    "bs-bill-net-home-2026-01",
+    "bs-bill-net-home-2026-02",
+    "bs-bill-net-home-2026-03",
+    "bs-bill-net-home-2026-04",
+    "bs-bill-net-home-2026-05",
+    "bs-bill-net-home-2026-06",
+    "bs-bill-net-home-2026-07",
+    "bs-bill-net-home-2026-08",
+    "bs-bill-net-home-2026-09",
+    "bs-bill-net-home-2026-10",
+    "bs-bill-net-home-2026-11"
+   ],
+   "unusual": []
+  }
+ ],
+ "subscriptions": [
+  {
+   "id": "sub-1",
+   "nextRenewal": "2027-01-05",
+   "monthlyCost": 49
+  },
+  {
+   "id": "sub-2",
+   "nextRenewal": "2027-01-16",
+   "monthlyCost": 39.99
+  },
+  {
+   "id": "sub-3",
+   "nextRenewal": "2028-01-22",
+   "monthlyCost": 300
+  },
+  {
+   "id": "sub-4",
+   "nextRenewal": "2027-01-01",
+   "monthlyCost": 120
+  }
+ ],
+ "yearlyLeap": "2029-02-29",
+ "monthlyEnd": "2026-02-28",
+ "cash": [
+  {
+   "staffId": "staff-driver",
+   "balance": 1120
+  },
+  {
+   "staffId": "staff-nanny",
+   "balance": 0
+  },
+  {
+   "staffId": "staff-cook",
+   "balance": 500
+  },
+  {
+   "staffId": "staff-farm",
+   "balance": 0
+  }
+ ],
+ "duplicate": {
+  "sameStore": "exp-1",
+  "otherDay": null
+ },
+ "csv": "﻿Date,Amount (SAR),VAT,Store,Category,Property,Paid by,Method,Status,Note\n2026-11-01,299.00,,,Utilities,Home,You,bank,approved,Home fiber\n2026-11-02,175.00,,SACO,Maintenance,Home,You,mada,approved,AC filters 20×25\n2026-11-03,842.00,109.80,Panda,Groceries,Home,You,mada,approved,\n2026-11-07,260.00,,Aldrees,Fuel,Home,Rahim Uddin,staffCash,approved,\n2026-11-11,615.00,,Danube,Groceries,Home,You,credit,approved,\n2026-11-14,145.00,,Albaik,Dining,Home,You,applePay,approved,\n2026-11-15,140.00,,,Utilities,Home,You,bank,approved,Water\n2026-11-19,488.00,,Tamimi Markets,Groceries,Home,You,applePay,approved,\n2026-11-20,468.00,,,Utilities,Home,You,bank,approved,Electricity\n2026-11-20,279.00,,,Utilities,Farm,You,bank,approved,Electricity\n2026-11-22,180.00,,Aldrees,Fuel,Farm,Rahim Uddin,staffCash,approved,\n2026-11-25,230.00,,Nahdi Pharmacy,Health,Home,You,mada,approved,\n2026-11-29,96.50,,Panda,Groceries,Home,Lakshmi Perera,staffCash,pending,Vegetables and milk",
+ "csvQuoted": "﻿Date,Amount (SAR),VAT,Store,Category,Property,Paid by,Method,Status,Note\n2026-11-10,10.13,1.00,,Groceries,Home,You,mada,approved,\"Milk, eggs \"\"fresh\"\"\"",
+ "assets": [
+  {
+   "id": "as-car1",
+   "value": 210000,
+   "tco": 316560,
+   "oilDue": "2026-11-11",
+   "latestKm": 65400,
+   "dates": [
+    {
+     "kind": "oil",
+     "date": "2026-11-11",
+     "days": -18
+    },
+    {
+     "kind": "fahas",
+     "date": "2026-12-11",
+     "days": 12
+    },
+    {
+     "kind": "istimara",
+     "date": "2027-01-06",
+     "days": 38
+    },
+    {
+     "kind": "warranty",
+     "date": "2027-03-04",
+     "days": 95
+    },
+    {
+     "kind": "insurance",
+     "date": "2027-05-08",
+     "days": 160
+    }
+   ]
+  },
+  {
+   "id": "as-car2",
+   "value": 37567,
+   "tco": 99080,
+   "oilDue": "2027-03-18",
+   "latestKm": 148300,
+   "dates": [
+    {
+     "kind": "insurance",
+     "date": "2026-12-24",
+     "days": 25
+    },
+    {
+     "kind": "oil",
+     "date": "2027-03-18",
+     "days": 109
+    },
+    {
+     "kind": "fahas",
+     "date": "2027-04-18",
+     "days": 140
+    },
+    {
+     "kind": "istimara",
+     "date": "2027-06-27",
+     "days": 210
+    }
+   ]
+  },
+  {
+   "id": "as-pump",
+   "value": 1925,
+   "tco": 2800,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": [
+    {
+     "kind": "warranty",
+     "date": "2026-10-20",
+     "days": -40
+    }
+   ]
+  },
+  {
+   "id": "as-tank",
+   "value": null,
+   "tco": 400,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": []
+  },
+  {
+   "id": "as-heater",
+   "value": 949,
+   "tco": 1150,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": [
+    {
+     "kind": "warranty",
+     "date": "2028-01-03",
+     "days": 400
+    }
+   ]
+  },
+  {
+   "id": "as-ac1",
+   "value": 2644,
+   "tco": 3925,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": [
+    {
+     "kind": "warranty",
+     "date": "2028-03-23",
+     "days": 480
+    }
+   ]
+  },
+  {
+   "id": "as-fridge",
+   "value": 7132,
+   "tco": 7900,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": [
+    {
+     "kind": "warranty",
+     "date": "2028-11-28",
+     "days": 730
+    }
+   ]
+  },
+  {
+   "id": "as-washer",
+   "value": 1361,
+   "tco": 2300,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": []
+  },
+  {
+   "id": "as-gen",
+   "value": 17333,
+   "tco": 26900,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": []
+  },
+  {
+   "id": "as-cctv",
+   "value": 3250,
+   "tco": 3900,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": [
+    {
+     "kind": "warranty",
+     "date": "2027-11-24",
+     "days": 360
+    }
+   ]
+  },
+  {
+   "id": "as-aqara",
+   "value": null,
+   "tco": 0,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": []
+  },
+  {
+   "id": "as-ha",
+   "value": null,
+   "tco": 0,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": []
+  },
+  {
+   "id": "as-echo",
+   "value": null,
+   "tco": 0,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": []
+  },
+  {
+   "id": "as-house",
+   "value": null,
+   "tco": 0,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": []
+  },
+  {
+   "id": "as-wish1",
+   "value": null,
+   "tco": 0,
+   "oilDue": null,
+   "latestKm": null,
+   "dates": []
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-ac",
+   "level": "soon",
+   "nextDueAfter": "2027-05-29",
+   "nextDueAfterMonthEnd": "2027-02-31"
+  },
+  {
+   "id": "job-tank",
+   "level": "overdue",
+   "nextDueAfter": "2027-05-29",
+   "nextDueAfterMonthEnd": "2027-02-31"
+  },
+  {
+   "id": "job-pest",
+   "level": "soon",
+   "nextDueAfter": "2027-11-29",
+   "nextDueAfterMonthEnd": "2027-08-31"
+  },
+  {
+   "id": "job-gen",
+   "level": "later",
+   "nextDueAfter": "2027-05-29",
+   "nextDueAfterMonthEnd": "2027-02-31"
+  },
+  {
+   "id": "job-pump",
+   "level": "none",
+   "nextDueAfter": null,
+   "nextDueAfterMonthEnd": null
+  }
+ ],
+ "leave": {
+  "overlaps": [
+   {
+    "a": "lv-c1",
+    "b": "lv-d1",
+    "start": "2026-12-27",
+    "end": "2027-01-01"
+   }
+  ],
+  "taken2026": [
+   {
+    "staffId": "staff-driver",
+    "annual": 5,
+    "sick": 0,
+    "emergency": 0,
+    "unpaid": 0
+   },
+   {
+    "staffId": "staff-nanny",
+    "annual": 0,
+    "sick": 2,
+    "emergency": 0,
+    "unpaid": 2
+   },
+   {
+    "staffId": "staff-cook",
+    "annual": 13,
+    "sick": 0,
+    "emergency": 0,
+    "unpaid": 0
+   },
+   {
+    "staffId": "staff-farm",
+    "annual": 20,
+    "sick": 0,
+    "emergency": 0,
+    "unpaid": 0
+   }
+  ],
+  "taken2027": [
+   {
+    "staffId": "staff-driver",
+    "annual": 5,
+    "sick": 0,
+    "emergency": 0,
+    "unpaid": 0
+   },
+   {
+    "staffId": "staff-nanny",
+    "annual": 0,
+    "sick": 0,
+    "emergency": 0,
+    "unpaid": 0
+   },
+   {
+    "staffId": "staff-cook",
+    "annual": 1,
+    "sick": 0,
+    "emergency": 0,
+    "unpaid": 0
+   },
+   {
+    "staffId": "staff-farm",
+    "annual": 0,
+    "sick": 0,
+    "emergency": 0,
+    "unpaid": 0
+   }
+  ],
+  "onLeave": [
+   {
+    "date": "2026-12-20",
+    "staff": [
+     "staff-cook"
+    ]
+   },
+   {
+    "date": "2026-12-26",
+    "staff": [
+     "staff-cook"
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "staff": []
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "date": "2026-11-27",
+   "ids": [
+    "task-c1",
+    "task-c2",
+    "task-d2",
+    "task-n1",
+    "task-f1"
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "ids": [
+    "task-c1",
+    "task-c2",
+    "task-n1",
+    "task-f1",
+    "task-f2"
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "ids": [
+    "task-c1",
+    "task-c2",
+    "task-d1",
+    "task-n1",
+    "task-f1"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "ids": [
+    "task-c1",
+    "task-c2",
+    "task-d1",
+    "task-n1",
+    "task-f1"
+   ]
+  }
+ ],
+ "clearance": [
+  {
+   "staffId": "staff-driver",
+   "lines": [
+    {
+     "labelEn": "Salary for 2026-11",
+     "labelAr": "راتب 2026-11",
+     "amount": 2300,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "End-of-service award",
+     "labelAr": "مكافأة نهاية الخدمة",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Unused annual leave",
+     "labelAr": "رصيد الإجازة السنوية",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Return ticket",
+     "labelAr": "تذكرة العودة",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Outstanding loan balance",
+     "labelAr": "المتبقي من السلف",
+     "amount": 1000,
+     "kind": "deducted"
+    }
+   ],
+   "total": 1300,
+   "dailyRate": 76.67
+  },
+  {
+   "staffId": "staff-nanny",
+   "lines": [
+    {
+     "labelEn": "End-of-service award",
+     "labelAr": "مكافأة نهاية الخدمة",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Unused annual leave",
+     "labelAr": "رصيد الإجازة السنوية",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Return ticket",
+     "labelAr": "تذكرة العودة",
+     "amount": 0,
+     "kind": "owed"
+    }
+   ],
+   "total": 0,
+   "dailyRate": 83.33
+  },
+  {
+   "staffId": "staff-cook",
+   "lines": [
+    {
+     "labelEn": "Salary for 2026-11",
+     "labelAr": "راتب 2026-11",
+     "amount": 2700,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "End-of-service award",
+     "labelAr": "مكافأة نهاية الخدمة",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Unused annual leave",
+     "labelAr": "رصيد الإجازة السنوية",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Return ticket",
+     "labelAr": "تذكرة العودة",
+     "amount": 0,
+     "kind": "owed"
+    }
+   ],
+   "total": 2700,
+   "dailyRate": 90
+  },
+  {
+   "staffId": "staff-farm",
+   "lines": [
+    {
+     "labelEn": "Salary for 2026-11",
+     "labelAr": "راتب 2026-11",
+     "amount": 1650,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "End-of-service award",
+     "labelAr": "مكافأة نهاية الخدمة",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Unused annual leave",
+     "labelAr": "رصيد الإجازة السنوية",
+     "amount": 0,
+     "kind": "owed"
+    },
+    {
+     "labelEn": "Return ticket",
+     "labelAr": "تذكرة العودة",
+     "amount": 0,
+     "kind": "owed"
+    }
+   ],
+   "total": 1650,
+   "dailyRate": 55
+  }
+ ],
+ "zatca": {
+  "sample": "ARBQYW5kYSBSZXRhaWwgQ28uAg8zMDAwMDAwMDAwMDAwMDMDFDIwMjYtMTEtMjlUMTA6MTU6MDBaBAYxMjguNzUFBTE2Ljc5",
+  "arabic": "ARfYqNmG2K/ZhyDZhNmE2KrYrNiy2KbYqQIPMzAwMDAwMDAwMDAwMDAzAxQyMDI2LTExLTI4VDE4OjQyOjEwWgQGMTE1LjAwBQUxNS4wMA==",
+  "decodedArabic": {
+   "seller": "بنده للتجزئة",
+   "vatNumber": "300000000000003",
+   "timestamp": "2026-11-28T18:42:10Z",
+   "total": 115,
+   "vat": 15
+  },
+  "emoji": "AQ5DYWbDqSDwn42VIOKYlQIPMzAwMDAwMDAwMDAwMDAzAxQyMDI2LTExLTI5VDEwOjE1OjAwWgQGMTI4Ljc1BQUxNi43OQ==",
+  "invalid": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "bytes": [
+   1,
+   5,
+   80,
+   97,
+   110,
+   100,
+   97
+  ]
+ },
+ "match": {
+  "normalize": [
+   "احمد",
+   "ابراهيم",
+   "مدرسه",
+   "hello world",
+   "dish soap",
+   "مستشفي"
+  ],
+  "similarity": [
+   1,
+   0.875,
+   0,
+   0.5714285714285714
+  ],
+  "levenshtein": 3,
+  "best": [
+   {
+    "item": "Tomatoes",
+    "score": 0.875
+   },
+   {
+    "item": "Panda",
+    "score": 0.9
+   },
+   {
+    "item": "طماطم",
+    "score": 0.8333333333333334
+   },
+   null,
+   {
+    "item": "Dish soap",
+    "score": 1
+   },
+   null,
+   null,
+   {
+    "item": "Fresh milk",
+    "score": 0.9
+   },
+   null,
+   null,
+   {
+    "item": "Panda",
+    "score": 0.8333333333333334
+   },
+   {
+    "item": "Panda",
+    "score": 0.9
+   }
+  ],
+  "best85": [
+   "Tomatoes",
+   "Panda",
+   null,
+   null,
+   "Dish soap",
+   null,
+   null,
+   "Fresh milk",
+   null,
+   null,
+   null,
+   "Panda"
+  ]
+ }
+}

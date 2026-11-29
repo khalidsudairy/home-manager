@@ -17,6 +17,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.Instant
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 
 sealed interface SyncStatus {
     data object Off : SyncStatus
@@ -55,7 +58,7 @@ class SyncService(
         try {
             pull(householdId)
             push(householdId)
-            store.setLastSyncAt(now().toString())
+            store.setLastSyncAt(app.homemanager.logic.Iso.instant(now()))
             _status.value = SyncStatus.Idle
         } catch (e: CancellationException) {
             throw e
@@ -90,7 +93,7 @@ class SyncService(
     internal suspend fun push(householdId: String) {
         val changes = store.pendingChanges()
         for (batch in changes.chunked(PUSH_BATCH)) {
-            api.upsert(batch.map { RecordUpsert(householdId, it.collection, it.id, it.data, it.deleted) })
+            api.upsert(batch.map { RecordUpsert(householdId, it.collection, it.id, withoutLocalFiles(it.data), it.deleted) })
             store.markPushed(batch)
         }
     }
@@ -115,6 +118,17 @@ class SyncService(
     }
 
     companion object {
+        /** `dataUrl` is the sample-mode copy of a file and must never reach the server (DATA_MODEL.md). */
+        fun withoutLocalFiles(data: JsonObject): JsonObject = JsonObject(
+            data.filterKeys { it != "dataUrl" }.mapValues { (_, v) -> strip(v) },
+        )
+
+        private fun strip(e: JsonElement): JsonElement = when (e) {
+            is JsonObject -> withoutLocalFiles(e)
+            is JsonArray -> JsonArray(e.map(::strip))
+            else -> e
+        }
+
         const val PAGE_SIZE = 1000
         const val PUSH_BATCH = 200
         const val CHANGE_DELAY_MS = 1_500L

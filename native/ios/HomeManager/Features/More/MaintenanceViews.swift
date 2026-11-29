@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 enum MaintenanceSegment: String, CaseIterable, Identifiable {
@@ -107,11 +108,22 @@ private struct ReportRow: View {
     var report: ProblemReport
     var onConverted: (MaintenanceJob) -> Void
     @Environment(HouseholdStore.self) private var store
+    @State private var showPhoto = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 14) {
-                IconTile(systemImage: "exclamationmark.bubble", tone: report.status == .new ? .warning : .neutral)
+                if let photo = report.photo, photo.hasContent {
+                    Button { showPhoto = true } label: {
+                        StoredImageView(file: photo)
+                            .frame(width: 46, height: 46)
+                            .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel(L.t("photos"))
+                } else {
+                    IconTile(systemImage: "exclamationmark.bubble", tone: report.status == .new ? .warning : .neutral)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(report.description).font(.body.weight(.semibold))
                     Text([store.asset(report.assetId)?.name, L.t("reportedBy", "name", report.reportedByName), Fmt.date(report.date)]
@@ -139,20 +151,29 @@ private struct ReportRow: View {
             }
         }
         .padding(.vertical, 4)
+        .sheet(isPresented: $showPhoto) {
+            StoredPhotoSheet(file: report.photo, title: report.description)
+        }
     }
 }
 
-/// Report a problem (reports/new.tsx), optionally for one asset. Staff and Admins can report;
-/// Admins turn reports into repair jobs in Maintenance.
+/// Report a problem (reports/new.tsx), optionally for one asset, with an optional photo
+/// (FEATURES.md › staff problem reports). Staff and Admins can report; Admins turn reports into
+/// repair jobs in Maintenance. The description goes through auto-correct.
 struct ReportProblemSheet: View {
     let presetAssetId: String?
     @Environment(HouseholdStore.self) private var store
     @Environment(AuthService.self) private var auth
+    @Environment(AppServices.self) private var services
     @Environment(\.dismiss) private var dismiss
     @State private var propertyId = ""
     @State private var assetId = ""
     @State private var text = ""
     @State private var error: String?
+    @State private var photo: PickedFile?
+    @State private var photoItem: PhotosPickerItem?
+    @State private var showCamera = false
+    @State private var saving = false
 
     var body: some View {
         let choices = store.data.assets.filter { $0.propertyId == propertyId && ![.wishlist, .sold, .disposed].contains($0.status) }
@@ -177,23 +198,53 @@ struct ReportProblemSheet: View {
                 Section {
                     TextField(L.t("problemDescription"), text: $text, axis: .vertical)
                         .lineLimit(3...8)
-                    if let error { Text(error).font(.footnote).foregroundStyle(Palette.danger) }
                 } footer: {
                     Text(L.t("autocorrectNote"))
+                }
+                Section {
+                    if let photo, let image = UIImage(data: photo.data) {
+                        HStack(spacing: 12) {
+                            Image(uiImage: image)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 72, height: 72)
+                                .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+                                .accessibilityHidden(true)
+                            Spacer()
+                            Button(L.t("removePhoto"), role: .destructive) { self.photo = nil }
+                                .buttonStyle(.borderless)
+                        }
+                    } else {
+                        PhotosPicker(selection: $photoItem, matching: .images) {
+                            Label(L.t("choosePhoto"), systemImage: "photo.on.rectangle")
+                        }
+                        if CameraPicker.isAvailable {
+                            Button { showCamera = true } label: { Label(L.t("takePhoto"), systemImage: "camera") }
+                        }
+                    }
+                } header: {
+                    Text(L.t("photos"))
+                } footer: {
+                    Text(L.t("optional"))
+                }
+                if let error {
+                    Section { Text(error).foregroundStyle(Palette.danger) }
                 }
             }
             .navigationTitle(L.t("reportProblem"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                SheetToolbar(confirmTitle: L.t("sendReport"), onCancel: { dismiss() }) {
-                    guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !propertyId.isEmpty else {
-                        error = L.t("required")
-                        return
-                    }
-                    store.addReport(propertyId: propertyId, assetId: assetId.isEmpty ? nil : assetId, description: text,
-                                    reportedByName: auth.displayName, staffId: auth.isAdmin ? nil : auth.session?.staffId)
-                    dismiss()
+                SheetToolbar(confirmTitle: L.t("sendReport"), canConfirm: !saving, onCancel: { dismiss() }, onConfirm: send)
+            }
+            .onChange(of: photoItem) { _, item in
+                guard let item else { return }
+                Task {
+                    photo = await PhotoLoading.load([item]).first
+                    photoItem = nil
                 }
+            }
+            .cameraSheet(isPresented: $showCamera) { image in
+                photo = FileService.photo(image, name: "photo")
             }
             .onAppear {
                 if let preset = store.asset(presetAssetId) {
@@ -206,6 +257,35 @@ struct ReportProblemSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+    }
+
+    private func send() {
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !propertyId.isEmpty else {
+            error = L.t("required")
+            return
+        }
+        saving = true
+        error = nil
+        Task {
+            defer { saving = false }
+            let id = IDs.new("rep")
+            var stored: StoredFile?
+            if let photo {
+                // Staff may only upload under receipts/<their user id> (storage rules in the migration).
+                let folder = "receipts/\(auth.session?.userId ?? "me")"
+                switch await services.files.save(photo, folder: folder, name: "report-\(id).jpg") {
+                case .success(let file): stored = file
+                case .failure(let failure):
+                    error = failure.localizedDescription
+                    return
+                }
+            }
+            let fixed = await services.autocorrect.correct(text)
+            store.addReport(id: id, propertyId: propertyId, assetId: assetId.isEmpty ? nil : assetId, description: fixed.text,
+                            original: fixed.original, reportedByName: auth.displayName,
+                            staffId: auth.isAdmin ? nil : auth.session?.staffId, photo: stored)
+            dismiss()
+        }
     }
 
     /// Staff report at the properties they work at.

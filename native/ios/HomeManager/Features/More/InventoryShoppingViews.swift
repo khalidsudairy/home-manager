@@ -182,34 +182,70 @@ private struct InventoryItemForm: View {
 struct ShoppingListView: View {
     @Environment(HouseholdStore.self) private var store
     @Environment(AuthService.self) private var auth
+    @Environment(AppServices.self) private var services
     @State private var newItem = ""
     @State private var newQuantity = ""
-    @FocusState private var adding: Bool
+    @State private var message: String?
+    @State private var adding = false
+    @State private var countTarget: StockCountTarget?
+    @FocusState private var focused: Bool
+
+    struct StockCountTarget: Identifiable {
+        var propertyId: String
+        var id: String { propertyId }
+    }
 
     var body: some View {
         let items = store.data.shopping.filter { store.isVisible(propertyId: $0.propertyId) && allowed($0.propertyId) }
         let open = items.filter { !$0.done }
         let done = items.filter(\.done)
+        let filter = store.effectivePropertyFilter
+        let line = StockCheckText.line(store.latestStockCheck(propertyId: filter == Preferences.allProperties ? nil : filter))
         List {
+            Section {
+                Label {
+                    Text(line.text).font(.subheadline.weight(.semibold))
+                } icon: {
+                    Image(systemName: "checklist").foregroundStyle(line.stale ? Palette.warning : Palette.success)
+                }
+                if auth.isAdmin {
+                    Button(action: goingShopping) { Label(L.t("imGoingShopping"), systemImage: "cart") }
+                }
+                if let propertyId = singleProperty {
+                    Button { countTarget = StockCountTarget(propertyId: propertyId) } label: {
+                        Label(L.t("countStock"), systemImage: "list.clipboard")
+                    }
+                }
+                if let message {
+                    Text(message).font(.footnote).foregroundStyle(Palette.muted)
+                }
+            }
             Section {
                 HStack {
                     TextField(L.t("addItemPlaceholder"), text: $newItem)
-                        .focused($adding)
+                        .focused($focused)
                         .submitLabel(.done)
                         .onSubmit(add)
-                    TextField(L.t("quantity"), text: $newQuantity)
+                    TextField(L.t("quantityPlaceholder"), text: $newQuantity)
                         .frame(maxWidth: 90)
                         .multilineTextAlignment(.trailing)
                         .onSubmit(add)
-                    Button(action: add) { Image(systemName: "plus.circle.fill").imageScale(.large) }
-                        .disabled(newItem.trimmingCharacters(in: .whitespaces).isEmpty)
-                        .accessibilityLabel(L.t("addStockItem"))
+                    if adding {
+                        ProgressView()
+                    } else {
+                        Button(action: add) { Image(systemName: "plus.circle.fill").imageScale(.large) }
+                            .buttonStyle(.borderless)
+                            .disabled(newItem.trimmingCharacters(in: .whitespaces).isEmpty)
+                            .accessibilityLabel(L.t("add"))
+                    }
                 }
             } footer: {
-                let line = StockCheckText.line(store.latestStockCheck(propertyId: store.effectivePropertyFilter == Preferences.allProperties ? nil : store.effectivePropertyFilter))
-                Text(line.text).foregroundStyle(line.stale ? Palette.warning : Palette.muted)
+                Text(L.t("autocorrectNote"))
             }
             Section(L.plural("itemsToBuy", open.count)) {
+                if open.isEmpty {
+                    Text(L.t("listEmpty")).foregroundStyle(Palette.muted)
+                }
                 ForEach(open) { item in row(item) }
             }
             if !done.isEmpty {
@@ -228,6 +264,9 @@ struct ShoppingListView: View {
         .navigationTitle(L.t("segShopping"))
         .locationToolbar()
         .sensoryFeedback(.success, trigger: done.count)
+        .sheet(item: $countTarget) { target in
+            StockCheckView(propertyId: target.propertyId)
+        }
     }
 
     private func row(_ item: ShoppingItem) -> some View {
@@ -245,6 +284,9 @@ struct ShoppingListView: View {
                         .compactMap { $0 }.joined(separator: " · "))
                         .font(.footnote)
                         .foregroundStyle(Palette.muted)
+                    if let original = item.nameOriginal, original != item.name {
+                        Text(L.t("corrected", "text", original)).font(.footnote).foregroundStyle(Palette.muted)
+                    }
                 }
                 Spacer()
             }
@@ -270,12 +312,29 @@ struct ShoppingListView: View {
     }
 
     private func add() {
-        let name = newItem.trimmingCharacters(in: .whitespaces)
-        guard !name.isEmpty, let propertyId = singleProperty else { return }
-        store.save(ShoppingItem(id: IDs.new("shop"), propertyId: propertyId, name: name,
-                                quantity: HouseholdStore.clean(newQuantity), addedByName: auth.displayName, done: false))
-        newItem = ""
-        newQuantity = ""
+        let typed = newItem.trimmingCharacters(in: .whitespaces)
+        guard !typed.isEmpty, !adding, let propertyId = singleProperty else { return }
         adding = true
+        Task {
+            defer { adding = false }
+            let fixed = await services.autocorrect.correct(typed, known: store.knownShoppingNames(propertyId: propertyId))
+            switch store.addShoppingItem(name: fixed.text, original: fixed.original, quantity: newQuantity,
+                                         propertyId: propertyId, addedBy: auth.displayName) {
+            case .alreadyListed(let existing):
+                message = L.t("alreadyOnList", "name", existing.name)
+            case .added:
+                message = fixed.original == nil ? nil : L.t("matchedExisting", ["typed": typed, "name": fixed.text])
+            }
+            newItem = ""
+            newQuantity = ""
+            focused = true
+        }
+    }
+
+    /// "I'm going shopping": asks the person who checks stock at this property to count now.
+    private func goingShopping() {
+        guard let propertyId = singleProperty else { return }
+        let asked = store.requestStockCheck(propertyId: propertyId, title: L.t("stockCheckTask"))
+        message = asked.map { L.t("stockCheckRequested", "name", $0.name) } ?? L.t("noStockChecker")
     }
 }

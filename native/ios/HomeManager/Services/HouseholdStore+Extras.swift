@@ -129,10 +129,12 @@ extension HouseholdStore {
 
     // MARK: Problem reports
 
-    func addReport(propertyId: String, assetId: String?, description: String, reportedByName: String, staffId: String?) {
-        save(ProblemReport(id: IDs.new("rep"), propertyId: propertyId, assetId: assetId,
-                           description: description.trimmingCharacters(in: .whitespacesAndNewlines),
-                           reportedByName: reportedByName, reportedByStaffId: staffId, date: Dates.todayISO(), status: .new))
+    func addReport(id: String = IDs.new("rep"), propertyId: String, assetId: String?, description: String, original: String? = nil,
+                   reportedByName: String, staffId: String?, photo: StoredFile? = nil) {
+        save(ProblemReport(id: id, propertyId: propertyId, assetId: assetId,
+                           description: description.trimmingCharacters(in: .whitespacesAndNewlines), descriptionOriginal: original,
+                           reportedByName: reportedByName, reportedByStaffId: staffId, date: Dates.todayISO(), status: .new,
+                           photo: photo))
     }
 
     /// "Create repair job": a repair job from the report; a working asset becomes "needs repair".

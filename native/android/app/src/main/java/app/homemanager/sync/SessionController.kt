@@ -10,6 +10,11 @@ import app.homemanager.data.settings.SettingsStore
 import app.homemanager.data.store.Collections
 import app.homemanager.data.store.DataSource
 import app.homemanager.data.store.HouseholdStore
+import app.homemanager.data.store.RemoteRecord
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import app.homemanager.logic.StaffLogin
 import kotlinx.coroutines.CancellationException
 
@@ -105,6 +110,33 @@ class SessionController(
         settings.update { it.copy(session = null, activeProperty = "all") }
     }
 
+    /** Sample-data mode: look at the app as a staff member (null goes back to the Admin view). */
+    fun previewAsStaff(staffId: String?) {
+        settings.update { s -> s.copy(session = s.session?.copy(previewStaffId = staffId), activeProperty = "all") }
+    }
+
+    /** Renames the household (on the server too when connected). */
+    suspend fun renameHousehold(name: String) {
+        val session = settings.value.session ?: return
+        val householdId = session.householdId
+        if (auth != null && householdId != null && session.kind != SessionKind.sample) auth.renameHousehold(householdId, name)
+        settings.update { it.copy(session = it.session?.copy(householdName = name.trim())) }
+    }
+
+    /** A one-time invite code for another Admin. */
+    suspend fun createInvite(): String {
+        val service = auth ?: throw AuthFailure.Server("Not connected")
+        val householdId = settings.value.session?.householdId ?: throw AuthFailure.Server("Not connected")
+        return service.createInvite(householdId)
+    }
+
+    /** Create, reset or remove a staff login (the `staff-login` server function). */
+    suspend fun staffLogin(action: String, staffId: String, username: String?, pin: String?, propertyIds: List<String>, displayName: String?) =
+        (auth ?: throw AuthFailure.Server("Not connected")).staffLogin(action, staffId, username, pin, propertyIds, displayName)
+
+    val isConnected: Boolean
+        get() = auth != null && settings.value.session.let { it != null && it.kind != SessionKind.sample }
+
     /** Saves appearance and language to `user_settings` so they follow the person to other devices. */
     suspend fun pushAppearance(accent: Accent, mode: ModePref, lang: Lang) {
         val service = auth ?: return
@@ -130,6 +162,23 @@ class SessionController(
             staffId = member.staffId,
             propertyIds = member.propertyIds,
         )
+        if (!member.isAdmin && member.staffId != null) {
+            // Staff can't read staff records (they hold salaries), so keep a minimal one from the membership.
+            val props = member.propertyIds
+            val minimal = buildJsonObject {
+                put("id", member.staffId)
+                put("name", member.displayName.ifBlank { email })
+                put("role", "other")
+                put("nationality", "")
+                put("startDate", "")
+                put("status", "active")
+                putJsonArray("propertyIds") { props.forEach { add(JsonPrimitive(it)) } }
+                put("mainPropertyId", props.firstOrNull().orEmpty())
+                putJsonArray("salaryLevels") {}
+                put("hue", 0)
+            }
+            store.applyRemote(listOf(RemoteRecord("staff", member.staffId, minimal)), null)
+        }
         applyRemoteSettings(service)
         sync?.syncQuietly()
         return SignInOutcome.SignedIn
@@ -155,6 +204,7 @@ class SessionController(
                     householdName = householdName,
                     staffId = staffId,
                     propertyIds = propertyIds,
+                    userId = auth?.currentUserId,
                 ),
                 activeProperty = "all",
             )

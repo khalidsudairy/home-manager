@@ -71,6 +71,17 @@ class SyncServiceTest {
         assertEquals("local", pushed.id)
         assertEquals(false, pushed.deleted)
         assertEquals(0, store.state.value.pendingCount)
-        assertEquals("2026-11-29T12:00:00Z", store.state.value.lastSyncAt)
+        assertEquals("2026-11-29T12:00:00.000Z", store.state.value.lastSyncAt)
+    }
+}
+
+class LocalFilesNeverPushedTest {
+    @org.junit.Test fun dataUrlsAreStripped() {
+        val data = app.homemanager.data.json.AppJson.parseToJsonElement(
+            """{"id":"a","photos":[{"id":"p","dataUrl":"data:image/jpeg;base64,AAA","mime":"image/jpeg"}],"photo":{"dataUrl":"x","path":"h/staff/s/photo.jpg"}}""",
+        ).jsonObject
+        val out = SyncService.withoutLocalFiles(data).toString()
+        org.junit.Assert.assertFalse(out, out.contains("dataUrl"))
+        org.junit.Assert.assertTrue(out.contains("h/staff/s/photo.jpg"))
     }
 }

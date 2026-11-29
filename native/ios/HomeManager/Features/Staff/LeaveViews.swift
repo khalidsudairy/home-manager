@@ -221,7 +221,7 @@ struct StaffCalendarView: View {
                 ForEach(off) { person in
                     if let leave = StaffExtras.onLeave(leaves, staffId: person.id, date: picked) {
                         HStack(spacing: 12) {
-                            Avatar(name: person.name, hue: person.hue, size: 36)
+                            StaffAvatar(staff: person, size: 36)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(person.name).font(.body.weight(.semibold))
                                 Text(verbatim: "\(L.t("leave_\(leave.type.rawValue)")) · \(LeaveText.range(leave))")
@@ -239,7 +239,7 @@ struct StaffCalendarView: View {
                     if let person = store.staff(leave.staffId) {
                         let current = leave.start <= today && today <= leave.end
                         HStack(spacing: 12) {
-                            Avatar(name: person.name, hue: person.hue, size: 40)
+                            StaffAvatar(staff: person, size: 40)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(person.name).font(.body.weight(.semibold))
                                 Text(verbatim: "\(L.t("leave_\(leave.type.rawValue)")) · \(LeaveText.range(leave))")

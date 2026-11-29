@@ -51,6 +51,11 @@ data class ProblemReport(
     val date: IsoDate,
     val status: ReportStatus = ReportStatus.new,
     val jobId: Id? = null,
+    /**
+     * Not in types.ts yet (proposed): a photo of the problem. Uploaded to the reporter's
+     * `receipts/<userId>/` folder, the only one staff may write to.
+     */
+    val photo: StoredFile? = null,
 )
 
 @Serializable
@@ -132,3 +137,18 @@ data class StockCheck(
     val byName: String = "",
     val staffId: Id? = null,
 )
+
+/** Local activity log entry (the server keeps its own). Not synced. */
+@Serializable
+data class ActivityEntry(
+    val id: Id,
+    val at: String,
+    val who: String,
+    /** State key of the collection, e.g. "payments" (as in the web app). */
+    val collection: String,
+    val action: ActivityAction,
+    val label: String = "",
+)
+
+@Serializable
+enum class ActivityAction { add, change, delete }

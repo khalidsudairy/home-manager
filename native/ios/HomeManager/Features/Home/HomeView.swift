@@ -15,6 +15,8 @@ enum AppRoute: Hashable {
     case maintenance
     case shopping
     case tasks
+    case document(String)
+    case store(String)
 }
 
 extension View {
@@ -35,6 +37,8 @@ extension View {
             case .maintenance: MaintenanceListView(initialSegment: .reports)
             case .shopping: ShoppingListView()
             case .tasks: StaffTasksScreen()
+            case .document(let id): DocumentDetailView(documentID: id)
+            case .store(let id): StoreDetailView(shopID: id)
             }
         }
     }

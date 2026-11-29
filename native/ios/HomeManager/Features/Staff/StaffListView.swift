@@ -153,7 +153,7 @@ struct StaffRow: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 14) {
-            Avatar(name: person.name, hue: person.hue, size: 52)
+            StaffAvatar(staff: person, size: 52)
             VStack(alignment: .leading, spacing: 3) {
                 Text(person.name)
                     .font(.body.weight(.semibold))

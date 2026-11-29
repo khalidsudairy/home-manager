@@ -2,6 +2,7 @@ package app.homemanager.data.store
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import app.homemanager.data.model.ActivityEntry
 import kotlinx.serialization.json.JsonObject
 
 /** Where the data on this device came from. Sample data is never pushed to a server. */
@@ -42,6 +43,7 @@ data class PersistedStore(
     val since: String? = null,
     val seq: Long = 0,
     val lastSyncAt: String? = null,
+    val activity: List<ActivityEntry> = emptyList(),
 )
 
 data class StoreState(
@@ -53,4 +55,6 @@ data class StoreState(
     val lastSyncAt: String? = null,
     /** Records that could not be read by this version (kept and re-synced untouched). */
     val unreadableCount: Int = 0,
+    /** Newest first, at most 300 (web: MAX_ACTIVITY). */
+    val activity: List<ActivityEntry> = emptyList(),
 )

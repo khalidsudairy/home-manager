@@ -57,3 +57,8 @@ enum Tone: Sendable, Equatable {
         }
     }
 }
+
+extension String {
+    /// nil for an empty string.
+    var nonEmpty: String? { isEmpty ? nil : self }
+}

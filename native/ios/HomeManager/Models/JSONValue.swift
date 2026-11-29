@@ -146,3 +146,22 @@ enum UnknownFields {
         return merge(encoded: encoded, extras: extras(raw: previousRaw, roundTrip: roundTrip))
     }
 }
+
+enum DeviceOnlyFields {
+    /// `dataUrl` holds sample-data files kept on the device; it must never reach the server
+    /// (DATA_MODEL.md › Files). Removes it at any depth.
+    static func stripped(_ value: JSONValue) -> JSONValue {
+        switch value {
+        case .object(let object):
+            var out: JSONObject = [:]
+            for (key, child) in object where key != "dataUrl" {
+                out[key] = stripped(child)
+            }
+            return .object(out)
+        case .array(let items):
+            return .array(items.map(stripped))
+        default:
+            return value
+        }
+    }
+}

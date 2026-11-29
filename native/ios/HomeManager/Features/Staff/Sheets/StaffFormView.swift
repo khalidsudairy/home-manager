@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 /// Add or edit a staff member: basics, work (start date, salary, properties, main property,
@@ -7,8 +8,16 @@ struct StaffFormView: View {
     var onCreated: ((String) -> Void)?
 
     @Environment(HouseholdStore.self) private var store
+    @Environment(AppServices.self) private var services
     @Environment(\.dismiss) private var dismiss
 
+    @State private var photoPick: PickedFile?
+    @State private var pickPreview: StoredFile?
+    @State private var photoRemoved = false
+    @State private var photoItem: PhotosPickerItem?
+    @State private var showCamera = false
+    @State private var photoError: String?
+    @State private var saving = false
     @State private var name = ""
     @State private var role: StaffRole = .driver
     @State private var nationality = ""
@@ -39,6 +48,31 @@ struct StaffFormView: View {
         let hasRaises = levels.count > 1
         NavigationStack {
             Form {
+                Section {
+                    HStack(spacing: 16) {
+                        StaffAvatar(name: name.isEmpty ? "?" : name, hue: existing?.hue ?? 0, photo: previewPhoto, size: 72)
+                        VStack(alignment: .leading, spacing: 8) {
+                            PhotosPicker(selection: $photoItem, matching: .images) {
+                                Label(previewPhoto == nil ? L.t("addPhotos") : L.t("changePhoto"), systemImage: "photo")
+                            }
+                            if CameraPicker.isAvailable {
+                                Button { showCamera = true } label: { Label(L.t("takePhoto"), systemImage: "camera") }
+                            }
+                            if previewPhoto != nil {
+                                Button(L.t("removePhoto"), role: .destructive) {
+                                    setPick(nil)
+                                    photoRemoved = true
+                                }
+                            }
+                        }
+                        .buttonStyle(.borderless)
+                    }
+                } header: {
+                    Text(L.t("profilePhoto"))
+                } footer: {
+                    if let photoError { Text(photoError).foregroundStyle(Palette.danger) }
+                }
+
                 Section(L.t("sectionBasics")) {
                     LabeledTextField(title: L.t("fullName"), text: $name, error: errors["name"], capitalization: .words)
                     Picker(L.t("role"), selection: $role) {
@@ -118,10 +152,38 @@ struct StaffFormView: View {
             .navigationTitle(existing == nil ? L.t("newStaffTitle") : L.t("editStaffTitle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                SheetToolbar(confirmTitle: L.t("save"), onCancel: { dismiss() }) { save(levels: levels) }
+                SheetToolbar(confirmTitle: L.t("save"), canConfirm: !saving, onCancel: { dismiss() }) { save(levels: levels) }
             }
             .onAppear(perform: load)
+            .onChange(of: photoItem) { _, item in
+                guard let item else { return }
+                Task {
+                    if let picked = await PhotoLoading.load([item]).first {
+                        setPick(picked)
+                    }
+                }
+            }
+            .cameraSheet(isPresented: $showCamera) { image in
+                if let picked = FileService.photo(image, name: "photo") {
+                    setPick(picked)
+                }
+            }
         }
+    }
+
+    private func setPick(_ picked: PickedFile?) {
+        photoPick = picked
+        pickPreview = picked.map { StoredFile(dataUrl: FileService.dataURL($0.data, mime: $0.mime), mime: $0.mime) }
+        if picked != nil {
+            photoRemoved = false
+            photoError = nil
+        }
+    }
+
+    /// The photo shown in the form: the new pick, nothing after "Remove photo", or the saved one.
+    private var previewPhoto: StoredFile? {
+        if photoPick != nil, let pickPreview { return pickPreview }
+        return photoRemoved ? nil : existing?.photo
     }
 
     private var chosenProperties: [Property] {
@@ -199,13 +261,37 @@ struct StaffFormView: View {
             contract: contract,
             leaveAllowanceDays: Amounts.positive(allowance)
         )
+        let id: String
         if let existing {
             store.updateStaff(existing.id, input)
+            id = existing.id
         } else {
-            let id = store.addStaff(input)
+            id = store.addStaff(input)
             onCreated?(id)
         }
-        dismiss()
+        guard photoPick != nil || photoRemoved else {
+            dismiss()
+            return
+        }
+        // Profile photo: upload (or keep on the device in sample-data mode), then attach it.
+        saving = true
+        Task {
+            defer { saving = false }
+            guard var latest = store.staff(id) else { return }
+            if let old = latest.photo { await services.files.delete(old) }
+            var photo: StoredFile?
+            if let photoPick {
+                switch await services.files.save(photoPick, folder: "staff/\(id)", name: "photo-\(Int64(Date.now.timeIntervalSince1970 * 1000)).jpg") {
+                case .success(let file): photo = file
+                case .failure(let error):
+                    photoError = error.localizedDescription
+                    return
+                }
+            }
+            latest.photo = photo
+            store.save(latest)
+            dismiss()
+        }
     }
 }
 

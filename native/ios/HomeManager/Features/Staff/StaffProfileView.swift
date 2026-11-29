@@ -205,7 +205,7 @@ private struct StaffHero: View {
         Palette.photoGradient(person.hue)
             .frame(height: 290)
             .overlay {
-                Avatar(name: person.name, hue: person.hue, size: 104)
+                StaffAvatar(staff: person, size: 104)
                     .overlay(Circle().strokeBorder(.white.opacity(0.75), lineWidth: 3))
                     .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
                     .padding(.top, 40)

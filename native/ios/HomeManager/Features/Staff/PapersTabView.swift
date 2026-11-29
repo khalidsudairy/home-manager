@@ -1,4 +1,3 @@
-import QuickLook
 import SwiftUI
 
 /// Papers: iqama (with the Hijri date), passport, contract with extensions, and documents.
@@ -107,65 +106,72 @@ struct PapersTabView: View {
 }
 
 /// Documents of a staff member, asset, property or project, with expiry badges. Tapping one
-/// opens it in Quick Look (downloading it from storage first if needed).
+/// opens the document page (details, preview, Open file, Delete). `asListRows` gives one List row
+/// per document (inside a Form); otherwise they stack with dividers (inside a scroll view).
 struct DocumentList: View {
     var ownerType: DocumentOwner
     var ownerId: String
+    var asListRows = false
 
     @Environment(HouseholdStore.self) private var store
     @Environment(AppServices.self) private var services
-    @State private var previewURL: URL?
-    @State private var loadError: String?
 
     var body: some View {
         let docs = store.documents(ownerType: ownerType, ownerId: ownerId)
         let today = Dates.todayISO()
-        VStack(alignment: .leading, spacing: 0) {
+        if asListRows {
             if docs.isEmpty {
-                Text(L.t("noDocuments")).font(.subheadline).foregroundStyle(Palette.muted)
+                Text(L.t("noDocuments")).foregroundStyle(Palette.muted)
             }
-            ForEach(Array(docs.enumerated()), id: \.element.id) { index, doc in
-                if index > 0 { LineDivider() }
-                let days = doc.expiry.map { Dates.daysBetween(today, $0) }
-                let detail = doc.pages.map { L.t("pagesCount", "n", String($0)) } ?? doc.fileName
-                Button { openDocument(doc) } label: {
-                    InfoRow(title: doc.name,
-                            subtitle: [L.t("doc_\(doc.type.rawValue)"), detail, Fmt.date(doc.addedOn)].compactMap { $0 }.joined(separator: " · ")) {
-                        IconTile(systemImage: Symbols.document(doc.type))
-                    } trailing: {
-                        if let days, let expiry = doc.expiry, days <= 90 {
-                            StatusBadge(text: ExpiryText.text(days: days, date: expiry), tone: Tone(days: days))
-                        } else if doc.fileName != nil {
-                            Image(systemName: "eye").foregroundStyle(Palette.muted).accessibilityHidden(true)
-                        }
-                    }
-                }
-                .buttonStyle(.plain)
-                .contextMenu {
-                    Button(role: .destructive) { store.delete(doc) } label: {
-                        Label(L.t("delete"), systemImage: "trash")
-                    }
-                }
+            ForEach(docs, id: \.id) { doc in
+                NavigationLink(value: AppRoute.document(doc.id)) { row(doc, today: today) }
+                    .contextMenu { deleteButton(doc) }
             }
-            if let loadError {
-                Text(loadError).font(.footnote).foregroundStyle(Palette.danger).padding(.top, 6)
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                if docs.isEmpty {
+                    Text(L.t("noDocuments")).font(.subheadline).foregroundStyle(Palette.muted)
+                }
+                ForEach(Array(docs.enumerated()), id: \.element.id) { index, doc in
+                    if index > 0 { LineDivider() }
+                    NavigationLink(value: AppRoute.document(doc.id)) { row(doc, today: today, chevron: true) }
+                    .buttonStyle(.plain)
+                    .contextMenu { deleteButton(doc) }
+                }
             }
         }
-        .quickLookPreview($previewURL)
     }
 
-    private func openDocument(_ doc: StaffDocument) {
-        loadError = nil
-        Task {
-            do {
-                if let url = try await services.files.fileURL(for: doc) {
-                    previewURL = url
-                } else {
-                    loadError = L.t("noFileAttached")
-                }
-            } catch {
-                loadError = error.localizedDescription
+    private func row(_ doc: StaffDocument, today: ISODate, chevron: Bool = false) -> some View {
+        let days = doc.expiry.map { Dates.daysBetween(today, $0) }
+        let detail = doc.pages.map { L.t("pagesCount", "n", String($0)) } ?? doc.fileName
+        return InfoRow(title: doc.name,
+                       subtitle: [L.t("doc_\(doc.type.rawValue)"), detail, Fmt.date(doc.addedOn)].compactMap { $0 }.joined(separator: " · ")) {
+            if doc.file.isImage {
+                StoredImageView(file: doc.file)
+                    .frame(width: 46, height: 46)
+                    .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            } else {
+                IconTile(systemImage: Symbols.document(doc.type))
             }
+        } trailing: {
+            if let days, let expiry = doc.expiry, days <= 90 {
+                StatusBadge(text: ExpiryText.text(days: days, date: expiry), tone: Tone(days: days))
+            }
+            if chevron {
+                Image(systemName: Symbols.chevronForward).foregroundStyle(Palette.muted).accessibilityHidden(true)
+            }
+        }
+    }
+
+    private func deleteButton(_ doc: StaffDocument) -> some View {
+        Button(role: .destructive) {
+            Task {
+                await services.files.delete(doc.file)
+                store.delete(doc)
+            }
+        } label: {
+            Label(L.t("delete"), systemImage: "trash")
         }
     }
 }

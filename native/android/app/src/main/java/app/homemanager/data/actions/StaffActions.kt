@@ -25,6 +25,15 @@ import app.homemanager.data.store.Collections
 import app.homemanager.data.store.HouseholdStore
 import app.homemanager.logic.Dates
 import app.homemanager.logic.Ids
+import app.homemanager.logic.StaffExtras
+import app.homemanager.data.model.Clearance
+import app.homemanager.data.model.Leave
+import app.homemanager.data.model.LeaveType
+import app.homemanager.data.model.StaffTask
+import app.homemanager.data.model.StaffTaskKind
+import app.homemanager.data.model.StaffTaskRepeat
+import app.homemanager.data.model.StoredFile
+import app.homemanager.data.model.TaskCompletion
 import java.time.LocalDate
 
 /** What the add/edit staff form collects (port of `StaffInput` in store.ts). */
@@ -43,6 +52,7 @@ data class StaffInput(
     val passport: IdPaper?,
     val contractStart: IsoDate?,
     val contractEnd: IsoDate?,
+    val leaveAllowanceDays: Int? = null,
 )
 
 /** Household staff changes (port of the actions in src/data/store.ts). */
@@ -162,6 +172,75 @@ class StaffActions(
             )
         }
 
+    // ---------- Leave, tasks, clearance (port of the web staff extras) ----------
+
+    fun saveLeave(staffId: Id, type: LeaveType, start: IsoDate, end: IsoDate, note: String?) =
+        store.upsert(Collections.leaves, Leave(Ids.newId("lv"), staffId, type, start, end, note?.trim()?.ifEmpty { null }))
+
+    fun deleteLeave(id: Id) = store.delete(Collections.leaves, id)
+
+    /** Saves a task. Weekly tasks keep their days sorted; a stock-check task opens the count when ticked. */
+    fun saveTask(existing: StaffTask?, staffId: Id, propertyId: Id, title: String, repeat: StaffTaskRepeat, weekdays: List<Int>, dueDate: IsoDate?, stockCheck: Boolean) {
+        store.upsert(
+            Collections.tasks,
+            (existing ?: StaffTask(Ids.newId("task"), staffId)).copy(
+                staffId = staffId,
+                propertyId = existing?.propertyId ?: propertyId,
+                title = title.trim(),
+                repeat = repeat,
+                weekdays = if (repeat == StaffTaskRepeat.weekly) weekdays.sorted() else null,
+                dueDate = if (repeat == StaffTaskRepeat.once) dueDate else null,
+                active = true,
+                kind = if (stockCheck) StaffTaskKind.stockCheck else StaffTaskKind.normal,
+            ),
+        )
+    }
+
+    fun deleteTask(id: Id) = store.delete(Collections.tasks, id)
+
+    /** Ticks a task for a day, or unticks it if it was done. */
+    fun toggleTask(task: StaffTask, date: IsoDate, byName: String) {
+        val done = StaffExtras.isDone(store.data.taskCompletions, task.id, date)
+        if (done != null) store.delete(Collections.taskCompletions, done.id) else completeTask(task.id, date, byName)
+    }
+
+    fun completeTask(taskId: Id, date: IsoDate, byName: String) {
+        if (StaffExtras.isDone(store.data.taskCompletions, taskId, date) != null) return
+        store.upsert(Collections.taskCompletions, TaskCompletion(Ids.newId("tc"), taskId, date, byName))
+    }
+
+    fun saveClearance(c: Clearance) = store.upsert(Collections.clearances, c)
+
+    fun setPhoto(staffId: Id, photo: StoredFile?) = store.modify(Collections.staff, staffId) { it.copy(photo = photo) }
+
+    /** Records (or clears) the staff login on the staff record. */
+    fun setLogin(staffId: Id, username: String?, userId: String?) =
+        store.modify(Collections.staff, staffId) { it.copy(username = username, userId = userId) }
+
+    /** A paper for a staff member, an asset, a property or a project, with its file if one was attached. */
+    fun addDocumentFile(ownerType: DocumentOwner, ownerId: Id, id: Id, name: String, type: DocumentType, expiry: IsoDate?, file: StoredFile?, fileName: String?, pages: Int? = null) {
+        store.upsert(
+            Collections.documents,
+            StaffDocument(
+                id = id,
+                ownerType = ownerType,
+                ownerId = ownerId,
+                name = name.trim(),
+                type = type,
+                addedOn = todayIso(),
+                expiry = expiry,
+                pages = pages,
+                fileName = fileName,
+                path = file?.path,
+                dataUrl = file?.dataUrl,
+                mime = file?.mime,
+                size = file?.size,
+            ),
+        )
+    }
+
+    fun deleteDocument(id: Id) = store.delete(Collections.documents, id)
+
     companion object {
         const val HUE_COUNT = 8
 
@@ -198,6 +277,7 @@ class StaffActions(
                     input.propertyIds.firstOrNull() ?: input.mainPropertyId
                 },
                 salaryLevels = levels,
+                leaveAllowanceDays = input.leaveAllowanceDays,
                 iqama = input.iqama,
                 passport = input.passport,
                 contract = contract,

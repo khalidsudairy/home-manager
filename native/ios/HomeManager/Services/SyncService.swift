@@ -105,7 +105,7 @@ final class SyncService {
             let chunk = Array(rows[start..<min(start + Self.pushBatch, rows.count)])
             let payload = try chunk.map { row in
                 UpsertRow(householdId: householdId, collection: row.collection, id: row.id,
-                          data: .object(try JSONCoding.object(fromJSON: row.json)), deleted: row.deleted)
+                          data: DeviceOnlyFields.stripped(.object(try JSONCoding.object(fromJSON: row.json))), deleted: row.deleted)
             }
             let body = try JSONCoding.encoder().encode(payload)
             try await client.upsert("records", body: body, onConflict: "household_id,collection,id")

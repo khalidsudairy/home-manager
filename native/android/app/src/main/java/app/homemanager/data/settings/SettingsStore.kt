@@ -42,12 +42,21 @@ data class LocalSession(
     /** For staff logins: their `staff` record and the properties they work at. */
     val staffId: String? = null,
     val propertyIds: List<String> = emptyList(),
+    /** Sample-data mode only: an Admin looking at the app as this staff member sees it. */
+    val previewStaffId: String? = null,
+    /** Supabase auth user id (for receipt paths). */
+    val userId: String? = null,
 ) {
-    val isAdmin: Boolean get() = kind != SessionKind.staff
+    val isAdmin: Boolean get() = kind != SessionKind.staff && previewStaffId == null
+
+    /** The staff record this session acts as, if any. */
+    val actingStaffId: String? get() = previewStaffId ?: staffId
 }
 
 @Serializable
 data class AppSettings(
+    /** Ask for notification permission only once. */
+    val askedNotifications: Boolean = false,
     val accent: Accent = Accent.coral,
     val mode: ModePref = ModePref.system,
     /** Mirrors the per-app language (AppCompat keeps the real value). */

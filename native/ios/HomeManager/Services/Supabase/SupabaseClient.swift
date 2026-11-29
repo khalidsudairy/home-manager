@@ -218,6 +218,27 @@ actor SupabaseClient {
         ))
     }
 
+    /// `DELETE /storage/v1/object/<bucket>` with `{"prefixes": [paths]}`.
+    func removeObjects(bucket: String, paths: [String]) async throws {
+        let body = try JSONEncoder().encode(["prefixes": paths])
+        try await sendIgnoringBody(Request(method: "DELETE", path: "/storage/v1/object/\(bucket)", body: body))
+    }
+
+    /// `POST /storage/v1/object/sign/<bucket>/<path>` → a URL that works without the token for `expiresIn` seconds.
+    func signedURL(bucket: String, path: String, expiresIn: Int) async throws -> URL {
+        struct Signed: Decodable, Sendable {
+            var signedURL: String?
+            var signedUrl: String?
+        }
+        let body = try JSONEncoder().encode(["expiresIn": expiresIn])
+        let response: Signed = try await send(Request(method: "POST", path: "/storage/v1/object/sign/\(bucket)/\(path)", body: body))
+        guard let relative = response.signedURL ?? response.signedUrl else { throw SupabaseError.decoding("No signed URL") }
+        // The API answers with a path like "/object/sign/<bucket>/<path>?token=…" under /storage/v1.
+        let full = relative.hasPrefix("http") ? relative : config.url.absoluteString + "/storage/v1" + (relative.hasPrefix("/") ? "" : "/") + relative
+        guard let url = URL(string: full) else { throw SupabaseError.decoding("Bad signed URL") }
+        return url
+    }
+
     /// `GET /storage/v1/object/authenticated/<bucket>/<path>`.
     func download(bucket: String, path: String) async throws -> Data {
         try await sendRaw(Request(method: "GET", path: "/storage/v1/object/authenticated/\(bucket)/\(path)"))

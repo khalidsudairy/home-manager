@@ -78,6 +78,28 @@ struct WishlistInfo: Codable, Sendable, Equatable, Hashable {
     var expectedPrice: Double?
 }
 
+/// A photo of an asset (`AssetPhoto` in types.ts: a StoredFile plus id and addedOn).
+/// The first one in `Asset.photos` is the cover.
+struct AssetPhoto: Codable, Sendable, Equatable, Identifiable, Hashable {
+    var id: String
+    var addedOn: ISODate
+    var path: String?
+    var dataUrl: String?
+    var mime: String?
+    var size: Double?
+
+    init(id: String, addedOn: ISODate, file: StoredFile) {
+        self.id = id
+        self.addedOn = addedOn
+        path = file.path
+        dataUrl = file.dataUrl
+        mime = file.mime
+        size = file.size
+    }
+
+    var file: StoredFile { StoredFile(path: path, dataUrl: dataUrl, mime: mime, size: size) }
+}
+
 struct Asset: RecordModel {
     var id: String
     var propertyId: String
@@ -99,7 +121,10 @@ struct Asset: RecordModel {
     var wishlist: WishlistInfo?
     /// Years over which the estimated value falls to zero.
     var lifeYears: Double?
+    var photos: [AssetPhoto]?
     var hue: Int
+
+    var cover: AssetPhoto? { photos?.first }
 
     static let collection = CollectionKey.assets
     static var keyPath: WritableKeyPath<AppData, [Asset]> { \.assets }
@@ -191,6 +216,9 @@ struct ProblemReport: RecordModel {
     var date: ISODate
     var status: ReportStatus
     var jobId: String?
+    /// iOS addition, not yet in types.ts: a photo of the problem (FEATURES.md › Assets › staff
+    /// problem reports). Other apps keep it as an unknown field.
+    var photo: StoredFile?
 
     static let collection = CollectionKey.reports
     static var keyPath: WritableKeyPath<AppData, [ProblemReport]> { \.reports }

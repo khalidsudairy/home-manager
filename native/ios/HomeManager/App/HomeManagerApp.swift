@@ -28,6 +28,8 @@ final class AppServices {
     let sync: SyncService
     let auth: AuthService
     let files: FileService
+    let autocorrect: AutocorrectService
+    let notifications: NotificationService
 
     init(inMemory: Bool = false, config: SupabaseConfig? = SupabaseConfig.fromBundle()) {
         container = LocalDatabase.makeContainer(inMemory: inMemory)
@@ -40,8 +42,19 @@ final class AppServices {
         self.sync = sync
         auth = AuthService(client: client, store: store, sync: sync)
         files = FileService(client: client)
+        autocorrect = AutocorrectService(client: client)
+        notifications = NotificationService()
         store.onLocalChange = { [weak sync] in sync?.scheduleSync() }
+        let auth = self.auth
         sync.onSignedOut = { [weak auth] in auth?.handle(SupabaseError.notSignedIn) }
+        files.connectedHousehold = { [weak auth] in
+            guard let session = auth?.session, !session.isPreview else { return nil }
+            return session.householdId
+        }
+        autocorrect.isConnected = { [weak auth] in
+            guard let session = auth?.session else { return false }
+            return !session.isPreview
+        }
     }
 
     var isPreview: Bool { client == nil }

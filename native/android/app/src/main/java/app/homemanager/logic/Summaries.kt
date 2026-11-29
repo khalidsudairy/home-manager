@@ -45,27 +45,14 @@ object ExpenseLogic {
         expenses.filter { counts(it) && Dates.monthKeyOf(it.date) == month }.sumOf { it.amount }
 }
 
-/** A dated item on an asset (warranty, istimara, insurance, Fahas). */
-data class AssetDate(val kind: AssetDateKind, val date: IsoDate, val days: Int)
-
-enum class AssetDateKind { warranty, istimara, insurance, fahas }
-
 object AssetLogic {
-    fun dates(asset: Asset, today: IsoDate): List<AssetDate> {
-        val list = buildList {
-            asset.warrantyEnd?.let { add(AssetDateKind.warranty to it) }
-            asset.vehicle?.istimaraExpiry?.let { add(AssetDateKind.istimara to it) }
-            asset.vehicle?.insuranceExpiry?.let { add(AssetDateKind.insurance to it) }
-            asset.vehicle?.fahasExpiry?.let { add(AssetDateKind.fahas to it) }
-        }
-        return list.map { (kind, date) -> AssetDate(kind, date, Dates.daysBetween(today, date)) }.sortedBy { it.days }
-    }
+    fun dates(asset: Asset, today: IsoDate): List<AssetDate> = AssetMath.assetDates(asset, today)
 
-    /** The soonest date that is past or within 90 days, if any. */
-    fun nextAttention(asset: Asset, today: IsoDate): AssetDate? = dates(asset, today).firstOrNull { it.days <= 90 }
+    /** The soonest date that is past or within 90 days, if any (expired warranties don't count). */
+    fun nextAttention(asset: Asset, today: IsoDate): AssetDate? =
+        dates(asset, today).firstOrNull { it.days <= 90 && !(it.kind == AssetDateKind.warranty && it.days < 0) }
 
-    /** Latest odometer reading. */
-    fun latestKm(asset: Asset): Double? = asset.vehicle?.mileage?.maxByOrNull { it.date }?.km
+    fun latestKm(asset: Asset): Double? = AssetMath.latestKm(asset)
 }
 
 object MaintenanceLogic {
@@ -74,16 +61,8 @@ object MaintenanceLogic {
         jobs.filter { it.status != JobStatus.done }
             .sortedWith(compareBy<MaintenanceJob> { it.nextDue == null }.thenBy { it.nextDue ?: "" })
 
-    /** Next due date after completing a recurring job on [doneOn]. */
-    fun nextDueAfter(job: MaintenanceJob, doneOn: IsoDate): IsoDate? {
-        val every = job.everyMonths ?: return null
-        if (every <= 0) return null
-        val month = Dates.addMonths(Dates.monthKeyOf(doneOn), every)
-        val day = doneOn.takeLast(2).toIntOrNull() ?: 1
-        val last = Dates.lastDayOfMonth(month)
-        val lastDay = last.takeLast(2).toIntOrNull() ?: 28
-        return "$month-${minOf(day, lastDay).toString().padStart(2, '0')}"
-    }
+    /** Next due date after completing a recurring job on [doneOn] (web rule: same day of the month). */
+    fun nextDueAfter(job: MaintenanceJob, doneOn: IsoDate): IsoDate? = AssetMath.nextDueAfter(job, doneOn)
 }
 
 object InventoryLogic {

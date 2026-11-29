@@ -2,8 +2,14 @@ package app.homemanager.data.store
 
 import app.homemanager.data.json.AppJson
 import app.homemanager.data.json.RecordJson
+import app.homemanager.data.model.ActivityAction
+import app.homemanager.data.model.ActivityEntry
 import app.homemanager.data.model.Id
 import app.homemanager.data.seed.Seed
+import app.homemanager.logic.Ids
+import app.homemanager.logic.Iso
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,6 +37,14 @@ class HouseholdStore(
     private var seq = 0L
     private var since: String? = null
     private var lastSyncAt: String? = null
+    private val activity = ArrayList<ActivityEntry>()
+
+    /** Who is making changes, for the activity log ("You", a name, or a staff member). */
+    @Volatile var actor: String = "You"
+
+    private companion object {
+        const val MAX_ACTIVITY = 300
+    }
 
     private val _state = MutableStateFlow(StoreState())
     val state: StateFlow<StoreState> = _state.asStateFlow()
@@ -63,8 +77,10 @@ class HouseholdStore(
             val records = raw.getOrPut(c.remote) { LinkedHashMap() }
             val encoded = RecordJson.encode(c.serializer, item)
             val merged = RecordJson.mergePreservingUnknown(records[id], encoded, c.serializer.descriptor)
+            val existed = records.containsKey(id)
             records[id] = merged
             track(c.remote, id, deleted = false, data = merged)
+            log(c.key, if (existed) ActivityAction.change else ActivityAction.add, merged)
             touched.add(c.remote)
         }
 
@@ -77,6 +93,7 @@ class HouseholdStore(
         fun <T : Any> delete(c: Coll<T>, id: Id) {
             val removed = raw[c.remote]?.remove(id) ?: return
             track(c.remote, id, deleted = true, data = removed)
+            log(c.key, ActivityAction.delete, removed)
             touched.add(c.remote)
         }
 
@@ -101,6 +118,26 @@ class HouseholdStore(
     fun <T : Any> delete(c: Coll<T>, id: Id) = edit { delete(c, id) }
 
     fun <T : Any> modify(c: Coll<T>, id: Id, change: (T) -> T) = edit { modify(c, id, change) }
+
+    private fun log(collectionKey: String, action: ActivityAction, data: JsonObject) {
+        activity.add(0, ActivityEntry(Ids.newId("act"), Iso.instant(), actor, collectionKey, action, labelFor(data)))
+        while (activity.size > MAX_ACTIVITY) activity.removeAt(activity.size - 1)
+    }
+
+    /** A short description of a record for the activity log: its name, or who and when. */
+    private fun labelFor(data: JsonObject): String {
+        fun field(k: String) = (data[k] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }
+        field("name")?.let { return it }
+        field("title")?.let { return it }
+        field("description")?.let { return it }
+        val parts = ArrayList<String>()
+        field("staffId")?.let { sid -> raw[Collections.staff.remote]?.get(sid)?.get("name")?.jsonPrimitive?.content?.let(parts::add) }
+        field("storeId")?.let { sid -> raw[Collections.stores.remote]?.get(sid)?.get("name")?.jsonPrimitive?.content?.let(parts::add) }
+        (field("month") ?: field("date"))?.let(parts::add)
+        (data["amount"] as? JsonPrimitive)?.takeIf { !it.isString }?.content?.let(parts::add)
+        if (parts.isEmpty()) (field("reason") ?: field("note") ?: field("byName"))?.let(parts::add)
+        return parts.joinToString(" · ")
+    }
 
     private fun track(collection: String, id: Id, deleted: Boolean, data: JsonObject) {
         seq += 1
@@ -177,6 +214,7 @@ class HouseholdStore(
     private fun clearAll() {
         raw.clear()
         pending.clear()
+        activity.clear()
         since = null
         lastSyncAt = null
         householdId = null
@@ -212,6 +250,7 @@ class HouseholdStore(
             since = since,
             lastSyncAt = lastSyncAt,
             unreadableCount = storedCount - decodedCount,
+            activity = activity.toList(),
         )
         scheduleWrite()
     }
@@ -229,6 +268,7 @@ class HouseholdStore(
         since = since,
         seq = seq,
         lastSyncAt = lastSyncAt,
+        activity = activity.toList(),
     )
 
     private fun scheduleWrite() {
@@ -265,6 +305,7 @@ class HouseholdStore(
         since = stored.since
         seq = stored.seq
         lastSyncAt = stored.lastSyncAt
+        activity.addAll(stored.activity)
         return true
     }
 }

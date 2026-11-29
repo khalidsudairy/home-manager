@@ -49,7 +49,7 @@ class StoreAndSeedTest {
         assertFalse(early.any { it is Alert.Salary })
         // Farm worker paid in cash.
         assertEquals(PaymentMethod.cash, data.payments.first { it.staffId == "staff-farm" }.method)
-        assertEquals("2026-11-28T10:00:00Z", data.stockChecks.single().at)
+        assertEquals("2026-11-28T10:00:00.000Z", data.stockChecks.single().at)
         // Paid bill statements each have an expense.
         val billExpenses = data.expenses.filter { it.links?.billStatementId != null }
         assertEquals(data.billStatements.count { it.paidOn != null }, billExpenses.size)
@@ -136,7 +136,7 @@ class StoreAndSeedTest {
 
     @Test fun lowStockGoesOnTheShoppingList() {
         val store = newStore()
-        val house = HouseActions(store) { Instant.parse("2026-11-29T12:00:00Z") }
+        val house = HouseActions(store, now = { Instant.parse("2026-11-29T12:00:00Z") }, today = { today })
         // Drinking water: 5 cartons, low at 2. Not on the list yet.
         assertFalse(store.data.shopping.any { it.inventoryItemId == "inv-5" })
         house.changeQuantity("inv-5", -2.0, "You")
@@ -150,12 +150,12 @@ class StoreAndSeedTest {
 
     @Test fun stockCheckSavesCountsAndRecordsTheCheck() {
         val store = newStore()
-        val house = HouseActions(store) { Instant.parse("2026-11-29T12:00:00Z") }
+        val house = HouseActions(store, now = { Instant.parse("2026-11-29T12:00:00Z") }, today = { today })
         house.finishStockCheck("prop-home", mapOf("inv-3" to 2.0, "inv-6" to 3.0), "Lakshmi Perera", "staff-cook")
         assertEquals(2.0, store.data.inventory.first { it.id == "inv-3" }.quantity, 0.0)
         assertTrue(store.data.shopping.any { it.inventoryItemId == "inv-3" && !it.done })
         val last = house.lastStockCheck("prop-home")
-        assertEquals("2026-11-29T12:00:00Z", last?.at)
+        assertEquals("2026-11-29T12:00:00.000Z", last?.at)
         assertEquals("Lakshmi Perera", last?.byName)
     }
 }

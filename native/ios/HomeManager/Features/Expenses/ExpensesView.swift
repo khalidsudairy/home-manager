@@ -17,6 +17,7 @@ struct ExpensesSplitView: View {
                     case .bill(let id)?: BillDetailView(billID: id).id(id)
                     case .subscription(let id)?: SubscriptionDetailView(subscriptionID: id).id(id)
                     case .cash(let id)?: CashView(staffID: id).id(id)
+                    case .store(let id)?: StoreDetailView(shopID: id).id(id)
                     default:
                         ContentUnavailableView(L.t("tabExpenses"), systemImage: "creditcard", description: Text(L.t("pickExpense")))
                     }
@@ -500,7 +501,7 @@ private struct CashSegment: View {
                 NavigationLink(value: AppRoute.cash(person.id)) {
                     InfoRow(title: person.name,
                             subtitle: last.map { "\(L.t("cash_\($0.kind.rawValue)")) · \(Fmt.date($0.date))" } ?? L.t("cashNone")) {
-                        Avatar(name: person.name, hue: person.hue)
+                        StaffAvatar(staff: person)
                     } trailing: {
                         VStack(alignment: .trailing, spacing: 4) {
                             Text(Fmt.money(balance)).font(.body.weight(.semibold).monospacedDigit())
@@ -518,7 +519,6 @@ private struct CashSegment: View {
 private struct StoresSegment: View {
     @Binding var sheet: ExpensesListView.ExpenseSheet?
     @Environment(HouseholdStore.self) private var store
-    @State private var editing: Shop?
 
     var body: some View {
         let stats = Dictionary(ExpenseMath.groupBy(ExpenseMath.counted(store.data.expenses)) { $0.storeId }.map { ($0.key, $0) },
@@ -526,7 +526,7 @@ private struct StoresSegment: View {
         let sorted = store.data.stores.sorted { (stats[$0.id]?.amount ?? 0) > (stats[$1.id]?.amount ?? 0) }
         Section {
             ForEach(sorted) { shop in
-                Button { editing = shop } label: {
+                NavigationLink(value: AppRoute.store(shop.id)) {
                     InfoRow(title: shop.name,
                             subtitle: [shop.defaultCategoryId.map { CategoryName.of(store.category($0)) },
                                        stats[shop.id].map { L.t("storeStats", ["amount": Fmt.money($0.amount), "count": "\($0.count)"]) }]
@@ -534,15 +534,13 @@ private struct StoresSegment: View {
                         ShopTile(shop: shop)
                     }
                 }
-                .foregroundStyle(Palette.ink)
                 .swipeActions {
                     Button(role: .destructive) { store.delete(shop) } label: { Label(L.t("delete"), systemImage: "trash") }
                 }
             }
             Button { sheet = .addStore } label: { Label(L.t("newStore"), systemImage: "plus") }
+                .selectionDisabled()
         }
-        .selectionDisabled()
-        .sheet(item: $editing) { StoreFormView(existing: $0) }
     }
 }
 

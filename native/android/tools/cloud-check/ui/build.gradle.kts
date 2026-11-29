@@ -51,4 +51,6 @@ dependencies {
     implementation("org.jetbrains.compose.material3.adaptive:adaptive-layout-desktop:1.1.2")
     implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation-desktop:1.1.2")
     implementation("org.jetbrains.compose.material:material-icons-extended-desktop:1.7.3")
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("io.coil-kt.coil3:coil-compose:3.3.0")
 }

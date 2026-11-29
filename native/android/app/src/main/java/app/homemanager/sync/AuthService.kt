@@ -10,12 +10,17 @@ import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.functions.functions
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.postgrest.query.Columns
+import app.homemanager.data.json.AppJson
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.putJsonArray
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -33,6 +38,9 @@ data class Membership(
 
 @Serializable
 private data class HouseholdRow(val id: String, val name: String = "")
+
+@Serializable
+private data class InviteRow(val code: String)
 
 /** `user_settings` row: appearance and language per login. */
 @Serializable
@@ -63,6 +71,8 @@ class AuthService(private val client: SupabaseClient) {
     }
 
     val currentEmail: String? get() = client.auth.currentUserOrNull()?.email
+
+    val currentUserId: String? get() = client.auth.currentUserOrNull()?.id
 
     suspend fun signInAdmin(email: String, password: String) = call {
         client.auth.signInWith(Email) {
@@ -148,37 +158,52 @@ class AuthService(private val client: SupabaseClient) {
         ) { onConflict = "user_id" }
     }
 
-    // ---------- Staff logins (Admin only, via the `staff-login` function) ----------
+    // ---------- Admins and staff logins ----------
 
-    /** Creates a login for a staff member. Returns the response JSON text (`{userId, username}`). */
-    suspend fun createStaffLogin(staffId: String, username: String, pin: String, propertyIds: List<String>): String = call {
-        client.functions.invoke(
+    /** A one-time invite code for another Admin (`household_invites`, 14 days). */
+    suspend fun createInvite(householdId: String): String = call {
+        client.from("household_invites").insert(buildJsonObject { put("household_id", householdId) }) {
+            select(Columns.list("code"))
+        }.decodeSingle<InviteRow>().code
+    }
+
+    suspend fun renameHousehold(householdId: String, name: String) = call {
+        client.from("households").update(buildJsonObject { put("name", name.trim()) }) {
+            filter { eq("id", householdId) }
+        }
+        Unit
+    }
+
+    /**
+     * Create, reset or remove a staff login through the `staff-login` function (port of staffLogin in
+     * src/sync/auth.ts). Returns the response JSON; throws [AuthFailure.Server] with its `error`.
+     */
+    suspend fun staffLogin(
+        action: String,
+        staffId: String,
+        username: String? = null,
+        pin: String? = null,
+        propertyIds: List<String> = emptyList(),
+        displayName: String? = null,
+    ): JsonObject = call {
+        val text = client.functions.invoke(
             "staff-login",
             body = buildJsonObject {
-                put("action", "create")
+                put("action", action)
                 put("staffId", staffId)
-                put("username", StaffLogin.normalizeUsername(username))
-                put("pin", pin)
-                put("propertyIds", buildJsonArray { propertyIds.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } })
+                if (username != null) put("username", StaffLogin.normalizeUsername(username))
+                if (pin != null) put("pin", pin)
+                putJsonArray("propertyIds") { propertyIds.forEach { add(JsonPrimitive(it)) } }
+                if (displayName != null) put("displayName", displayName)
             },
         ).bodyAsText()
-    }
-
-    suspend fun resetStaffPin(staffId: String, pin: String) = call {
-        client.functions.invoke("staff-login", body = buildJsonObject {
-            put("action", "reset_pin")
-            put("staffId", staffId)
-            put("pin", pin)
-        })
-        Unit
-    }
-
-    suspend fun removeStaffLogin(staffId: String) = call {
-        client.functions.invoke("staff-login", body = buildJsonObject {
-            put("action", "remove")
-            put("staffId", staffId)
-        })
-        Unit
+        val json = try {
+            AppJson.parseToJsonElement(text).jsonObject
+        } catch (_: Exception) {
+            JsonObject(emptyMap())
+        }
+        (json["error"] as? JsonPrimitive)?.content?.let { throw AuthFailure.Server(it) }
+        json
     }
 
     private suspend fun <T> call(block: suspend () -> T): T =

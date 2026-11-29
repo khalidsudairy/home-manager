@@ -47,6 +47,7 @@ import app.homemanager.data.seed.Seed.FARM
 import app.homemanager.data.seed.Seed.HOME
 import app.homemanager.data.store.AppData
 import app.homemanager.logic.Dates
+import app.homemanager.logic.Iso
 import java.time.Duration
 
 /** The non-staff part of buildSeed() in src/data/seed.ts. */
@@ -193,7 +194,7 @@ internal object SeedHousehold {
         )
         for (e in expenses) {
             val staffId = e.paidByStaffId
-            if (e.method == ExpenseMethod.staffCash && staffId != null && e.date >= ctx.ago(1, 1)) {
+            if (e.method == ExpenseMethod.staffCash && staffId != null && e.status == ExpenseStatus.approved && e.date >= ctx.ago(1, 1)) {
                 cash.add(CashTransaction("cash-${e.id}", staffId, e.date, -e.amount, CashKind.expense, expenseId = e.id))
             }
         }
@@ -286,7 +287,7 @@ internal object SeedHousehold {
             ShoppingItem("sh-6", HOME, "Bread", addedByName = YOU, done = true),
         )
         val stockChecks = listOf(
-            StockCheck("chk-1", HOME, ctx.instant.minus(Duration.ofHours(26)).toString(), "Lakshmi Perera", "staff-cook"),
+            StockCheck("chk-1", HOME, Iso.instant(ctx.instant.minus(Duration.ofHours(26))), "Lakshmi Perera", "staff-cook"),
         )
 
         return base.copy(

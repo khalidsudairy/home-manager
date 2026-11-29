@@ -291,7 +291,7 @@ struct StaffTasksScreen: View {
                         }
                     } header: {
                         HStack(spacing: 10) {
-                            Avatar(name: person.name, hue: person.hue, size: 28)
+                            StaffAvatar(staff: person, size: 28)
                             Text(person.name)
                             Spacer()
                             let done = todays.filter { StaffExtras.isDone(store.data.taskCompletions, taskId: $0.id, date: today) != nil }.count

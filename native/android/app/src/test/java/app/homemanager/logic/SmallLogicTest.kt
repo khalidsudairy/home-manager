@@ -59,7 +59,39 @@ class SmallLogicTest {
     @Test fun recurringJobNextDue() {
         val job = MaintenanceJob("j", title = "AC", kind = JobKind.recurring, everyMonths = 6)
         assertEquals("2027-05-30", MaintenanceLogic.nextDueAfter(job, "2026-11-30"))
-        assertEquals("2027-02-28", MaintenanceLogic.nextDueAfter(job.copy(everyMonths = 3), "2026-11-30"))
+        assertEquals("2027-02-30", MaintenanceLogic.nextDueAfter(job.copy(everyMonths = 3), "2026-11-30")) // same as the web (no clamping)
         assertNull(MaintenanceLogic.nextDueAfter(job.copy(everyMonths = null), "2026-11-30"))
+    }
+}
+
+class RulesTest {
+    private val now = java.time.Instant.parse("2026-11-29T12:00:00Z")
+
+    @org.junit.Test fun stockCheckAge() {
+        fun check(at: String) = app.homemanager.data.model.StockCheck("c", "p", at, "Lakshmi")
+        assertEquals(StockRules.Age.Never, StockRules.age(null, now))
+        assertEquals(StockRules.Age.JustNow, StockRules.age(check("2026-11-29T11:30:00.000Z"), now))
+        assertEquals(StockRules.Age.Hours(26), StockRules.age(check("2026-11-28T10:00:00.000Z"), now))
+        assertEquals(StockRules.Age.Days(2, false), StockRules.age(check("2026-11-27T10:00:00.000Z"), now))
+        assertEquals(StockRules.Age.Days(4, true), StockRules.age(check("2026-11-25T10:00:00.000Z"), now))
+    }
+
+    @org.junit.Test fun goingShoppingAsksTheStockChecker() {
+        val data = app.homemanager.data.seed.Seed.build(java.time.LocalDate.of(2026, 11, 29), now)
+        assertEquals("staff-cook", StockRules.pickChecker(data.staff, data.tasks, "prop-home")?.id)
+        assertEquals("staff-driver", StockRules.pickChecker(data.staff, emptyList(), "prop-farm")?.id)
+    }
+
+    @org.junit.Test fun remindersOnTheRightDays() {
+        assertTrue(Reminders.isReminderDay(60, setOf(60, 30, 7, 0)))
+        assertFalse(Reminders.isReminderDay(59, setOf(60, 30, 7, 0)))
+        assertTrue(Reminders.isReminderDay(-7, setOf(0)))
+        assertFalse(Reminders.isReminderDay(-3, setOf(0)))
+        val data = app.homemanager.data.seed.Seed.build(java.time.LocalDate.of(2026, 11, 29), now)
+        // The driver's iqama ends in 21 days: no reminder today; at 7 days there is one.
+        assertTrue(Reminders.due(data, "2026-11-29").none { it.kind == Reminders.Kind.iqama && it.subject == "Rahim Uddin" })
+        assertTrue(Reminders.due(data, "2026-12-13").any { it.kind == Reminders.Kind.iqama && it.subject == "Rahim Uddin" && it.days == 7 })
+        // Staff logins only get asset reminders.
+        assertTrue(Reminders.due(data, "2026-12-13", includeAdminOnly = false).all { it.kind == Reminders.Kind.assetDate })
     }
 }

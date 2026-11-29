@@ -7,7 +7,10 @@ val app = rootDir.resolve("../../app/src")
 kotlin { jvmToolchain(21) }
 sourceSets {
     main { kotlin.setSrcDirs(listOf("data", "logic", "sync").map { app.resolve("main/java/app/homemanager/$it") }) }
-    test { kotlin.setSrcDirs(listOf(app.resolve("test/java"))) }
+    test {
+        kotlin.setSrcDirs(listOf(app.resolve("test/java")))
+        resources.setSrcDirs(listOf(app.resolve("test/resources")))
+    }
 }
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
@@ -18,6 +21,7 @@ dependencies {
     implementation("io.github.jan-tennert.supabase:storage-kt")
     implementation("io.github.jan-tennert.supabase:functions-kt")
     implementation("io.ktor:ktor-client-okhttp:3.4.3")
+    implementation("com.google.zxing:core:3.5.3")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
 }

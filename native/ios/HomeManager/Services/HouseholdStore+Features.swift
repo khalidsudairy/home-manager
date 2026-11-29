@@ -91,6 +91,54 @@ extension HouseholdStore {
         }
     }
 
+    /// "I'm going shopping" (`requestStockCheck` in data/inventory.ts): asks whoever does the stock
+    /// check at this property to do one now, with a one-off stock-check task for today. Picks the
+    /// person with a stock-check task there, else the cook, else anyone working there. Returns the
+    /// person asked, or nil when nobody works there.
+    @discardableResult
+    func requestStockCheck(propertyId: String, title: String, today: ISODate = Dates.todayISO()) -> Staff? {
+        let here = data.staff.filter { $0.status == .active && $0.propertyIds.contains(propertyId) }
+        let checker = here.first { person in
+            data.tasks.contains { $0.active && $0.kind == .stockCheck && $0.staffId == person.id && $0.propertyId == propertyId }
+        } ?? here.first { $0.role == .cook } ?? here.first
+        guard let checker else { return nil }
+        let already = data.tasks.contains {
+            $0.kind == .stockCheck && $0.repeat == .once && $0.dueDate == today && $0.staffId == checker.id && $0.active
+        }
+        if !already {
+            save(StaffTask(id: IDs.new("task"), staffId: checker.id, propertyId: propertyId, title: title,
+                           repeat: .once, kind: .stockCheck, dueDate: today, active: true))
+        }
+        return checker
+    }
+
+    /// What happened when adding to the shopping list.
+    enum ShoppingAddResult: Equatable {
+        case added(ShoppingItem)
+        case alreadyListed(ShoppingItem)
+    }
+
+    /// Adds a typed item (after auto-correct) to the shopping list (shopping.tsx `addItem`): not if
+    /// it's already open on the list; linked to the stock item it matches closely (0.85).
+    func addShoppingItem(name: String, original: String?, quantity: String?, propertyId: String, addedBy: String) -> ShoppingAddResult {
+        let open = data.shopping.filter { !$0.done && $0.propertyId == propertyId }
+        if let existing = open.first(where: { $0.name.lowercased() == name.lowercased() }) { return .alreadyListed(existing) }
+        let stock = data.inventory.filter { $0.propertyId == propertyId }
+        let linked = Match.best(name, in: stock, names: { [$0.name] }, threshold: 0.85)?.item
+        let trimmedQty = quantity?.trimmingCharacters(in: .whitespaces)
+        let item = ShoppingItem(id: IDs.new("sh"), propertyId: propertyId, name: name, nameOriginal: original,
+                                quantity: (trimmedQty?.isEmpty ?? true) ? nil : trimmedQty, addedByName: addedBy,
+                                done: false, inventoryItemId: linked?.id)
+        save(item)
+        return .added(item)
+    }
+
+    /// Names auto-correct matches shopping items against: stock at the property and open items.
+    func knownShoppingNames(propertyId: String) -> [String] {
+        data.inventory.filter { $0.propertyId == propertyId }.map(\.name)
+            + data.shopping.filter { !$0.done && $0.propertyId == propertyId }.map(\.name)
+    }
+
     func latestStockCheck(propertyId: String?) -> StockCheck? {
         data.stockChecks
             .filter { propertyId == nil || $0.propertyId == propertyId }
