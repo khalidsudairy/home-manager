@@ -40,7 +40,7 @@ struct AssetsListView: View {
             ForEach(AssetType.allCases, id: \.self) { type in
                 let items = visible.filter { $0.type == type && $0.status != .wishlist }.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
                 if !items.isEmpty {
-                    Section(L.t("assetType_\(type.rawValue)")) {
+                    Section(L.t("type_\(type.rawValue)")) {
                         ForEach(items) { asset in
                             NavigationLink(value: asset.id) {
                                 AssetRow(asset: asset, alert: alerts.first { $0.assetId == asset.id })
@@ -67,7 +67,7 @@ struct AssetsListView: View {
             if visible.isEmpty {
                 if search.isEmpty {
                     ContentUnavailableView {
-                        Label(L.t("noAssetsTitle"), systemImage: "shippingbox")
+                        Label(L.t("noAssets"), systemImage: "shippingbox")
                     } description: {
                         Text(L.t("assetsBody"))
                     } actions: {
@@ -129,7 +129,7 @@ struct AssetRow: View {
                     .foregroundStyle(Palette.muted)
                 HStack(spacing: 6) {
                     if asset.status != .working && asset.status != .wishlist {
-                        StatusBadge(text: L.t("assetStatus_\(asset.status.rawValue)"), tone: asset.status == .needsRepair || asset.status == .broken ? .danger : .neutral)
+                        StatusBadge(text: L.t("astatus_\(asset.status.rawValue)"), tone: asset.status == .needsRepair || asset.status == .broken ? .danger : .neutral)
                     }
                     if let alert {
                         StatusBadge(text: "\(L.t("alert_\(alert.kind.rawValue)")) · \(ExpiryText.text(days: alert.days, date: alert.date))", tone: Tone(days: alert.days))

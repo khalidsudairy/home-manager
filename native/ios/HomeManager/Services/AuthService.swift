@@ -312,8 +312,8 @@ enum AuthError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingFields: L.t("signInError")
-        case .badUsername: L.t("errorUsername")
-        case .badPIN: L.t("errorPIN")
+        case .badUsername: L.t("usernameInvalid")
+        case .badPIN: L.t("pinInvalid")
         }
     }
 }

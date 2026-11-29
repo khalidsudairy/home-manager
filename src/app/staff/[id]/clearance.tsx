@@ -15,6 +15,7 @@ import { newId, useStore } from '@/data/store';
 import type { Clearance, ClearanceLine, Staff } from '@/data/types';
 import { makeI18n, useI18n } from '@/i18n';
 import { isValidISODate, todayISO } from '@/lib/dates';
+import { isEmbeddedPreview } from '@/lib/env';
 import { printHTML } from '@/lib/print';
 import { clearanceTotal, defaultClearanceLines } from '@/lib/staffExtras';
 
@@ -102,7 +103,7 @@ ${c.notes ? `<p>${esc(c.notes)}</p>` : ''}
       title={t('clearanceTitle')}
       footer={
         <Row gap={10}>
-          <SecondaryButton label={t('printPdf')} icon="printer" onPress={print} style={{ flex: 1 }} />
+          {!isEmbeddedPreview() ? <SecondaryButton label={t('printPdf')} icon="printer" onPress={print} style={{ flex: 1 }} /> : null}
           <PrimaryButton label={t('saveClearance')} onPress={save} style={{ flex: 1 }} />
         </Row>
       }

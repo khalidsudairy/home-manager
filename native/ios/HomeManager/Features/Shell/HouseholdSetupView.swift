@@ -19,13 +19,13 @@ struct HouseholdSetupView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(L.t("setupBody", "email", email))
+                    Text(L.t("setupHouseholdBody", "email", email))
                         .foregroundStyle(Palette.muted)
                 }
                 Section {
-                    Picker(L.t("setupTitle"), selection: $joining) {
-                        Text(L.t("setupCreate")).tag(false)
-                        Text(L.t("setupJoin")).tag(true)
+                    Picker(L.t("setupHousehold"), selection: $joining) {
+                        Text(L.t("continueLabel")).tag(false)
+                        Text(L.t("joinWithCode")).tag(true)
                     }
                     .pickerStyle(.segmented)
                     .listRowBackground(Color.clear)
@@ -34,11 +34,11 @@ struct HouseholdSetupView: View {
                     TextField(L.t("yourName"), text: $yourName)
                         .textContentType(.name)
                     if joining {
-                        TextField(L.t("inviteCode"), text: $inviteCode)
+                        TextField(L.t("inviteCodeLabel"), text: $inviteCode)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                     } else {
-                        TextField(L.t("householdName"), text: $householdName, prompt: Text(L.t("ourHome")))
+                        TextField(L.t("householdNameLabel"), text: $householdName, prompt: Text(L.t("ourHome")))
                     }
                 } footer: {
                     if let error {
@@ -49,7 +49,7 @@ struct HouseholdSetupView: View {
                     Button(action: submit) {
                         HStack {
                             if busy { ProgressView() }
-                            Text(joining ? L.t("setupJoin") : L.t("setupCreate"))
+                            Text(joining ? L.t("joinWithCode") : L.t("continueLabel"))
                                 .frame(maxWidth: .infinity)
                         }
                     }
@@ -58,7 +58,7 @@ struct HouseholdSetupView: View {
                     .listRowBackground(Color.clear)
                 }
             }
-            .navigationTitle(L.t("setupTitle"))
+            .navigationTitle(L.t("setupHousehold"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(L.t("signOut")) {

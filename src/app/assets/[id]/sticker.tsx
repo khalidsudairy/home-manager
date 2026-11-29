@@ -7,6 +7,7 @@ import { AppText, PrimaryButton } from '@/components/ui';
 import { useLabels } from '@/data/hooks';
 import { useStore } from '@/data/store';
 import { useI18n } from '@/i18n';
+import { isEmbeddedPreview } from '@/lib/env';
 import { printHTML } from '@/lib/print';
 
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
@@ -26,7 +27,7 @@ export default function StickerSheet() {
 ${[0, 1, 2, 3].map(() => `<div class="s">${qrSvgString(link, 160)}<div class="n">${escape(asset.name)}</div><div class="p">${escape(labels.property(asset.propertyId))}</div></div>`).join('')}
 </body></html>`);
   return (
-    <Sheet title={t('qrSticker')} footer={<PrimaryButton label={t('printLabel')} icon="printer" onPress={print} />}>
+    <Sheet title={t('qrSticker')} footer={isEmbeddedPreview() ? undefined : <PrimaryButton label={t('printLabel')} icon="printer" onPress={print} />}>
       <AppText variant="sub" color="muted">
         {t('qrStickerBody')}
       </AppText>

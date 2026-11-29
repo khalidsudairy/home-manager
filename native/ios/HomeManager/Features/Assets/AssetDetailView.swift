@@ -35,11 +35,11 @@ struct AssetDetailView: View {
                                 .foregroundStyle(.white.opacity(0.92))
                         }
                     Text(asset.name).font(.title2.weight(.heavy))
-                    Text([L.t("assetType_\(asset.type.rawValue)"), asset.location, PropertyName.of(id: asset.propertyId, in: store)]
+                    Text([L.t("type_\(asset.type.rawValue)"), asset.location, PropertyName.of(id: asset.propertyId, in: store)]
                         .compactMap { $0 }.joined(separator: " · "))
                         .font(.subheadline)
                         .foregroundStyle(Palette.muted)
-                    StatusBadge(text: L.t("assetStatus_\(asset.status.rawValue)"),
+                    StatusBadge(text: L.t("astatus_\(asset.status.rawValue)"),
                                 tone: asset.status == .working ? .success : asset.status == .needsRepair || asset.status == .broken ? .danger : .neutral)
                 }
                 .frame(maxWidth: .infinity)
@@ -60,7 +60,7 @@ struct AssetDetailView: View {
             }
 
             if let vehicle = asset.vehicle {
-                Section(L.t("vehicle")) {
+                Section(L.t("vehicleSection")) {
                     optionalRow(L.t("plate"), vehicle.plate)
                     optionalRow(L.t("vin"), vehicle.vin)
                     if let date = vehicle.istimaraExpiry { datedRow(L.t("alert_istimara"), date, today: today) }
@@ -78,7 +78,7 @@ struct AssetDetailView: View {
                         LabeledContent(L.t("driver"), value: driver.name)
                     }
                     if auth.isAdmin {
-                        Button { showMileage = true } label: { Label(L.t("logMileage"), systemImage: "gauge.with.dots.needle.33percent") }
+                        Button { showMileage = true } label: { Label(L.t("addReading"), systemImage: "gauge.with.dots.needle.33percent") }
                     }
                 }
             }
@@ -95,12 +95,12 @@ struct AssetDetailView: View {
                 Section(L.t("money")) {
                     if let price = cost?.purchasePrice { LabeledContent(L.t("purchasePrice"), value: Fmt.money(price)) }
                     if let value = AssetMath.estimatedValue(asset, cost: cost, today: today) {
-                        LabeledContent(L.t("estimatedValue"), value: Fmt.money(value))
+                        LabeledContent(L.t("valueNow"), value: Fmt.money(value))
                     }
                     if let expected = asset.wishlist?.expectedPrice {
                         LabeledContent(L.t("expectedPrice"), value: Fmt.money(expected))
                     }
-                    LabeledContent(L.t("totalCostOwnership"),
+                    LabeledContent(L.t("costOfOwnership"),
                                    value: Fmt.money(AssetMath.totalCost(asset, cost: cost, expenses: store.data.expenses, jobs: store.data.jobs, logs: store.data.jobLogs)))
                 }
                 let events = store.data.vehicleEvents.filter { $0.assetId == asset.id }.sorted { $0.date > $1.date }
@@ -110,7 +110,7 @@ struct AssetDetailView: View {
                             LabeledContent {
                                 Text(event.amount.map(Fmt.money) ?? "")
                             } label: {
-                                Text(L.t("vehicleEvent_\(event.kind.rawValue)"))
+                                Text(L.t("ve_\(event.kind.rawValue)"))
                                 Text([Fmt.date(event.date), event.note].compactMap { $0 }.joined(separator: " · "))
                             }
                         }
@@ -119,7 +119,7 @@ struct AssetDetailView: View {
             }
 
             if !jobs.isEmpty {
-                Section(L.t("maintenanceTitle")) {
+                Section(L.t("maintenance")) {
                     ForEach(jobs) { job in
                         NavigationLink(value: AppRoute.job(job.id)) {
                             JobRow(job: job)
@@ -187,9 +187,9 @@ private struct MileageSheet: View {
             Form {
                 AmountFieldPlain(title: L.t("mileage"), unit: L.t("km"), text: $km)
                 ISODatePicker(title: L.t("date"), value: $date)
-                Toggle(L.t("oilChanged"), isOn: $oilChange)
+                Toggle(L.t("oilDone"), isOn: $oilChange)
             }
-            .navigationTitle(L.t("logMileage"))
+            .navigationTitle(L.t("addReading"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 SheetToolbar(confirmTitle: L.t("save"), canConfirm: Amounts.positive(km) != nil, onCancel: { dismiss() }) {

@@ -265,7 +265,7 @@ private struct ThisMonthSection: View {
             }
             LineDivider()
             Button { selection = .expenses } label: {
-                InfoRow(title: L.t("spentThisMonth"), subtitle: L.t("tabExpenses")) {
+                InfoRow(title: L.t("spendingThisMonth"), subtitle: L.t("tabExpenses")) {
                     IconTile(systemImage: "creditcard")
                 } trailing: {
                     AmountLabel(amount: Fmt.money(spent))
@@ -287,13 +287,13 @@ private struct StaffHomeSection: View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: L.t("thisMonth"))
             Button { selection = .more } label: {
-                InfoRow(title: L.t("shoppingTitle"), subtitle: L.plural("itemsToBuy", toBuy)) {
+                InfoRow(title: L.t("segShopping"), subtitle: L.plural("itemsToBuy", toBuy)) {
                     IconTile(systemImage: "cart")
                 }
             }
             LineDivider()
             Button { selection = .more } label: {
-                InfoRow(title: L.t("inventoryTitle"), subtitle: L.plural("itemsLow", low)) {
+                InfoRow(title: L.t("segStock"), subtitle: L.plural("itemsLow", low)) {
                     IconTile(systemImage: "shippingbox", tone: low > 0 ? .warning : .neutral)
                 }
             }

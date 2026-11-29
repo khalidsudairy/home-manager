@@ -40,11 +40,11 @@ struct InventoryView: View {
                 }
             }
         }
-        .navigationTitle(L.t("inventoryTitle"))
+        .navigationTitle(L.t("segStock"))
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItem(placement: .primaryAction) {
-                Button { showAdd = true } label: { Label(L.t("addItem"), systemImage: "plus") }
+                Button { showAdd = true } label: { Label(L.t("addStockItem"), systemImage: "plus") }
             }
         }
         .sheet(isPresented: $showAdd) { InventoryItemForm(properties: visibleProperties) }
@@ -73,7 +73,7 @@ private struct InventoryRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.name).font(.body.weight(.semibold))
                 if Inventory.isLow(item) {
-                    StatusBadge(text: item.quantity <= 0 ? L.t("usedUp") : L.t("runningLow"), tone: item.quantity <= 0 ? .danger : .warning)
+                    StatusBadge(text: item.quantity <= 0 ? L.t("usedUp") : L.t("lowStock"), tone: item.quantity <= 0 ? .danger : .warning)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -154,7 +154,7 @@ private struct InventoryItemForm: View {
                     LabeledContent(L.t("lowAt"), value: Fmt.number(lowAt))
                 }
             }
-            .navigationTitle(L.t("addItem"))
+            .navigationTitle(L.t("addStockItem"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 SheetToolbar(confirmTitle: L.t("save"), canConfirm: !name.trimmingCharacters(in: .whitespaces).isEmpty && !propertyId.isEmpty,
@@ -187,7 +187,7 @@ struct ShoppingListView: View {
         List {
             Section {
                 HStack {
-                    TextField(L.t("addToList"), text: $newItem)
+                    TextField(L.t("addItemPlaceholder"), text: $newItem)
                         .focused($adding)
                         .submitLabel(.done)
                         .onSubmit(add)
@@ -197,7 +197,7 @@ struct ShoppingListView: View {
                         .onSubmit(add)
                     Button(action: add) { Image(systemName: "plus.circle.fill").imageScale(.large) }
                         .disabled(newItem.trimmingCharacters(in: .whitespaces).isEmpty)
-                        .accessibilityLabel(L.t("addItem"))
+                        .accessibilityLabel(L.t("addStockItem"))
                 }
             } footer: {
                 if let check = store.latestStockCheck(propertyId: singleProperty), let at = Fmt.timestamp(check.at) {
@@ -220,7 +220,7 @@ struct ShoppingListView: View {
                 }
             }
         }
-        .navigationTitle(L.t("shoppingTitle"))
+        .navigationTitle(L.t("segShopping"))
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
         }

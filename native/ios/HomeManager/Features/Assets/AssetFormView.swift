@@ -41,13 +41,13 @@ struct AssetFormView: View {
             Form {
                 Section {
                     TextField(L.t("assetName"), text: $name).textInputAutocapitalization(.words)
-                    Picker(L.t("assetTypeLabel"), selection: $type) {
+                    Picker(L.t("assetType"), selection: $type) {
                         ForEach(AssetType.allCases, id: \.self) { type in
-                            Label(L.t("assetType_\(type.rawValue)"), systemImage: Symbols.asset(type)).tag(type)
+                            Label(L.t("type_\(type.rawValue)"), systemImage: Symbols.asset(type)).tag(type)
                         }
                     }
                     Picker(L.t("status"), selection: $status) {
-                        ForEach(AssetStatus.allCases, id: \.self) { Text(L.t("assetStatus_\($0.rawValue)")).tag($0) }
+                        ForEach(AssetStatus.allCases, id: \.self) { Text(L.t("astatus_\($0.rawValue)")).tag($0) }
                     }
                     Picker(L.t("propertyKind"), selection: $propertyId) {
                         ForEach(store.data.properties) { Text(PropertyName.of($0)).tag($0.id) }
@@ -69,7 +69,7 @@ struct AssetFormView: View {
                 }
 
                 if type == .vehicle {
-                    Section(L.t("vehicle")) {
+                    Section(L.t("vehicleSection")) {
                         TextField(L.t("plate"), text: $plate).textInputAutocapitalization(.characters)
                         TextField(L.t("vin"), text: $vin).textInputAutocapitalization(.characters)
                         OptionalDatePicker(title: L.t("alert_istimara"), value: $istimara)

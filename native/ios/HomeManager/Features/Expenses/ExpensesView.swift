@@ -103,7 +103,7 @@ struct ExpensesListView: View {
             ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItemGroup(placement: .primaryAction) {
                 if auth.isAdmin {
-                    Button { showStores = true } label: { Label(L.t("storesTitle"), systemImage: "storefront") }
+                    Button { showStores = true } label: { Label(L.t("segStores"), systemImage: "storefront") }
                 }
                 Button { showAdd = true } label: { Label(L.t("addExpense"), systemImage: "plus") }
             }

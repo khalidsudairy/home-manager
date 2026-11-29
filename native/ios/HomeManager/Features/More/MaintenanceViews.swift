@@ -16,7 +16,7 @@ struct MaintenanceListView: View {
                         NavigationLink(value: AppRoute.job(job.id)) { JobRow(job: job) }
                             .swipeActions(edge: .leading) {
                                 Button { store.completeJob(job, cost: nil, providerId: nil, note: nil) } label: {
-                                    Label(L.t("markDone"), systemImage: "checkmark")
+                                    Label(L.t("markJobDone"), systemImage: "checkmark")
                                 }
                                 .tint(Palette.success)
                             }
@@ -36,7 +36,7 @@ struct MaintenanceListView: View {
                 ContentUnavailableView(L.t("noJobs"), systemImage: "wrench.and.screwdriver", description: Text(L.t("noJobsBody")))
             }
         }
-        .navigationTitle(L.t("maintenanceTitle"))
+        .navigationTitle(L.t("maintenance"))
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItem(placement: .primaryAction) {
@@ -86,7 +86,7 @@ struct JobDetailView: View {
         if let job = store.job(jobID) {
             List {
                 Section {
-                    LabeledContent(L.t("jobKind"), value: L.t("jobKind_\(job.kind.rawValue)"))
+                    LabeledContent(L.t("jobKind"), value: L.t("kind_\(job.kind.rawValue)"))
                     LabeledContent(L.t("status"), value: L.t("jobStatus_\(job.status.rawValue)"))
                     LabeledContent(L.t("propertyKind"), value: PropertyName.of(id: job.propertyId, in: store))
                     if let asset = store.asset(job.assetId) {
@@ -99,7 +99,7 @@ struct JobDetailView: View {
                     }
                 }
                 if let notes = job.notes { Section(L.t("note")) { Text(notes) } }
-                Section(L.t("history")) {
+                Section(L.t("historyLabel")) {
                     let logs = store.logs(forJob: job.id)
                     if logs.isEmpty {
                         Text(L.t("noHistory")).foregroundStyle(Palette.muted)
@@ -115,7 +115,7 @@ struct JobDetailView: View {
                 }
                 if job.status != .done || job.kind == .recurring {
                     Section {
-                        Button { showDone = true } label: { Label(L.t("markDone"), systemImage: "checkmark.circle") }
+                        Button { showDone = true } label: { Label(L.t("markJobDone"), systemImage: "checkmark.circle") }
                     }
                 }
             }
@@ -129,7 +129,7 @@ struct JobDetailView: View {
             .sheet(isPresented: $showEdit) { JobFormView(existing: job) }
             .sheet(isPresented: $showDone) { CompleteJobSheet(job: job) }
         } else {
-            ContentUnavailableView(L.t("maintenanceTitle"), systemImage: "wrench.and.screwdriver")
+            ContentUnavailableView(L.t("maintenance"), systemImage: "wrench.and.screwdriver")
         }
     }
 }
@@ -154,7 +154,7 @@ private struct CompleteJobSheet: View {
                 }
                 TextField(L.t("note"), text: $note, axis: .vertical)
             }
-            .navigationTitle(L.t("markDone"))
+            .navigationTitle(L.t("markJobDone"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 SheetToolbar(confirmTitle: L.t("save"), onCancel: { dismiss() }) {
@@ -188,8 +188,8 @@ struct JobFormView: View {
                 Section {
                     TextField(L.t("jobTitle"), text: $title, prompt: Text(L.t("jobTitleHint")))
                     Picker(L.t("jobKind"), selection: $kind) {
-                        Text(L.t("jobKind_recurring")).tag(JobKind.recurring)
-                        Text(L.t("jobKind_repair")).tag(JobKind.repair)
+                        Text(L.t("kind_recurring")).tag(JobKind.recurring)
+                        Text(L.t("kind_repair")).tag(JobKind.repair)
                     }
                     .pickerStyle(.segmented)
                     if kind == .recurring {

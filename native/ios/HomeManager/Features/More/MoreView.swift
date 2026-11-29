@@ -6,11 +6,11 @@ enum MoreSection: String, Hashable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .maintenance: L.t("maintenanceTitle")
-        case .providers: L.t("providersTitle")
-        case .projects: L.t("projectsTitle")
-        case .inventory: L.t("inventoryTitle")
-        case .shopping: L.t("shoppingTitle")
+        case .maintenance: L.t("maintenance")
+        case .providers: L.t("providers")
+        case .projects: L.t("projects")
+        case .inventory: L.t("segStock")
+        case .shopping: L.t("segShopping")
         case .settings: L.t("profileTitle")
         }
     }

@@ -36,7 +36,7 @@ struct ProvidersListView: View {
             }
         }
         .searchable(text: $search)
-        .navigationTitle(L.t("providersTitle"))
+        .navigationTitle(L.t("providers"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button { showAdd = true } label: { Label(L.t("addProvider"), systemImage: "plus") }
@@ -83,7 +83,7 @@ struct ProviderDetailView: View {
                     LabeledContent(L.t("totalSpent"), value: Fmt.money(store.spent(withProvider: provider.id)))
                 }
                 if !jobs.isEmpty {
-                    Section(L.t("maintenanceTitle")) {
+                    Section(L.t("maintenance")) {
                         ForEach(jobs) { job in
                             NavigationLink(value: AppRoute.job(job.id)) { JobRow(job: job) }
                         }
@@ -100,7 +100,7 @@ struct ProviderDetailView: View {
             }
             .sheet(isPresented: $showEdit) { ProviderFormView(existing: provider) }
         } else {
-            ContentUnavailableView(L.t("providersTitle"), systemImage: "person.crop.rectangle.stack")
+            ContentUnavailableView(L.t("providers"), systemImage: "person.crop.rectangle.stack")
         }
     }
 }
@@ -176,7 +176,7 @@ struct ProjectsListView: View {
             ForEach(ProjectStatus.allCases, id: \.self) { status in
                 let items = projects.filter { $0.status == status }
                 if !items.isEmpty {
-                    Section(L.t("projectStatus_\(status.rawValue)")) {
+                    Section(L.t("pstatus_\(status.rawValue)")) {
                         ForEach(items) { project in
                             NavigationLink(value: AppRoute.project(project.id)) { ProjectRow(project: project) }
                         }
@@ -189,7 +189,7 @@ struct ProjectsListView: View {
                 ContentUnavailableView(L.t("noProjects"), systemImage: "hammer", description: Text(L.t("noProjectsBody")))
             }
         }
-        .navigationTitle(L.t("projectsTitle"))
+        .navigationTitle(L.t("projects"))
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { PropertyMenu() }
             ToolbarItem(placement: .primaryAction) {
@@ -212,13 +212,13 @@ private struct ProjectRow: View {
                 IconTile(systemImage: Symbols.project(project.kind))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(project.name).font(.body.weight(.semibold))
-                    Text([L.t("projectKind_\(project.kind.rawValue)"), PropertyName.of(id: project.propertyId, in: store)].joined(separator: " · "))
+                    Text([L.t("pkind_\(project.kind.rawValue)"), PropertyName.of(id: project.propertyId, in: store)].joined(separator: " · "))
                         .font(.subheadline).foregroundStyle(Palette.muted)
                 }
             }
             if let budget = project.budget, budget > 0 {
                 ProgressView(value: min(spent / budget, 1)) {
-                    Text(L.t("spentOfBudget", ["spent": Fmt.money(spent), "budget": Fmt.money(budget)]))
+                    Text(L.t("ofBudget", ["spent": Fmt.money(spent), "budget": Fmt.money(budget)]))
                         .font(.caption).foregroundStyle(Palette.muted)
                 }
                 .tint(spent > budget ? Palette.danger : accent.accent)
@@ -240,8 +240,8 @@ struct ProjectDetailView: View {
             let expenses = store.data.expenses.filter { $0.links?.projectId == project.id }.sorted { $0.date > $1.date }
             List {
                 Section {
-                    LabeledContent(L.t("status"), value: L.t("projectStatus_\(project.status.rawValue)"))
-                    LabeledContent(L.t("projectKindLabel"), value: L.t("projectKind_\(project.kind.rawValue)"))
+                    LabeledContent(L.t("status"), value: L.t("pstatus_\(project.status.rawValue)"))
+                    LabeledContent(L.t("projectKindLabel"), value: L.t("pkind_\(project.kind.rawValue)"))
                     LabeledContent(L.t("propertyKind"), value: PropertyName.of(id: project.propertyId, in: store))
                     if let start = project.start { LabeledContent(L.t("startDate"), value: Fmt.date(start)) }
                     if let end = project.end { LabeledContent(L.t("endDate"), value: Fmt.date(end)) }
@@ -265,7 +265,7 @@ struct ProjectDetailView: View {
                             if let note = quote.note { Text(note) }
                         }
                         .swipeActions(edge: .leading) {
-                            Button { accept(quote, in: project) } label: { Label(L.t("accept"), systemImage: "checkmark") }
+                            Button { accept(quote, in: project) } label: { Label(L.t("acceptQuote"), systemImage: "checkmark") }
                                 .tint(Palette.success)
                         }
                         .swipeActions {
@@ -297,7 +297,7 @@ struct ProjectDetailView: View {
             .sheet(isPresented: $showEdit) { ProjectFormView(existing: project) }
             .sheet(isPresented: $showQuote) { QuoteSheet(project: project) }
         } else {
-            ContentUnavailableView(L.t("projectsTitle"), systemImage: "hammer")
+            ContentUnavailableView(L.t("projects"), systemImage: "hammer")
         }
     }
 
@@ -366,10 +366,10 @@ struct ProjectFormView: View {
                 Section {
                     TextField(L.t("projectName"), text: $name)
                     Picker(L.t("projectKindLabel"), selection: $kind) {
-                        ForEach(ProjectKind.allCases, id: \.self) { Label(L.t("projectKind_\($0.rawValue)"), systemImage: Symbols.project($0)).tag($0) }
+                        ForEach(ProjectKind.allCases, id: \.self) { Label(L.t("pkind_\($0.rawValue)"), systemImage: Symbols.project($0)).tag($0) }
                     }
                     Picker(L.t("status"), selection: $status) {
-                        ForEach(ProjectStatus.allCases, id: \.self) { Text(L.t("projectStatus_\($0.rawValue)")).tag($0) }
+                        ForEach(ProjectStatus.allCases, id: \.self) { Text(L.t("pstatus_\($0.rawValue)")).tag($0) }
                     }
                     Picker(L.t("propertyKind"), selection: $propertyId) {
                         ForEach(store.data.properties) { Text(PropertyName.of($0)).tag($0.id) }

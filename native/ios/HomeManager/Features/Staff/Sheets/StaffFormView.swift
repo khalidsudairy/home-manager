@@ -220,7 +220,7 @@ struct StaffLoginSheet: View {
                     Section {
                         LabeledContent(L.t("username"), value: existingName)
                         SecureField(L.t("newPIN"), text: $pin).keyboardType(.numberPad)
-                        Button(L.t("resetPIN")) { run { try await auth.resetStaffPIN(for: person, pin: pin) } }
+                        Button(L.t("resetPin")) { run { try await auth.resetStaffPIN(for: person, pin: pin) } }
                             .disabled(busy || !AuthService.isValidPIN(pin))
                     }
                     Section {
@@ -232,7 +232,7 @@ struct StaffLoginSheet: View {
                         TextField(L.t("username"), text: $username)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
-                        SecureField(L.t("pin"), text: $pin).keyboardType(.numberPad)
+                        SecureField(L.t("pinLabel"), text: $pin).keyboardType(.numberPad)
                     } footer: {
                         Text(L.t("staffLoginNote"))
                     }

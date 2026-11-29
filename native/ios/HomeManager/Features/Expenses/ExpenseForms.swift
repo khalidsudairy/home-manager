@@ -61,7 +61,7 @@ struct ExpenseFormView: View {
                     }
                     Picker(L.t("method"), selection: $method) {
                         ForEach(ExpenseMethod.ordered, id: \.self) { m in
-                            Text(L.t("expenseMethod_\(m.rawValue)")).tag(m)
+                            Text(L.t("em_\(m.rawValue)")).tag(m)
                         }
                     }
                 }
@@ -172,7 +172,7 @@ struct ExpenseDetailView: View {
                     LabeledContent(L.t("date"), value: Fmt.date(expense.date))
                     LabeledContent(L.t("category"), value: CategoryName.of(store.category(expense.categoryId)))
                     LabeledContent(L.t("propertyKind"), value: PropertyName.of(id: expense.propertyId, in: store))
-                    LabeledContent(L.t("method"), value: L.t("expenseMethod_\(expense.method.rawValue)"))
+                    LabeledContent(L.t("method"), value: L.t("em_\(expense.method.rawValue)"))
                     LabeledContent(L.t("paidBy"), value: expense.paidByName)
                     if let vat = expense.vat { LabeledContent(L.t("vat"), value: Fmt.money(vat)) }
                     LabeledContent(L.t("status")) {
@@ -184,12 +184,12 @@ struct ExpenseDetailView: View {
                     Section(L.t("note")) {
                         Text(note)
                         if let original = expense.noteOriginal, original != note {
-                            Text(L.t("correctedFrom", "text", original)).font(.footnote).foregroundStyle(Palette.muted)
+                            Text(L.t("corrected", "text", original)).font(.footnote).foregroundStyle(Palette.muted)
                         }
                     }
                 }
                 if let projectId = expense.links?.projectId, let project = store.project(projectId) {
-                    Section { LabeledContent(L.t("projectsTitle"), value: project.name) }
+                    Section { LabeledContent(L.t("projects"), value: project.name) }
                 }
                 if auth.isAdmin && expense.status == .pending {
                     Section {
@@ -242,7 +242,7 @@ struct StoresView: View {
                 }
             }
         }
-        .navigationTitle(L.t("storesTitle"))
+        .navigationTitle(L.t("segStores"))
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button { dismiss() } label: { Label(L.t("close"), systemImage: "xmark") }

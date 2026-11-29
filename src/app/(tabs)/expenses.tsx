@@ -12,6 +12,7 @@ import type { Expense } from '@/data/types';
 import { useI18n } from '@/i18n';
 import { addMonths, currentMonthKey, daysBetween, todayISO, type MonthKey } from '@/lib/dates';
 import { budgetStatus, cashBalance, counted, expensesCSV, groupBy, inMonth, isUnusual, monthlyCost, monthlyTotals, statementsFor, total, unpaidStatements } from '@/lib/expenses';
+import { isEmbeddedPreview } from '@/lib/env';
 import { shareTextFile } from '@/lib/shareFile';
 import { useTheme } from '@/theme/ThemeProvider';
 import { RADIUS, SCREEN_PADDING } from '@/theme/tokens';
@@ -248,10 +249,14 @@ function Overview() {
         recent.map((e, i) => <ExpenseRow key={e.id} e={e} divider={i > 0} onPress={() => router.push(`/expenses/${e.id}`)} dateLabel={dayMonth(e.date)} />)
       )}
 
-      <SecondaryButton label={t('exportCSV')} icon="download" onPress={exportMonth} style={{ marginTop: 20 }} />
-      <AppText variant="caption" color="muted" align="center" weight={400} style={{ marginTop: 6 }}>
-        {t('exportNote')}
-      </AppText>
+      {!isEmbeddedPreview() ? (
+        <>
+          <SecondaryButton label={t('exportCSV')} icon="download" onPress={exportMonth} style={{ marginTop: 20 }} />
+          <AppText variant="caption" color="muted" align="center" weight={400} style={{ marginTop: 6 }}>
+            {t('exportNote')}
+          </AppText>
+        </>
+      ) : null}
     </Pad>
   );
 }

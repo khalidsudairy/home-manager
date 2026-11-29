@@ -70,7 +70,7 @@ struct SettingsView: View {
             }
 
             if !auth.isPreview {
-                Section(L.t("syncTitle")) {
+                Section(L.t("account")) {
                     LabeledContent(L.t("syncStatus"), value: syncStatusText)
                     if store.pendingCount > 0 {
                         LabeledContent(L.t("syncPending"), value: "\(store.pendingCount)")
@@ -127,7 +127,7 @@ struct SettingsView: View {
         case .syncing: return L.t("syncing")
         case .failed(let message): return message
         case .idle:
-            if let last = sync.lastSyncedAt { return L.t("syncedAgo", "time", Fmt.relative(last)) }
+            if let last = sync.lastSyncedAt { return L.t("lastSynced", "time", Fmt.relative(last)) }
             return L.t("notSyncedYet")
         }
     }
