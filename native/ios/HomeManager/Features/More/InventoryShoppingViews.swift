@@ -20,7 +20,7 @@ struct InventoryView: View {
                 let items = store.data.inventory.filter { $0.propertyId == property.id }.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
                 Section {
                     if items.isEmpty {
-                        Text(L.t("noItems")).foregroundStyle(Palette.muted)
+                        Text(L.t("listEmpty")).foregroundStyle(Palette.muted)
                     }
                     ForEach(items) { item in
                         InventoryRow(item: item)

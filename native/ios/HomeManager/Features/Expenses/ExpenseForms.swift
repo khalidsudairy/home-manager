@@ -44,7 +44,7 @@ struct ExpenseFormView: View {
                         TextField(L.t("storeName"), text: $newStoreName)
                             .textInputAutocapitalization(.words)
                         if let match = store.matchingShop(named: newStoreName) {
-                            Text(L.t("storeMatches", "name", match.name)).font(.footnote).foregroundStyle(Palette.muted)
+                            Text(L.t("storeMatched", "store", match.name)).font(.footnote).foregroundStyle(Palette.muted)
                         }
                     }
                 }
@@ -248,7 +248,7 @@ struct StoresView: View {
                 Button { dismiss() } label: { Label(L.t("close"), systemImage: "xmark") }
             }
             ToolbarItem(placement: .primaryAction) {
-                Button { showAdd = true } label: { Label(L.t("addStore"), systemImage: "plus") }
+                Button { showAdd = true } label: { Label(L.t("newStore"), systemImage: "plus") }
             }
         }
         .sheet(item: $editing) { StoreFormView(existing: $0) }
@@ -288,7 +288,7 @@ struct StoreFormView: View {
                     }
                     TextField(L.t("vatNumber"), text: $vatNumber).keyboardType(.numberPad)
                 }
-                Section(L.t("icon")) {
+                Section(L.t("iconLabel")) {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 12) {
                         ForEach(Symbols.storeIconNames, id: \.self) { name in
                             Button { icon = name } label: {
@@ -314,7 +314,7 @@ struct StoreFormView: View {
                     }
                 }
             }
-            .navigationTitle(existing == nil ? L.t("addStore") : L.t("editStore"))
+            .navigationTitle(existing == nil ? L.t("newStore") : L.t("editStore"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 SheetToolbar(confirmTitle: L.t("save"), canConfirm: !name.trimmingCharacters(in: .whitespaces).isEmpty,

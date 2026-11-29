@@ -324,7 +324,7 @@ private struct QuoteSheet: View {
         NavigationStack {
             Form {
                 AmountField(title: L.t("amount"), text: $amount)
-                Picker(L.t("provider"), selection: $providerId) {
+                Picker(L.t("providerLabel"), selection: $providerId) {
                     Text(L.t("notSet")).tag("")
                     ForEach(store.data.providers) { Text($0.name).tag($0.id) }
                 }

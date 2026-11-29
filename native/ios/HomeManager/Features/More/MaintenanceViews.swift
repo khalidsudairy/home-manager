@@ -92,10 +92,10 @@ struct JobDetailView: View {
                     if let asset = store.asset(job.assetId) {
                         NavigationLink(value: AppRoute.asset(asset.id)) { LabeledContent(L.t("asset"), value: asset.name) }
                     }
-                    if let months = job.everyMonths { LabeledContent(L.t("repeats"), value: L.t("everyMonths", "n", String(months))) }
+                    if let months = job.everyMonths { LabeledContent(L.t("repeatLabel"), value: L.t("everyMonths", "n", String(months))) }
                     if let due = job.nextDue { LabeledContent(L.t("nextDue"), value: Fmt.date(due)) }
                     if let provider = store.provider(job.providerId) {
-                        NavigationLink(value: AppRoute.provider(provider.id)) { LabeledContent(L.t("provider"), value: provider.name) }
+                        NavigationLink(value: AppRoute.provider(provider.id)) { LabeledContent(L.t("providerLabel"), value: provider.name) }
                     }
                 }
                 if let notes = job.notes { Section(L.t("note")) { Text(notes) } }
@@ -148,7 +148,7 @@ private struct CompleteJobSheet: View {
             Form {
                 ISODatePicker(title: L.t("date"), value: $date)
                 AmountField(title: L.t("cost"), text: $cost)
-                Picker(L.t("provider"), selection: $providerId) {
+                Picker(L.t("providerLabel"), selection: $providerId) {
                     Text(L.t("notSet")).tag("")
                     ForEach(store.data.providers) { Text($0.name).tag($0.id) }
                 }
@@ -194,7 +194,7 @@ struct JobFormView: View {
                     .pickerStyle(.segmented)
                     if kind == .recurring {
                         Stepper(value: $everyMonths, in: 1...36) {
-                            LabeledContent(L.t("repeats"), value: L.t("everyMonths", "n", String(everyMonths)))
+                            LabeledContent(L.t("repeatLabel"), value: L.t("everyMonths", "n", String(everyMonths)))
                         }
                     }
                     OptionalDatePicker(title: L.t("nextDue"), value: $nextDue)
@@ -207,7 +207,7 @@ struct JobFormView: View {
                         Text(L.t("notSet")).tag("")
                         ForEach(store.data.assets.filter { $0.propertyId == propertyId && $0.status != .wishlist }) { Text($0.name).tag($0.id) }
                     }
-                    Picker(L.t("provider"), selection: $providerId) {
+                    Picker(L.t("providerLabel"), selection: $providerId) {
                         Text(L.t("notSet")).tag("")
                         ForEach(store.data.providers) { Text($0.name).tag($0.id) }
                     }

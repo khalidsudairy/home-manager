@@ -8,7 +8,7 @@ import { PropertySwitcher } from '@/components/PropertySwitcher';
 import { assetDateText, expiryText, toneForDays } from '@/components/status';
 import { TaskList } from '@/components/TaskList';
 import { AppText, Avatar, Badge, IconTile, ListRow, Pad, Row, RoundButton, Screen, SectionHeader, Tap } from '@/components/ui';
-import { useAllData, useHouseholdName, useRole } from '@/data/hooks';
+import { useAllData, useHouseholdName, useLabels, useRole } from '@/data/hooks';
 import { atProperty, inProperty, useStore } from '@/data/store';
 import { useI18n } from '@/i18n';
 import { assetDates, jobLevel } from '@/lib/assets';
@@ -41,6 +41,7 @@ function AdminHome() {
   const { colors } = useTheme();
   const router = useRouter();
   const data = useAllData();
+  const labels = useLabels();
   const active = useStore((s) => s.activeProperty);
   const email = useStore((s) => s.session.email ?? '');
   const name = useStore((s) => s.session.name ?? '');
@@ -171,7 +172,7 @@ function AdminHome() {
         <ListRow
           left={<IconTile icon="receipt" />}
           title={t('spendingThisMonth')}
-          subtitle={atRisk.length ? atRisk.map((b) => `${data.categories.find((c) => c.id === b.budget.categoryId)?.name ?? ''} ${Math.round(b.fraction * 100)}%`).join(' · ') : month(thisMonth)}
+          subtitle={atRisk.length ? atRisk.map((b) => `${labels.category(b.budget.categoryId)} ${Math.round(b.fraction * 100)}%`).join(' · ') : month(thisMonth)}
           right={<AppText variant="bodyStrong" tabular>{money(spent)}</AppText>}
           onPress={() => router.navigate('/expenses')}
         />

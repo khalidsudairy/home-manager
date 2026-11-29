@@ -20,26 +20,33 @@ sys.path.insert(0, HERE)
 from android_strings import EXTRA  # noqa: E402
 
 PLURAL_SUFFIXES = ("_one", "_two", "_few", "_many", "_other")
-ENTRY = re.compile(r"""^\s*([A-Za-z0-9_]+)\s*:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")\s*,?\s*$""")
+ENTRY = re.compile(r"""(?m)^\s*([A-Za-z0-9_]+)\s*:\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")\s*,""")
+SOURCES = (
+    ("strings.ts", "export const en = {", "export const ar: Record<StringKey, string> = {"),
+    ("strings-more.ts", "export const enMore = {", "export const arMore: Record<MoreKey, string> = {"),
+)
 
 
 def parse_block(text, start_marker):
-    start = text.index(start_marker)
-    body = text[start:]
-    end = body.index("\n};") if "\n};" in body else len(body)
+    body = text[text.index(start_marker) + len(start_marker):]
+    body = body[: body.index("\n}")]
     out = {}
-    for line in body[:end].splitlines():
-        m = ENTRY.match(line)
-        if m:
-            raw = m.group(2)[1:-1]
-            out[m.group(1)] = raw.replace("\\'", "'").replace('\\"', '"')
+    for m in ENTRY.finditer(body):
+        raw = m.group(2)[1:-1]
+        out[m.group(1)] = raw.replace("\\'", "'").replace('\\"', '"')
     return out
 
 
 def load_ts():
-    path = os.path.join(ROOT, "src", "i18n", "strings.ts")
-    text = open(path, encoding="utf-8").read()
-    return parse_block(text, "export const en = {"), parse_block(text, "export const ar: Record<StringKey, string> = {")
+    en, ar = {}, {}
+    for name, en_marker, ar_marker in SOURCES:
+        text = open(os.path.join(ROOT, "src", "i18n", name), encoding="utf-8").read()
+        for target, block in ((en, parse_block(text, en_marker)), (ar, parse_block(text, ar_marker))):
+            for key, value in block.items():
+                if key in target and target[key] != value:
+                    raise SystemExit("conflicting key %s in %s" % (key, name))
+                target[key] = value
+    return en, ar
 
 
 def placeholder_order(text):
@@ -101,6 +108,7 @@ def main():
     missing = sorted(set(en) - set(ar))
     if missing:
         raise SystemExit("missing Arabic: " + ", ".join(missing))
+    ar = {k: v for k, v in ar.items() if k in en}
     res = os.path.join(HERE, "..", "app", "src", "main", "res")
     for folder, lang, table in (("values", "en", en), ("values-ar", "ar", ar)):
         os.makedirs(os.path.join(res, folder), exist_ok=True)
