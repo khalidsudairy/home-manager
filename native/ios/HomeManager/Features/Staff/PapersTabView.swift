@@ -1,0 +1,148 @@
+import QuickLook
+import SwiftUI
+
+/// Papers: iqama (with the Hijri date), passport, contract with extensions, and documents.
+struct PapersTabView: View {
+    var person: Staff
+    var open: (ProfileSheet) -> Void
+
+    @Environment(HouseholdStore.self) private var store
+    @Environment(\.accent) private var accent
+
+    var body: some View {
+        let today = Dates.todayISO()
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeader(title: L.t("keyDates"))
+            datedRow(title: L.t("iqama"), symbol: "person.text.rectangle", paper: person.iqama, showHijri: true, today: today)
+            LineDivider()
+            datedRow(title: L.t("passport"), symbol: "book.closed", paper: person.passport, showHijri: false, today: today)
+            LineDivider()
+            contractRow(today: today)
+            if person.contract != nil && person.status == .active {
+                Button { open(.extend) } label: {
+                    Label(L.t("extendContract"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .secondaryActionStyle()
+                .padding(.top, 12)
+            }
+
+            SectionHeader(title: L.t("documents"))
+            DocumentList(ownerType: .staff, ownerId: person.id)
+
+            Button { open(.document) } label: {
+                Label(L.t("addDocument"), systemImage: "doc.badge.plus").frame(maxWidth: .infinity).padding(.vertical, 6)
+            }
+            .primaryActionStyle(accent)
+            .padding(.top, 16)
+        }
+    }
+
+    @ViewBuilder
+    private func datedRow(title: String, symbol: String, paper: NumberedPaper?, showHijri: Bool, today: ISODate) -> some View {
+        if let paper {
+            let days = Dates.daysBetween(today, paper.expiry)
+            let tone = Tone(days: days)
+            InfoRow(title: title, subtitle: "\(L.t("numberLabel", "value", paper.number)) · \(Fmt.date(paper.expiry))") {
+                IconTile(systemImage: symbol, tone: tone == .success ? .neutral : tone)
+            } below: {
+                VStack(alignment: .leading, spacing: 4) {
+                    StatusBadge(text: ExpiryText.text(days: days, date: paper.expiry), tone: tone)
+                    if showHijri, let hijri = Fmt.hijri(paper.expiry) {
+                        Text(L.t("hijri", "date", hijri))
+                            .font(.caption)
+                            .foregroundStyle(Palette.muted)
+                    }
+                }
+                .padding(.top, 6)
+            }
+        } else {
+            InfoRow(title: title, subtitle: L.t("notSet")) {
+                IconTile(systemImage: symbol)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func contractRow(today: ISODate) -> some View {
+        if let contract = person.contract, let end = Payroll.contractEnd(person) {
+            let days = Dates.daysBetween(today, end)
+            let tone = Tone(days: days)
+            let period = L.t("contractPeriod", ["start": Fmt.date(contract.start), "end": Fmt.date(end)])
+            let extensions = contract.extensions.isEmpty ? nil : L.t("extensionsCount", "n", String(contract.extensions.count))
+            InfoRow(title: L.t("contract"), subtitle: [period, extensions].compactMap { $0 }.joined(separator: " · ")) {
+                IconTile(systemImage: "doc.text", tone: tone == .success ? .neutral : tone)
+            } below: {
+                StatusBadge(text: ExpiryText.text(days: days, date: end, kind: .contract), tone: tone)
+                    .padding(.top, 6)
+            }
+        } else {
+            InfoRow(title: L.t("contract"), subtitle: L.t("notSet")) {
+                IconTile(systemImage: "doc.text")
+            }
+        }
+    }
+}
+
+/// Documents of a staff member, asset, property or project, with expiry badges. Tapping one
+/// opens it in Quick Look (downloading it from storage first if needed).
+struct DocumentList: View {
+    var ownerType: DocumentOwner
+    var ownerId: String
+
+    @Environment(HouseholdStore.self) private var store
+    @Environment(AppServices.self) private var services
+    @State private var previewURL: URL?
+    @State private var loadError: String?
+
+    var body: some View {
+        let docs = store.documents(ownerType: ownerType, ownerId: ownerId)
+        let today = Dates.todayISO()
+        VStack(alignment: .leading, spacing: 0) {
+            if docs.isEmpty {
+                Text(L.t("noDocuments")).font(.subheadline).foregroundStyle(Palette.muted)
+            }
+            ForEach(Array(docs.enumerated()), id: \.element.id) { index, doc in
+                if index > 0 { LineDivider() }
+                let days = doc.expiry.map { Dates.daysBetween(today, $0) }
+                let detail = doc.pages.map { L.t("pagesCount", "n", String($0)) } ?? doc.fileName
+                Button { openDocument(doc) } label: {
+                    InfoRow(title: doc.name,
+                            subtitle: [L.t("doc_\(doc.type.rawValue)"), detail, Fmt.date(doc.addedOn)].compactMap { $0 }.joined(separator: " · ")) {
+                        IconTile(systemImage: Symbols.document(doc.type))
+                    } trailing: {
+                        if let days, let expiry = doc.expiry, days <= 90 {
+                            StatusBadge(text: ExpiryText.text(days: days, date: expiry), tone: Tone(days: days))
+                        } else if doc.fileName != nil {
+                            Image(systemName: "eye").foregroundStyle(Palette.muted).accessibilityHidden(true)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .contextMenu {
+                    Button(role: .destructive) { store.delete(doc) } label: {
+                        Label(L.t("delete"), systemImage: "trash")
+                    }
+                }
+            }
+            if let loadError {
+                Text(loadError).font(.footnote).foregroundStyle(Palette.danger).padding(.top, 6)
+            }
+        }
+        .quickLookPreview($previewURL)
+    }
+
+    private func openDocument(_ doc: StaffDocument) {
+        loadError = nil
+        Task {
+            do {
+                if let url = try await services.files.fileURL(for: doc) {
+                    previewURL = url
+                } else {
+                    loadError = L.t("noFileAttached")
+                }
+            } catch {
+                loadError = error.localizedDescription
+            }
+        }
+    }
+}
