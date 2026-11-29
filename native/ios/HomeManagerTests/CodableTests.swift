@@ -5,7 +5,7 @@ import Testing
 @Suite("JSON contract (types.ts / DATA_MODEL.md)")
 struct CodableTests {
     private func object(_ json: String) throws -> JSONObject {
-        try JSONCoding.object(from: Data(json.utf8))
+        try JSONCoding.object(fromJSON: Data(json.utf8))
     }
 
     @Test func staffDecodesFromWebJSON() throws {

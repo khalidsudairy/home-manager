@@ -21,7 +21,7 @@ struct DocumentScannerView: UIViewControllerRepresentable {
         Coordinator(onFinish: onFinish, onCancel: onCancel)
     }
 
-    @MainActor
+    /// Not marked @MainActor: it takes the delegate protocol's isolation (VisionKit calls it on main).
     final class Coordinator: NSObject, VNDocumentCameraViewControllerDelegate {
         let onFinish: ([UIImage]) -> Void
         let onCancel: () -> Void

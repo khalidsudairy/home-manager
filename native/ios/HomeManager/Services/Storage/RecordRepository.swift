@@ -40,7 +40,7 @@ final class RecordRepository {
     /// Raw JSON of a record, if it's stored and not deleted.
     func rawJSON(collection: CollectionKey, id: String) -> JSONObject? {
         guard let entity = entity(collection: collection, id: id), !entity.deleted else { return nil }
-        return try? JSONCoding.object(from: entity.json)
+        return try? JSONCoding.object(fromJSON: entity.json)
     }
 
     /// A change made on this device.

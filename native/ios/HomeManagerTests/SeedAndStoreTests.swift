@@ -124,7 +124,7 @@ struct StoreTests {
         #expect(store.data.properties.isEmpty)
         let row = try #require(store.pendingRows().first)
         #expect(row.deleted)
-        #expect(try JSONCoding.object(from: row.json)["name"] == .string("Farm"))
+        #expect(try JSONCoding.object(fromJSON: row.json)["name"] == .string("Farm"))
     }
 
     @Test func pullDoesNotOverwriteUnpushedChanges() {

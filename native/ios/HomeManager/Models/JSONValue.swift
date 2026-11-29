@@ -88,7 +88,7 @@ enum JSONCoding {
         try encoder().encode(JSONValue.object(object))
     }
 
-    static func object(from data: Data) throws -> JSONObject {
+    static func object(fromJSON data: Data) throws -> JSONObject {
         guard case .object(let object) = try decoder().decode(JSONValue.self, from: data) else {
             throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Expected a JSON object"))
         }
