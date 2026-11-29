@@ -28,6 +28,7 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await sync.syncNow() } }
         }
+        .modifier(ReminderScheduling())
     }
 
     private var colorScheme: ColorScheme? {
@@ -36,5 +37,31 @@ struct RootView: View {
         case .light: .light
         case .dark: .dark
         }
+    }
+}
+
+/// Keeps the local reminder notifications in step with the data (Admins with reminders on).
+private struct ReminderScheduling: ViewModifier {
+    @Environment(AppServices.self) private var services
+    @Environment(HouseholdStore.self) private var store
+    @Environment(AuthService.self) private var auth
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: store.data, initial: true) { reschedule() }
+            .onChange(of: store.preferences.remindersEnabled) { reschedule() }
+            .onChange(of: auth.phase) { reschedule() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { reschedule() }
+            }
+    }
+
+    private func reschedule() {
+        guard store.preferences.remindersEnabled, auth.phase == .signedIn, auth.isAdmin else {
+            services.notifications.clear()
+            return
+        }
+        services.notifications.schedule(ReminderPlanner.plan(store.data, today: Dates.todayISO()))
     }
 }

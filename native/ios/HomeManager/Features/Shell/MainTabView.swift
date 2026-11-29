@@ -8,6 +8,7 @@ enum AppTab: String, Hashable, CaseIterable {
 /// Staff logins never see the Staff tab (salaries, loans and papers are Admin-only).
 struct MainTabView: View {
     @Environment(AuthService.self) private var auth
+    @Environment(AppServices.self) private var services
     @SceneStorage("selectedTab") private var selection: AppTab = .home
     @State private var openAsset: String?
 
@@ -36,11 +37,21 @@ struct MainTabView: View {
         .onAppear {
             if !auth.isAdmin && selection == .staff { selection = .home }
         }
-        .onOpenURL { url in
-            if let id = DeepLink.assetID(from: url) {
-                selection = .assets
-                openAsset = id
-            }
+        .onOpenURL { openLink($0) }
+        .onChange(of: services.notifications.openedLink, initial: true) { _, link in
+            guard let link else { return }
+            services.notifications.openedLink = nil
+            openLink(link)
+        }
+    }
+
+    /// Asset links (QR stickers, reminders) open the asset; other reminders open Home.
+    private func openLink(_ url: URL) {
+        if let id = DeepLink.assetID(from: url) {
+            selection = .assets
+            openAsset = id
+        } else if url.scheme == "homemanager" && url.host() == "home" {
+            selection = .home
         }
     }
 }

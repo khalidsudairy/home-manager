@@ -5509,23 +5509,6 @@
         }
       }
     },
-    "fileNoteNative": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تُحفظ الملفات على هذا الجهاز، وتُرفع إلى حسابك عند ربط الخادم."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Files are saved on this device. They upload to your account once the server is connected."
-          }
-        }
-      }
-    },
     "fileSize": {
       "extractionState": "manual",
       "localizations": {
@@ -8354,13 +8337,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يوجد ملف مرفق بهذا المستند."
+            "value": "لا يوجد ملف مرفق."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No file was attached to this document."
+            "value": "No file attached."
           }
         }
       }
@@ -10792,6 +10775,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remaining"
+          }
+        }
+      }
+    },
+    "remindersDenied": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإشعارات متوقفة لتطبيق مدير المنزل. فعّلها من الإعدادات."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are turned off for Home Manager. Turn them on in Settings."
+          }
+        }
+      }
+    },
+    "remindersNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إشعار في التاسعة صباحًا لما يظهر في الرئيسية: مواعيد الإقامة والجواز والعقود، والرواتب، والفواتير، والاشتراكات، والصيانة، وأوراق السيارات والضمانات. على هذا الجهاز فقط."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A notification at 9 in the morning for what Home flags: iqama, passport and contract dates, salaries, bills, subscriptions, maintenance, car papers and warranties. Only on this device."
+          }
+        }
+      }
+    },
+    "remindersTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التذكيرات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        }
+      }
+    },
+    "remindersToggle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني على هذا الجهاز"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me on this device"
           }
         }
       }

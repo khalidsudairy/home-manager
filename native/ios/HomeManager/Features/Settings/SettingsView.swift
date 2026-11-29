@@ -74,6 +74,10 @@ struct SettingsView: View {
             }
 
             if auth.isAdmin {
+                RemindersSection()
+            }
+
+            if auth.isAdmin {
                 Section {
                     NavigationLink {
                         ActivityView()
@@ -178,5 +182,46 @@ struct AddPropertySheet: View {
             }
         }
         .presentationDetents([.medium])
+    }
+}
+
+/// Reminders on this device (local notifications at 9:00 for what Home flags).
+private struct RemindersSection: View {
+    @Environment(HouseholdStore.self) private var store
+    @Environment(AppServices.self) private var services
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        let notifications = services.notifications
+        Section {
+            Toggle(isOn: Binding(
+                get: { store.preferences.remindersEnabled && notifications.permission != .denied },
+                set: { on in setEnabled(on) }
+            )) {
+                Label(L.t("remindersToggle"), systemImage: "bell.badge")
+            }
+            if notifications.permission == .denied {
+                Text(L.t("remindersDenied")).font(.footnote).foregroundStyle(Palette.warning)
+                Button(L.t("openLanguageSettings")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+            }
+        } header: {
+            Text(L.t("remindersTitle"))
+        } footer: {
+            Text(L.t("remindersNote"))
+        }
+        .task { await notifications.refreshPermission() }
+    }
+
+    private func setEnabled(_ on: Bool) {
+        guard on else {
+            store.preferences.remindersEnabled = false
+            return
+        }
+        Task {
+            let allowed = await services.notifications.requestPermission()
+            store.preferences.remindersEnabled = allowed
+        }
     }
 }
