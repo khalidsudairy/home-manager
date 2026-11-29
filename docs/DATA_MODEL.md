@@ -87,7 +87,12 @@ Row-level security enforces the table above, so a staff login can only pull what
   - `<household_id>/assets/<assetId>/<file>` (Admins)
   - `<household_id>/receipts/<userId>/<file>` (the uploader and Admins)
 
-  Store the path in `StaffDocument.path` or `Expense.receipt.path`.
+  Store the path in `StaffDocument.path`, `Expense.receipt.path`, `Staff.photo.path` or `Asset.photos[].path`.
+- **Photos:** JPEGs are resized to at most 1600 px on the long side.
+  - Staff photo: `<household_id>/staff/<staffId>/photo-<id>.jpg`
+  - Asset photos: `<household_id>/assets/<assetId>/<photoId>.jpg`. The first photo in `Asset.photos` is the cover.
+- **Documents:** photos or PDFs go at `<household_id>/staff/<staffId>/<docId>-<file name>` or `<household_id>/assets/<assetId>/<docId>-<file name>`.
+- **`dataUrl`** is only used in sample-data mode and must never be pushed to the server. Show stored files through short-lived signed URLs.
 
 ## Server functions
 

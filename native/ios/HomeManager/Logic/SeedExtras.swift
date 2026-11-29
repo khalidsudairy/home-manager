@@ -4,16 +4,21 @@ import Foundation
 // providers, projects, inventory and shopping). Invented records, relative to today.
 
 enum BuiltInCategories {
-    /// Built-in expense categories (FEATURES.md §2) with fixed ids, so every device and the web app
-    /// agree on them. Added to a new household on its first sign-in.
+    /// Built-in expense categories: the same ids, names and icons as `BUILT_IN_CATEGORIES` in
+    /// src/data/seed.ts, so every device and the web agree. Added to a new household on its first sign-in.
     static func all() -> [ExpenseCategory] {
         [
-            ExpenseCategory(id: "cat-groceries", name: "Groceries", nameAr: "البقالة", icon: "cart", builtIn: true),
-            ExpenseCategory(id: "cat-utilities", name: "Utilities", nameAr: "الخدمات", icon: "bolt", builtIn: true),
-            ExpenseCategory(id: "cat-maintenance", name: "Maintenance", nameAr: "الصيانة", icon: "wrench", builtIn: true),
-            ExpenseCategory(id: "cat-fuel", name: "Fuel", nameAr: "الوقود", icon: "fuel", builtIn: true),
+            ExpenseCategory(id: "cat-groceries", name: "Groceries", nameAr: "بقالة", icon: "cart", builtIn: true),
+            ExpenseCategory(id: "cat-utilities", name: "Utilities", nameAr: "فواتير", icon: "bolt", builtIn: true),
+            ExpenseCategory(id: "cat-maintenance", name: "Maintenance", nameAr: "صيانة", icon: "wrench", builtIn: true),
+            ExpenseCategory(id: "cat-fuel", name: "Fuel", nameAr: "وقود", icon: "fuel", builtIn: true),
             ExpenseCategory(id: "cat-household", name: "Household supplies", nameAr: "مستلزمات المنزل", icon: "box", builtIn: true),
-            ExpenseCategory(id: "cat-dining", name: "Dining", nameAr: "المطاعم", icon: "utensils", builtIn: true),
+            ExpenseCategory(id: "cat-dining", name: "Dining", nameAr: "مطاعم", icon: "utensils", builtIn: true),
+            ExpenseCategory(id: "cat-health", name: "Health", nameAr: "صحة", icon: "pulse", builtIn: true),
+            ExpenseCategory(id: "cat-kids", name: "Kids", nameAr: "الأطفال", icon: "smile", builtIn: true),
+            ExpenseCategory(id: "cat-subscriptions", name: "Subscriptions", nameAr: "اشتراكات", icon: "repeat", builtIn: true),
+            ExpenseCategory(id: "cat-garden", name: "Garden and farm", nameAr: "الحديقة والمزرعة", icon: "leaf", builtIn: true),
+            ExpenseCategory(id: "cat-projects", name: "Home projects", nameAr: "مشاريع المنزل", icon: "hammer", builtIn: true),
             ExpenseCategory(id: "cat-other", name: "Other", nameAr: "أخرى", icon: "tag", builtIn: true),
         ]
     }
@@ -26,11 +31,11 @@ extension Seed {
         data.categories = BuiltInCategories.all()
 
         data.stores = [
-            Shop(id: "store-panda", name: "Panda", icon: "cart", color: "#2C9A5A", defaultCategoryId: "cat-groceries", aliases: ["panda supermarket"]),
+            Shop(id: "store-panda", name: "Panda", icon: "cart", color: "#2C9A5A", defaultCategoryId: "cat-groceries", vatNumber: "300000000000003", aliases: ["panda supermarket"]),
             Shop(id: "store-danube", name: "Danube", icon: "cart", color: "#1F62D1", defaultCategoryId: "cat-groceries"),
             Shop(id: "store-tamimi", name: "Tamimi Markets", icon: "cart", color: "#C62F2F", defaultCategoryId: "cat-groceries"),
             Shop(id: "store-aldrees", name: "Aldrees", icon: "fuel", color: "#EE6C1F", defaultCategoryId: "cat-fuel"),
-            Shop(id: "store-nahdi", name: "Nahdi Pharmacy", icon: "pulse", color: "#0F9585", defaultCategoryId: "cat-household"),
+            Shop(id: "store-nahdi", name: "Nahdi Pharmacy", icon: "pulse", color: "#0F9585", defaultCategoryId: "cat-health", aliases: ["Nahdi"]),
             Shop(id: "store-saco", name: "SACO", icon: "wrench", color: "#A14FCF", defaultCategoryId: "cat-maintenance"),
             Shop(id: "store-albaik", name: "Al Baik", icon: "utensils", color: "#DC2F62", defaultCategoryId: "cat-dining"),
         ]
@@ -43,12 +48,12 @@ extension Seed {
             (6, 233.4, "store-danube", "cat-groceries", "prop-home", .credit, nil),
             (8, 145, "store-saco", "cat-maintenance", "prop-farm", .mada, "Hose and fittings"),
             (11, 610, nil, "cat-utilities", "prop-home", .bank, "Electricity"),
-            (13, 88.25, "store-nahdi", "cat-household", "prop-home", .mada, nil),
+            (13, 88.25, "store-nahdi", "cat-health", "prop-home", .mada, nil),
             (17, 160, "store-aldrees", "cat-fuel", "prop-farm", .cash, nil),
             (22, 385.9, "store-tamimi", "cat-groceries", "prop-home", .credit, nil),
             (29, 520, "store-panda", "cat-groceries", "prop-home", .mada, nil),
             (33, 175, "store-aldrees", "cat-fuel", "prop-home", .applePay, nil),
-            (36, 1250, "store-saco", "cat-maintenance", "prop-home", .credit, "Garden plants"),
+            (36, 1250, "store-saco", "cat-garden", "prop-home", .credit, "Garden plants"),
             (41, 940, nil, "cat-utilities", "prop-home", .bank, "Electricity"),
             (47, 142, "store-albaik", "cat-dining", "prop-farm", .cash, nil),
             (55, 466.3, "store-danube", "cat-groceries", "prop-home", .mada, nil),

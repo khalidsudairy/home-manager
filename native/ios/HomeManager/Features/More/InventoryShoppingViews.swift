@@ -93,6 +93,8 @@ private struct InventoryRow: View {
 /// Quick −/+ count for every item at a property. "Done" saves the counts and a stock check.
 struct StockCheckView: View {
     let propertyId: String
+    /// The stock-check task this count was opened from; it's ticked off when the count is done.
+    var taskId: String?
     @Environment(HouseholdStore.self) private var store
     @Environment(AuthService.self) private var auth
     @Environment(\.dismiss) private var dismiss
@@ -125,7 +127,7 @@ struct StockCheckView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 SheetToolbar(confirmTitle: L.t("finishCount"), onCancel: { dismiss() }) {
-                    store.finishStockCheck(propertyId: propertyId, counts: counts, byName: auth.displayName, staffId: auth.session?.staffId)
+                    store.finishStockCheck(propertyId: propertyId, counts: counts, byName: auth.displayName, staffId: auth.session?.staffId, taskId: taskId)
                     dismiss()
                 }
             }

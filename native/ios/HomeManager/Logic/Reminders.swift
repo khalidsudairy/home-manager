@@ -31,7 +31,8 @@ struct AssetAlert: Equatable, Sendable, Identifiable {
 }
 
 enum Reminders {
-    static let windowDays = 60
+    /// Asset dates show on Home within 30 days (assets.ts / the web Home); maintenance within 14.
+    static let windowDays = 30
 
     /// Dated papers of an asset: warranty, and for vehicles istimara, insurance, Fahas and the next oil change.
     static func datedItems(for asset: Asset) -> [(AssetAlert.Kind, ISODate)] {
@@ -46,10 +47,24 @@ enum Reminders {
         return items
     }
 
-    /// Next oil change by date (months since the last change). The km rule is shown separately.
+    /// Next oil change (`oilChangeDue` in assets.ts): months after the last change, or earlier when
+    /// the km limit is reached at the average distance driven per day.
     static func oilChangeDue(_ vehicle: VehicleInfo) -> ISODate? {
         guard let last = vehicle.lastOil, let months = vehicle.oilEveryMonths, months > 0 else { return nil }
-        return Dates.addMonths(toDate: last.date, months)
+        let byTime = Dates.addMonths(toDate: last.date, months)
+        if let every = vehicle.oilEveryKm, every > 0, vehicle.mileage.count >= 2 {
+            let sorted = vehicle.mileage.sorted { $0.date < $1.date }
+            if let first = sorted.first, let latest = sorted.last {
+                let days = max(Dates.daysBetween(first.date, latest.date), 1)
+                let perDay = (latest.km - first.km) / Double(days)
+                if perDay > 0 {
+                    let kmLeft = last.km + every - latest.km
+                    let byKm = Dates.addDays(latest.date, Int((kmLeft / perDay).rounded()))
+                    return min(byKm, byTime)
+                }
+            }
+        }
+        return byTime
     }
 
     /// Km at which the next oil change is due, and the latest odometer reading.
@@ -124,26 +139,28 @@ enum ExpenseMath {
 }
 
 enum AssetMath {
-    /// Estimated value: the override if set, else the price falling in a straight line to zero over `lifeYears`.
+    /// `estimatedValue` in assets.ts: the override if set, else the price falling in a straight line
+    /// to zero over `lifeYears` (default 10), counted in whole months.
     static func estimatedValue(_ asset: Asset, cost: AssetCost?, today: ISODate) -> Double? {
-        if let value = cost?.valueOverride { return value }
-        guard let price = cost?.purchasePrice else { return nil }
-        guard let life = asset.lifeYears, life > 0, let bought = asset.purchaseDate else { return price }
-        let years = Double(max(Dates.daysBetween(bought, today), 0)) / 365.25
-        return max(price * (1 - years / life), 0)
+        guard let cost else { return nil }
+        if let value = cost.valueOverride { return value }
+        guard let price = cost.purchasePrice, price > 0, let bought = asset.purchaseDate else { return cost.purchasePrice }
+        let life = max(asset.lifeYears ?? 10, 1)
+        let months = Double(max(Dates.monthsBetween(Dates.monthKey(of: bought), Dates.monthKey(of: today)), 0))
+        let left = max(1 - months / (life * 12), 0)
+        return (price * left).rounded()
     }
 
     /// Price plus money spent on the asset (linked expenses and maintenance logs of its jobs).
     static func totalCost(_ asset: Asset, cost: AssetCost?, expenses: [Expense], jobs: [MaintenanceJob], logs: [MaintenanceLog]) -> Double {
         let price = cost?.purchasePrice ?? 0
         let linked = ExpenseMath.counted(expenses).filter { $0.links?.assetId == asset.id }
-        let linkedIds = Set(linked.map(\.id))
         let jobIds = Set(jobs.filter { $0.assetId == asset.id }.map(\.id))
         // Logs that already created an expense are counted once, through the expense.
         let logCost = logs
-            .filter { jobIds.contains($0.jobId) && !($0.expenseId.map(linkedIds.contains) ?? false) }
+            .filter { jobIds.contains($0.jobId) && $0.expenseId == nil }
             .reduce(0) { $0 + ($1.cost ?? 0) }
-        return price + linked.reduce(0) { $0 + $1.amount } + logCost
+        return (price + linked.reduce(0) { $0 + $1.amount } + logCost).rounded()
     }
 }
 

@@ -237,7 +237,7 @@ export const en = {
   file: 'File',
   chooseFile: 'Choose a photo or PDF',
   fileChosen: 'Chosen: {name}',
-  fileNote: 'In this preview only the file name is saved. Camera scanning comes with the phone app.',
+  fileNote: 'With your account connected, files are stored privately on your server. In sample-data mode they stay on this device.',
   saveDocument: 'Save document',
   hijri: 'Hijri: {date}',
 
@@ -542,7 +542,7 @@ export const ar: Record<StringKey, string> = {
   file: 'الملف',
   chooseFile: 'اختر صورة أو ملف PDF',
   fileChosen: 'تم اختيار: {name}',
-  fileNote: 'في هذه النسخة التجريبية يُحفظ اسم الملف فقط. المسح بالكاميرا يأتي مع تطبيق الجوال.',
+  fileNote: 'عند ربط حسابك تُحفظ الملفات بشكل خاص على الخادم. في وضع البيانات التجريبية تبقى على هذا الجهاز.',
   saveDocument: 'حفظ المستند',
   hijri: 'هجري: {date}',
 

@@ -1,4 +1,5 @@
 // Sample-data mode only: see the app as a staff member would.
+import { StaffAvatar } from '@/components/StoredImage';
 import { useRouter } from 'expo-router';
 
 import { Sheet } from '@/components/Sheet';
@@ -20,7 +21,7 @@ export default function PreviewAsStaff() {
         <ListRow
           key={s.id}
           divider={i > 0}
-          left={<Avatar name={s.name} hue={s.hue} size={44} />}
+          left={<StaffAvatar staff={s} size={44} />}
           title={s.name}
           subtitle={t(`role_${s.role}`)}
           chevron

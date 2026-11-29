@@ -1,4 +1,5 @@
 // Staff calendar: month grid of who is off, overlap warnings, upcoming leave.
+import { StaffAvatar } from '@/components/StoredImage';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -99,7 +100,7 @@ export default function StaffCalendar() {
         ) : (
           pickedOff.map((s) => {
             const l = onLeave(leaves, s.id, picked)!;
-            return <ListRow key={s.id} left={<Avatar name={s.name} hue={s.hue} size={36} />} title={s.name} subtitle={`${t(`leave_${l.type}`)} · ${date(l.start)} – ${date(l.end)}`} />;
+            return <ListRow key={s.id} left={<StaffAvatar staff={s} size={36} />} title={s.name} subtitle={`${t(`leave_${l.type}`)} · ${date(l.start)} – ${date(l.end)}`} />;
           })
         )}
       </View>
@@ -117,7 +118,7 @@ export default function StaffCalendar() {
             <ListRow
               key={l.id}
               divider={i > 0}
-              left={<Avatar name={s.name} hue={s.hue} size={40} />}
+              left={<StaffAvatar staff={s} size={40} />}
               title={s.name}
               subtitle={`${t(`leave_${l.type}`)} · ${date(l.start)} – ${date(l.end)}`}
               right={<Badge label={current ? t('onLeaveToday') : plural('days', leaveDays(l))} tone={current ? 'warning' : 'neutral'} />}

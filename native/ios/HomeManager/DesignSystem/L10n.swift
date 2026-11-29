@@ -36,6 +36,12 @@ enum L {
         return fill(value, vars)
     }
 
+    /// Text in a specific language whatever the app language (the bilingual clearance letter).
+    static func t(_ key: String, lang: AppLanguage, _ vars: [String: String] = [:]) -> String {
+        let bundle = Bundle.main.path(forResource: lang.rawValue, ofType: "lproj").flatMap(Bundle.init(path:)) ?? Bundle.main
+        return fill(bundle.localizedString(forKey: key, value: nil, table: nil), vars)
+    }
+
     /// Convenience for one placeholder.
     static func t(_ key: String, _ name: String, _ value: String) -> String {
         t(key, [name: value])

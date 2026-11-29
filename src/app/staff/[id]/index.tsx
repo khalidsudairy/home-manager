@@ -1,3 +1,4 @@
+import { StaffAvatar } from '@/components/StoredImage';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -94,7 +95,7 @@ export default function StaffProfileScreen() {
             </Row>
             <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 26 }}>
               <View style={{ borderRadius: 60, borderWidth: 3, borderColor: 'rgba(255,255,255,0.7)' }}>
-                <Avatar name={staff.name} hue={staff.hue} size={96} />
+                <StaffAvatar staff={staff} size={96} />
               </View>
             </View>
           </LinearGradient>
@@ -485,6 +486,8 @@ function PapersTab({ staff, data, i18n, go }: TabProps) {
               title={d.name}
               subtitle={[t(`doc_${d.type}`), d.pages ? pagesCount(d.pages) : d.fileName, date(d.addedOn)].filter(Boolean).join(' · ')}
               right={days !== null && days <= 90 ? <Badge tone={toneForDays(days)} label={expiryText(i18n, days, d.expiry!)} /> : undefined}
+              chevron
+              onPress={() => go(`/documents/${d.id}`)}
             />
           );
         })

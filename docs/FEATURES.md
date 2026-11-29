@@ -76,6 +76,13 @@ Airbnb-style look. Each person picks one of 8 accent colors and System, Light or
 Built once and reused by every feature that needs documents. Each feature keeps its own documents section (staff papers live in Household staff, car papers in Assets, and so on).
 - Scan with the phone camera: auto-crop, several pages per document.
 - Upload existing photos or PDFs (the only option on the web).
+- Each document keeps the real file (photo or PDF); tap a document to see it, open it full size or delete it.
+
+### Photos and files (owner's request)
+- **Assets:** add several photos (from the library or the camera). The first one is the cover shown on the asset card; swipe through them at the top of the asset page; make any photo the cover or remove it. Admins only.
+- **People:** a profile photo for each staff member, set from Edit profile. It shows on the staff list, the profile, tasks and the calendar.
+- **Asset files:** attach a photo or PDF to an asset document (warranty card, manual, receipt, istimara and so on).
+- Files go to the household's private storage on Supabase. With sample data (no account), files up to 2 MB stay on this device only.
 - Name, type (built-in and custom types), tags, optional expiry date with reminder.
 - Search by name, type or linked person/asset.
 
@@ -147,7 +154,7 @@ Anything at a property worth tracking.
 **Types** (custom types allowed): vehicles; house systems (water pump, water heater, water tank, generator, solar panels, gate motor, CCTV); appliances (AC units, fridge, washing machine, oven); electronics; valuables; the property itself (deed, home insurance).
 
 **Every asset has:**
-- name, photos, property and location (e.g. roof, kitchen, garden);
+- name, photos (first photo is the cover), property and location (e.g. roof, kitchen, garden);
 - brand, model, serial number;
 - purchase date, price, store (linked to Expenses);
 - warranty end date with reminder;

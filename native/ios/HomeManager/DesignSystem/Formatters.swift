@@ -39,6 +39,25 @@ enum Fmt {
         return f
     }()
 
+    nonisolated(unsafe) private static let symbols: DateFormatter = {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = lang.formattingLocale
+        return f
+    }()
+
+    /// Weekday names, Sunday first (index = `StaffTask.weekdays` value).
+    static var shortWeekdays: [String] { symbols.shortWeekdaySymbols ?? [] }
+    static var narrowWeekdays: [String] { symbols.veryShortWeekdaySymbols ?? [] }
+    static var weekdays: [String] { symbols.weekdaySymbols ?? [] }
+
+    /// "14:05" in the app's language.
+    static func time(_ date: Date) -> String {
+        timeFormatter.string(from: date)
+    }
+
+    nonisolated(unsafe) private static let timeFormatter = dateFormatter("jjmm")
+
     static func number(_ value: Double) -> String {
         numberFormatter.string(from: NSNumber(value: value)) ?? String(value)
     }
@@ -57,6 +76,15 @@ enum Fmt {
     static func date(_ iso: ISODate) -> String {
         guard Dates.isValidISODate(iso) else { return iso }
         return dayMonthYear.string(from: Dates.date(from: iso))
+    }
+
+    nonisolated(unsafe) private static let englishDate = dateFormatter("dMMMy", locale: AppLanguage.en.formattingLocale)
+    nonisolated(unsafe) private static let arabicDate = dateFormatter("dMMMy", locale: AppLanguage.ar.formattingLocale)
+
+    /// A date in a specific language (Gregorian, Latin digits), e.g. for the bilingual letter.
+    static func date(_ iso: ISODate, lang: AppLanguage) -> String {
+        guard Dates.isValidISODate(iso) else { return iso }
+        return (lang == .ar ? arabicDate : englishDate).string(from: Dates.date(from: iso))
     }
 
     static func dayMonth(_ iso: ISODate) -> String {

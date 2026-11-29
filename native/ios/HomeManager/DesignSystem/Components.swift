@@ -273,3 +273,87 @@ extension View {
         frame(maxWidth: width).frame(maxWidth: .infinity)
     }
 }
+
+/// A row of segments that scrolls sideways when they don't fit (DESIGN.md › Category row:
+/// the active one in `ink` with a 2pt underline). Used where a segmented control would be too
+/// cramped (the 7 staff profile segments, the 5 expense segments).
+struct SegmentBar<Value: Hashable>: View {
+    struct Item: Identifiable {
+        var value: Value
+        var title: String
+        var systemImage: String
+        var id: Value { value }
+    }
+
+    var items: [Item]
+    @Binding var selection: Value
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal) {
+                HStack(spacing: 22) {
+                    ForEach(items) { item in
+                        let selected = item.value == selection
+                        Button {
+                            withAnimation(.snappy) { selection = item.value }
+                        } label: {
+                            VStack(spacing: 6) {
+                                Image(systemName: item.systemImage)
+                                    .font(.system(size: 18, weight: .medium))
+                                Text(item.title)
+                                    .font(.caption.weight(.semibold))
+                                    .lineLimit(1)
+                                Capsule()
+                                    .fill(selected ? Palette.ink : .clear)
+                                    .frame(height: 2)
+                            }
+                            .foregroundStyle(selected ? Palette.ink : Palette.muted)
+                            .fixedSize()
+                        }
+                        .buttonStyle(.plain)
+                        .id(item.value)
+                        .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
+                    }
+                }
+                .padding(.horizontal, Space.screen)
+            }
+            .scrollIndicators(.hidden)
+            .overlay(alignment: .bottom) { LineDivider() }
+            .onChange(of: selection) { _, value in
+                withAnimation { proxy.scrollTo(value, anchor: .center) }
+            }
+        }
+    }
+}
+
+/// A round tick box (tasks, shopping).
+struct CheckCircle: View {
+    var checked: Bool
+    var systemImage: String?
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .strokeBorder(checked ? Palette.success : Palette.lineStrong, lineWidth: 2)
+                .background(Circle().fill(checked ? Palette.success : .clear))
+            if checked {
+                Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
+            } else if let systemImage {
+                Image(systemName: systemImage).font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.muted)
+            }
+        }
+        .frame(width: 30, height: 30)
+    }
+}
+
+/// A soft rounded box for a headline number ("Balance", "Extra benefits so far").
+struct SoftCard<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4, content: content)
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.soft, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+    }
+}

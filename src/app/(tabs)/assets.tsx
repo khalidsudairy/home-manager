@@ -12,7 +12,8 @@ import { useI18n } from '@/i18n';
 import { todayISO } from '@/lib/dates';
 import { assetDates } from '@/lib/assets';
 import { Icon } from '@/components/Icon';
-import { ASSET_ICON, assetIcon } from '@/components/assetIcons';
+import { ASSET_ICON } from '@/components/assetIcons';
+import { AssetCover } from '@/components/StoredImage';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type Filter = 'all' | AssetType | 'wishlist';
@@ -87,9 +88,9 @@ export default function AssetsScreen() {
                       : null;
               return (
                 <Tap key={a.id} onPress={() => router.push(`/assets/${a.id}`)} style={{ width: '47%', flexGrow: 1, maxWidth: 300 }} accessibilityLabel={a.name}>
-                  <PhotoTile icon={assetIcon(a)} hue={a.hue} height={130}>
+                  <AssetCover asset={a} height={130}>
                     {badge ? <PhotoBadge label={badge.label} tone={badge.tone === 'accent' ? 'neutral' : badge.tone} /> : null}
-                  </PhotoTile>
+                  </AssetCover>
                   <View style={{ paddingTop: 8, gap: 1 }}>
                     <AppText variant="bodyStrong" numberOfLines={1}>
                       {a.name}

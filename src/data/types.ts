@@ -6,6 +6,13 @@ import type { ISODate, MonthKey } from '@/lib/dates';
 
 export type ID = string;
 
+/**
+ * A stored file or photo. With an account connected the file lives in Supabase storage at `path`
+ * (bucket `household-files`); in sample-data mode a small copy is kept on the device as `dataUrl`
+ * and is never synced.
+ */
+export type StoredFile = { path?: string; dataUrl?: string; mime?: string; size?: number };
+
 /* ========== Properties ========== */
 
 export type PropertyKind = 'home' | 'farm' | 'apartment' | 'restHouse' | 'other';
@@ -46,6 +53,8 @@ export type Staff = {
   contract?: { start: ISODate; end: ISODate; extensions: ContractExtension[] };
   /** Paid annual leave days per year. */
   leaveAllowanceDays?: number;
+  /** Profile photo (replaces the initials). */
+  photo?: StoredFile;
   /** Staff login, if one was created (Supabase auth user id). */
   userId?: string;
   username?: string;
@@ -126,6 +135,10 @@ export type StaffDocument = {
   fileName?: string;
   /** Path in the Supabase storage bucket `household-files`. */
   path?: string;
+  /** Sample-data mode only: the file itself, kept on the device. */
+  dataUrl?: string;
+  mime?: string;
+  size?: number;
 };
 
 /* ========== Expenses ========== */
@@ -224,6 +237,9 @@ export type VehicleInfo = {
   driverStaffId?: ID;
 };
 
+/** A photo of an asset. The first one in `Asset.photos` is the cover. */
+export type AssetPhoto = StoredFile & { id: ID; addedOn: ISODate };
+
 export type Asset = {
   id: ID;
   propertyId: ID;
@@ -245,6 +261,7 @@ export type Asset = {
   wishlist?: { link?: string; expectedPrice?: number };
   /** Years over which the estimated value falls to zero. */
   lifeYears?: number;
+  photos?: AssetPhoto[];
   hue: number;
 };
 

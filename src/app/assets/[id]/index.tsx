@@ -13,7 +13,7 @@ import { assetDates, estimatedValue, jobLevel, latestKm, oilChangeDue, totalCost
 import { useInsets } from '@/lib/insets';
 import { useTheme } from '@/theme/ThemeProvider';
 import { RADIUS } from '@/theme/tokens';
-import { assetIcon } from '@/components/assetIcons';
+import { addAssetPhotos, AssetHero, AssetPhotoManager } from '@/components/AssetPhotos';
 
 export default function AssetDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -74,12 +74,22 @@ export default function AssetDetail() {
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
         <View style={{ width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' }}>
-          <PhotoTile icon={assetIcon(asset)} hue={asset.hue} height={230 + insets.top} style={{ borderRadius: 0, paddingTop: insets.top }}>
-            <Row style={{ position: 'absolute', top: insets.top + 10, start: 16, end: 16, justifyContent: 'space-between' }}>
-              <RoundButton icon="chevronLeft" label={t('back')} variant="float" onPress={() => (router.canGoBack() ? router.back() : router.replace('/assets'))} />
-              {isAdmin ? <RoundButton icon="edit" label={t('editAsset')} variant="float" onPress={() => go(`/assets/${asset.id}/edit`)} /> : null}
-            </Row>
-          </PhotoTile>
+          <AssetHero
+            asset={asset}
+            height={250}
+            topInset={insets.top}
+            overlay={
+              <Row style={{ position: 'absolute', top: insets.top + 10, start: 16, end: 16, justifyContent: 'space-between' }}>
+                <RoundButton icon="chevronLeft" label={t('back')} variant="float" onPress={() => (router.canGoBack() ? router.back() : router.replace('/assets'))} />
+                {isAdmin ? (
+                  <Row gap={10}>
+                    <RoundButton icon="camera" label={t('addPhotos')} variant="float" onPress={() => addAssetPhotos(asset, false, t)} />
+                    <RoundButton icon="edit" label={t('editAsset')} variant="float" onPress={() => go(`/assets/${asset.id}/edit`)} />
+                  </Row>
+                ) : null}
+              </Row>
+            }
+          />
           <View style={{ marginTop: -22, backgroundColor: colors.bg, borderTopLeftRadius: RADIUS.sheet, borderTopRightRadius: RADIUS.sheet, paddingTop: 22 }}>
             <Pad style={{ alignItems: 'center', gap: 4 }}>
               <AppText variant="h2" align="center">
@@ -116,6 +126,7 @@ export default function AssetDetail() {
             </Pad>
 
             <Pad>
+              <AssetPhotoManager asset={asset} canEdit={isAdmin} />
               {dates.length > 0 ? (
                 <>
                   <SectionHeader title={t('keyDates')} />
@@ -245,7 +256,7 @@ export default function AssetDetail() {
                     </AppText>
                   ) : (
                     docs.map((d, i) => (
-                      <ListRow key={d.id} divider={i > 0} left={<IconTile icon={DOCUMENT_ICON[d.type]} />} title={d.name} subtitle={[t(`doc_${d.type}`), d.pages ? t('pagesCount', { n: d.pages }) : d.fileName, date(d.addedOn)].filter(Boolean).join(' · ')} right={d.expiry ? <Badge label={expiryText(i18n, daysBetween(today, d.expiry), d.expiry)} tone={toneForDays(daysBetween(today, d.expiry))} /> : undefined} />
+                      <ListRow key={d.id} divider={i > 0} onPress={() => go(`/documents/${d.id}`)} left={<IconTile icon={DOCUMENT_ICON[d.type]} />} title={d.name} subtitle={[t(`doc_${d.type}`), d.pages ? t('pagesCount', { n: d.pages }) : d.fileName, date(d.addedOn)].filter(Boolean).join(' · ')} right={d.expiry ? <Badge label={expiryText(i18n, daysBetween(today, d.expiry), d.expiry)} tone={toneForDays(daysBetween(today, d.expiry))} /> : undefined} />
                     ))
                   )}
 

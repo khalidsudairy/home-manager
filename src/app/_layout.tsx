@@ -42,6 +42,7 @@ const MODALS = [
   'assets/[id]/event',
   'assets/[id]/sticker',
   'documents/new',
+  'documents/[id]',
   'reports/new',
   'maintenance/index',
   'maintenance/new',

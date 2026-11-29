@@ -106,3 +106,8 @@ Numbers that line up in columns (amounts, dates) use tabular figures.
 ## Photos
 
 Real photos of rooms, appliances, cars and people are central to the look. Every record that can have a photo should show one; use a soft placeholder with an icon when there is none.
+
+- **Asset card:** the cover photo (first photo) fills the card; the badge sits on top as usual.
+- **Asset page:** full-width photos you can swipe, with a "1 / 3" counter bottom-right and a round camera button next to Edit. A Photos section shows 96×96 thumbnails (cover outlined in `ink`, "Make cover" under the others, a small round × to remove).
+- **People:** round profile photo; the colored initials circle when there is none.
+- **Document page:** details at the top, the photo (or a PDF tile) below, "Open file" as the main button.

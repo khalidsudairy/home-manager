@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,10 +18,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.homemanager.R
+import app.homemanager.data.model.StaffStatus
 import app.homemanager.logic.Alert
 import app.homemanager.logic.DateAlertKind
 import app.homemanager.logic.Dates
@@ -74,7 +77,7 @@ fun HomeScreen() {
     val today = rememberToday()
     val thisMonth = Dates.monthKeyOf(today)
 
-    val visible = data.staff.filter { it.status.name == "active" && staffInProperty(it, active) }
+    val visible = data.staff.filter { it.status == StaffStatus.active && staffInProperty(it, active) }
     val alerts = if (isAdmin) Payroll.buildAlerts(data.staffData, today) { staffInProperty(it, active) } else emptyList()
     val nameOf = { id: String -> data.staff.firstOrNull { it.id == id }?.name.orEmpty() }
 
@@ -240,7 +243,7 @@ fun HomeScreen() {
             ListRow(
                 title = stringResource(R.string.spendingThisMonth),
                 subtitle = fmt.month(thisMonth),
-                leading = { IconTile(Icons.Outlined.ReceiptLong) },
+                leading = { IconTile(Icons.AutoMirrored.Outlined.ReceiptLong) },
                 trailing = { AmountColumn(fmt.money(spent)) },
                 divider = isAdmin,
                 onClick = { nav.switchTab(Tab.expenses) },

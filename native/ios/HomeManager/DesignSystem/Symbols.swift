@@ -29,6 +29,11 @@ enum Symbols {
         case "pet", "paw": "pawprint"
         case "child", "baby": "figure.and.child.holdinghands"
         case "sparkles", "cleaning": "sparkles"
+        case "smile": "face.smiling"
+        case "repeat": "repeat"
+        case "hammer": "hammer"
+        case "droplet": "drop"
+        case "scan": "qrcode.viewfinder"
         default: "tag"
         }
     }

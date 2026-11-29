@@ -5,8 +5,12 @@ import { View } from 'react-native';
 import { DateField } from '@/components/DateField';
 import { KIND_ICON } from '@/components/PropertySwitcher';
 import { Sheet } from '@/components/Sheet';
+import { StaffAvatar } from '@/components/StoredImage';
 import { parseAmount } from '@/components/status';
-import { AppText, ChoiceChips, FieldError, FieldLabel, Note, PrimaryButton, TextField } from '@/components/ui';
+import { AppText, ChoiceChips, FieldError, FieldLabel, Note, PrimaryButton, Row, SecondaryButton, TextField, TextLink } from '@/components/ui';
+import type { PickedFile } from '@/lib/pickFiles';
+import { pickFiles } from '@/lib/pickFiles';
+import { deleteFile, saveFile } from '@/sync/files';
 import { propertyLabel } from '@/data/hooks';
 import { useStore, type StaffInput } from '@/data/store';
 import { STAFF_ROLES, type Staff, type StaffRole } from '@/data/types';
@@ -23,6 +27,7 @@ export function StaffForm({ existing }: { existing?: Staff }) {
   const activeProperty = useStore((s) => s.activeProperty);
   const addStaff = useStore((s) => s.addStaff);
   const updateStaff = useStore((s) => s.updateStaff);
+  const put = useStore((s) => s.put);
 
   const levels = existing ? sortedLevels(existing) : [];
   const hasRaises = levels.length > 1;
@@ -46,6 +51,10 @@ export function StaffForm({ existing }: { existing?: Staff }) {
   const [contractStart, setContractStart] = useState(existing?.contract?.start ?? '');
   const [contractEnd, setContractEnd] = useState(existing?.contract?.end ?? '');
   const [errors, setErrors] = useState<Errors>({});
+  const [photoPick, setPhotoPick] = useState<PickedFile>();
+  const [photoRemoved, setPhotoRemoved] = useState(false);
+  const [photoError, setPhotoError] = useState<string>();
+  const [saving, setSaving] = useState(false);
 
   const toggleProperty = (id: string) => {
     setPropertyIds((cur) => {
@@ -55,7 +64,7 @@ export function StaffForm({ existing }: { existing?: Staff }) {
     });
   };
 
-  const save = () => {
+  const save = async () => {
     const e: Errors = {};
     if (!name.trim()) e.name = t('required');
     if (!nationality.trim()) e.nationality = t('required');
@@ -83,20 +92,59 @@ export function StaffForm({ existing }: { existing?: Staff }) {
       passport: passportNumber.trim() && isValidISODate(passportExpiry) ? { number: passportNumber.trim(), expiry: passportExpiry } : undefined,
       contract: isValidISODate(contractStart) && isValidISODate(contractEnd) ? { start: contractStart, end: contractEnd } : undefined,
     };
-    if (existing) {
-      updateStaff(existing.id, input);
-      router.back();
-    } else {
-      const id = addStaff(input);
-      router.replace(`/staff/${id}`);
+    setSaving(true);
+    const id = existing ? existing.id : addStaff(input);
+    if (existing) updateStaff(existing.id, input);
+    // Profile photo: upload (or keep on the device in sample-data mode), then attach to the record.
+    if (photoPick || photoRemoved) {
+      const latest = useStore.getState().staff.find((s) => s.id === id);
+      if (latest) {
+        if (latest.photo) await deleteFile(latest.photo);
+        let photo = undefined;
+        if (photoPick) {
+          const res = await saveFile(photoPick, `staff/${id}`, `photo-${Date.now()}.jpg`);
+          if (!res.ok) {
+            setSaving(false);
+            setPhotoError(res.error === 'tooLarge' ? t('fileTooLarge') : t('uploadFailed', { message: res.message ?? '' }));
+            return;
+          }
+          photo = res.file;
+        }
+        put('staff', { ...latest, photo }, latest.name);
+      }
+    }
+    setSaving(false);
+    if (existing) router.back();
+    else router.replace(`/staff/${id}`);
+  };
+
+  const pickPhoto = async (camera: boolean) => {
+    const [f] = await pickFiles({ imagesOnly: true, camera });
+    if (f) {
+      setPhotoPick(f);
+      setPhotoRemoved(false);
+      setPhotoError(undefined);
     }
   };
+  const previewPhoto = photoPick ? { dataUrl: photoPick.dataUrl } : photoRemoved ? undefined : existing?.photo;
 
   const chosen = properties.filter((p) => propertyIds.includes(p.id));
 
   return (
-    <Sheet title={existing ? t('editStaffTitle') : t('newStaffTitle')} footer={<PrimaryButton label={t('save')} onPress={save} />}>
+    <Sheet title={existing ? t('editStaffTitle') : t('newStaffTitle')} footer={<PrimaryButton label={t('save')} onPress={save} disabled={saving} />}>
       <AppText variant="h3">{t('sectionBasics')}</AppText>
+      <Row gap={16}>
+        <StaffAvatar staff={{ name: name || '?', hue: existing?.hue ?? 0, photo: previewPhoto }} size={72} />
+        <View style={{ flex: 1, gap: 8 }}>
+          <FieldLabel label={t('profilePhoto')} hint={t('optional')} />
+          <Row gap={8} style={{ flexWrap: 'wrap' }}>
+            <SecondaryButton label={previewPhoto ? t('changePhoto') : t('addPhotos')} icon="upload" onPress={() => pickPhoto(false)} />
+            <SecondaryButton label={t('takePhoto')} icon="camera" onPress={() => pickPhoto(true)} />
+          </Row>
+          {previewPhoto ? <TextLink label={t('removePhoto')} onPress={() => { setPhotoPick(undefined); setPhotoRemoved(true); }} /> : null}
+        </View>
+      </Row>
+      <FieldError message={photoError} />
       <TextField nativeID="staff-name" label={t('fullName')} value={name} onChangeText={setName} autoCapitalize="words" error={errors.name} />
       <View>
         <FieldLabel label={t('role')} />

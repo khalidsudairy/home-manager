@@ -1,3 +1,4 @@
+import { StaffAvatar } from '@/components/StoredImage';
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
@@ -54,7 +55,7 @@ export default function StaffListScreen() {
     <ListRow
       key={s.id}
       divider={i > 0}
-      left={<Avatar name={s.name} hue={s.hue} size={52} />}
+      left={<StaffAvatar staff={s} size={52} />}
       title={s.name}
       subtitle={`${t(`role_${s.role}`)} · ${placesOf(s)}`}
       below={s.status === 'active' ? badgesFor(s) : null}

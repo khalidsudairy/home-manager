@@ -1,3 +1,4 @@
+import { StaffAvatar } from '@/components/StoredImage';
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
@@ -25,7 +26,7 @@ export default function StaffTasksScreen() {
         if (all.length === 0) return null;
         return (
           <View key={s.id}>
-            <ListRow left={<Avatar name={s.name} hue={s.hue} size={40} />} title={s.name} subtitle={todays.length ? t('tasksDone', { done, total: todays.length }) : t('noTasksToday')} />
+            <ListRow left={<StaffAvatar staff={s} size={40} />} title={s.name} subtitle={todays.length ? t('tasksDone', { done, total: todays.length }) : t('noTasksToday')} />
             <TaskList tasks={todays} />
             {all.filter((x) => !todays.includes(x)).map((x) => (
               <ListRow key={x.id} divider title={x.title} subtitle={t(`repeat_${x.repeat}`)} chevron onPress={() => router.push(`/staff/task?id=${x.id}`)} />

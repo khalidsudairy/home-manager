@@ -138,6 +138,7 @@ enum Seed {
         }
 
         addOtherFeatures(to: &data, today: today)
+        addMoreSamples(to: &data, today: today)
         return data
     }
 }

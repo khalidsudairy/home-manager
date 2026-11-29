@@ -5,17 +5,9 @@ import Foundation
 extension HouseholdStore {
     // MARK: Expenses
 
-    func approve(_ expense: Expense) {
-        var updated = expense
-        updated.status = .approved
-        save(updated)
-    }
+    func approve(_ expense: Expense) { setStatus(expense, .approved) }
 
-    func reject(_ expense: Expense) {
-        var updated = expense
-        updated.status = .rejected
-        save(updated)
-    }
+    func reject(_ expense: Expense) { setStatus(expense, .rejected) }
 
     /// Finds an existing store by name or alias (case-insensitive), so "panda supermarket"
     /// links to Panda instead of creating a duplicate.
@@ -83,9 +75,11 @@ extension HouseholdStore {
         save(ShoppingItem(id: IDs.new("shop"), propertyId: item.propertyId, name: item.name, addedByName: addedBy, done: false, inventoryItemId: item.id))
     }
 
-    /// Finishes a stock count: saves the counted quantities and a `StockCheck` record.
-    func finishStockCheck(propertyId: String, counts: [String: Double], byName: String, staffId: String?) {
+    /// Finishes a stock count: saves the counted quantities and a `StockCheck` record, and ticks off
+    /// the stock-check task it was opened from (inventory/count.tsx).
+    func finishStockCheck(propertyId: String, counts: [String: Double], byName: String, staffId: String?, taskId: String? = nil) {
         batch {
+            completeTaskIfNeeded(taskId: taskId, doneBy: byName)
             for item in data.inventory where item.propertyId == propertyId {
                 if let counted = counts[item.id], counted != item.quantity {
                     setQuantity(item, to: counted, addedBy: byName)
