@@ -5,7 +5,7 @@ import { ColorTile, CorrectedFrom, DeleteButton, KeyValue } from '@/components/m
 import { Sheet } from '@/components/Sheet';
 import { AppText, Badge, Divider, IconTile, PrimaryButton, Row, SecondaryButton } from '@/components/ui';
 import { useLabels, useRole } from '@/data/hooks';
-import { useStore } from '@/data/store';
+import { newId, useStore } from '@/data/store';
 import { useI18n } from '@/i18n';
 
 export default function ExpenseDetail() {
@@ -27,6 +27,10 @@ export default function ExpenseDetail() {
 
   const setStatus = (status: 'approved' | 'rejected') => {
     put('expenses', { ...expense, status }, `${store?.name ?? ''} · ${expense.amount}`);
+    // An approved purchase paid from a worker's cash comes out of their balance.
+    if (status === 'approved' && expense.method === 'staffCash' && expense.paidByStaffId && !cash.some((c) => c.expenseId === expense.id)) {
+      put('cash', { id: newId('cash'), staffId: expense.paidByStaffId, date: expense.date, amount: -expense.amount, kind: 'expense', expenseId: expense.id });
+    }
     router.back();
   };
   const del = () => {

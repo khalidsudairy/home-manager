@@ -34,9 +34,17 @@ async function doSync() {
         else rows.push({ household_id: householdId, collection: COLLECTIONS[key], id, data: item ?? { id }, deleted: true });
       }
     }
+    let rejected = 0;
     for (let i = 0; i < rows.length; i += 500) {
-      const { error } = await db.from('records').upsert(rows.slice(i, i + 500), { onConflict: 'household_id,collection,id' });
-      if (error) throw new Error(error.message);
+      const chunk = rows.slice(i, i + 500);
+      const { error } = await db.from('records').upsert(chunk, { onConflict: 'household_id,collection,id' });
+      if (error) {
+        // One row the server refuses (for example a permission rule) must not block the rest.
+        for (const row of chunk) {
+          const res = await db.from('records').upsert(row, { onConflict: 'household_id,collection,id' });
+          if (res.error) rejected += 1;
+        }
+      }
     }
     useStore.getState().clearDirty(dirty);
 
@@ -63,7 +71,12 @@ async function doSync() {
       if (page.length) since = page[page.length - 1].updated_at;
       if (page.length < PAGE) break;
     }
-    useStore.getState().setSync({ status: 'idle', lastPulledAt: since, lastSyncedAt: new Date().toISOString() });
+    useStore.getState().setSync({
+      status: rejected ? 'error' : 'idle',
+      message: rejected ? `${rejected} change(s) were refused by the server` : undefined,
+      lastPulledAt: since,
+      lastSyncedAt: new Date().toISOString(),
+    });
   } catch (e) {
     useStore.getState().setSync({ status: 'error', message: e instanceof Error ? e.message : String(e) });
   }

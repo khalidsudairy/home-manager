@@ -63,16 +63,16 @@ struct AssetDetailView: View {
                 Section(L.t("vehicleSection")) {
                     optionalRow(L.t("plate"), vehicle.plate)
                     optionalRow(L.t("vin"), vehicle.vin)
-                    if let date = vehicle.istimaraExpiry { datedRow(L.t("alert_istimara"), date, today: today) }
+                    if let date = vehicle.istimaraExpiry { datedRow(L.t("date_istimara"), date, today: today) }
                     optionalRow(L.t("insuranceCompany"), vehicle.insuranceCompany)
-                    if let date = vehicle.insuranceExpiry { datedRow(L.t("alert_insurance"), date, today: today) }
-                    if let date = vehicle.fahasExpiry { datedRow(L.t("alert_fahas"), date, today: today) }
+                    if let date = vehicle.insuranceExpiry { datedRow(L.t("date_insurance"), date, today: today) }
+                    if let date = vehicle.fahasExpiry { datedRow(L.t("date_fahas"), date, today: today) }
                     if let latest = vehicle.mileage.max(by: { $0.date < $1.date }) {
-                        LabeledContent(L.t("mileage"), value: "\(Fmt.number(latest.km)) \(L.t("km")) · \(Fmt.date(latest.date))")
+                        LabeledContent(L.t("mileage"), value: "\(L.t("kmValue", "n", Fmt.number(latest.km))) · \(Fmt.date(latest.date))")
                     }
-                    if let due = Reminders.oilChangeDue(vehicle) { datedRow(L.t("alert_oilChange"), due, today: today) }
+                    if let due = Reminders.oilChangeDue(vehicle) { datedRow(L.t("date_oil"), due, today: today) }
                     if let km = Reminders.oilChangeKm(vehicle) {
-                        LabeledContent(L.t("oilDueAtKm"), value: "\(Fmt.number(km.dueAt)) \(L.t("km"))")
+                        LabeledContent(L.t("oilDueAtKm"), value: L.t("kmValue", "n", Fmt.number(km.dueAt)))
                     }
                     if let driver = store.staff(vehicle.driverStaffId) {
                         LabeledContent(L.t("driver"), value: driver.name)
@@ -185,7 +185,7 @@ private struct MileageSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                AmountFieldPlain(title: L.t("mileage"), unit: L.t("km"), text: $km)
+                AmountFieldPlain(title: L.t("mileage"), unit: L.t("kmUnit"), text: $km)
                 ISODatePicker(title: L.t("date"), value: $date)
                 Toggle(L.t("oilDone"), isOn: $oilChange)
             }

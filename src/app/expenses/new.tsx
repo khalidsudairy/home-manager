@@ -101,7 +101,7 @@ export default function ExpenseForm() {
     }
     setSaving(true);
     const fixed = note.trim() && note.trim() !== existing?.note ? await autocorrect(note.trim()) : { text: note.trim() };
-    const staffPayer = paidBy !== 'me' ? staff.find((s) => s.id === paidBy) : undefined;
+    const staffPayer = paidBy !== 'me' ? staff.find((s) => s.id === paidBy) : isStaff ? me : undefined;
     const expense: Expense = {
       ...(existing ?? {}),
       id: existing?.id ?? newId('exp'),
@@ -124,7 +124,9 @@ export default function ExpenseForm() {
     put('expenses', expense, `${labels.store(storeId)?.name ?? labels.category(categoryId)} · ${value}`);
     // Spending from a staff member's cash comes out of their balance.
     const linked = cash.find((c) => c.expenseId === expense.id);
-    if (method === 'staffCash' && staffPayer) {
+    if (isStaff) {
+      // Staff purchases come out of their cash when an Admin approves them.
+    } else if (method === 'staffCash' && staffPayer && expense.status === 'approved') {
       put('cash', { id: linked?.id ?? newId('cash'), staffId: staffPayer.id, date: day, amount: -value, kind: 'expense', expenseId: expense.id });
     } else if (linked) {
       remove('cash', linked.id);

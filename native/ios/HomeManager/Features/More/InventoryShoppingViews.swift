@@ -29,14 +29,12 @@ struct InventoryView: View {
                             }
                     }
                     Button { stockCheckProperty = StockCheckTarget(propertyId: property.id) } label: {
-                        Label(L.t("stockCheck"), systemImage: "checklist")
+                        Label(L.t("countStock"), systemImage: "checklist")
                     }
                 } header: {
                     Text(PropertyName.of(property))
                 } footer: {
-                    if let check = store.latestStockCheck(propertyId: property.id), let at = Fmt.timestamp(check.at) {
-                        Text(L.t("stockCheckedAgo", ["time": Fmt.relative(at), "name": check.byName]))
-                    }
+                    Text(StockCheckText.line(store.latestStockCheck(propertyId: property.id)).text)
                 }
             }
         }
@@ -103,24 +101,30 @@ struct StockCheckView: View {
     var body: some View {
         let items = store.data.inventory.filter { $0.propertyId == propertyId }.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
         NavigationStack {
-            List(items) { item in
-                Stepper(value: Binding(
-                    get: { counts[item.id] ?? item.quantity },
-                    set: { counts[item.id] = max($0, 0) }
-                ), in: 0...9999) {
-                    HStack {
-                        Text(item.name)
-                        Spacer()
-                        Text("\(Fmt.number(counts[item.id] ?? item.quantity))\(item.unit.map { " \($0)" } ?? "")")
-                            .font(.body.monospacedDigit())
-                            .foregroundStyle((counts[item.id] ?? item.quantity) <= item.lowAt ? Palette.warning : Palette.ink)
+            List {
+                Section {
+                    ForEach(items) { item in
+                        Stepper(value: Binding(
+                            get: { counts[item.id] ?? item.quantity },
+                            set: { counts[item.id] = max($0, 0) }
+                        ), in: 0...9999) {
+                            HStack {
+                                Text(item.name)
+                                Spacer()
+                                Text("\(Fmt.number(counts[item.id] ?? item.quantity))\(item.unit.map { " \($0)" } ?? "")")
+                                    .font(.body.monospacedDigit())
+                                    .foregroundStyle((counts[item.id] ?? item.quantity) <= item.lowAt ? Palette.warning : Palette.ink)
+                            }
+                        }
                     }
+                } footer: {
+                    Text(L.t("countHint"))
                 }
             }
-            .navigationTitle(L.t("stockCheck"))
+            .navigationTitle(L.t("countTitle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                SheetToolbar(confirmTitle: L.t("done"), onCancel: { dismiss() }) {
+                SheetToolbar(confirmTitle: L.t("finishCount"), onCancel: { dismiss() }) {
                     store.finishStockCheck(propertyId: propertyId, counts: counts, byName: auth.displayName, staffId: auth.session?.staffId)
                     dismiss()
                 }
@@ -200,9 +204,8 @@ struct ShoppingListView: View {
                         .accessibilityLabel(L.t("addStockItem"))
                 }
             } footer: {
-                if let check = store.latestStockCheck(propertyId: singleProperty), let at = Fmt.timestamp(check.at) {
-                    Text(L.t("stockCheckedAgo", ["time": Fmt.relative(at), "name": check.byName]))
-                }
+                let line = StockCheckText.line(store.latestStockCheck(propertyId: store.effectivePropertyFilter == Preferences.allProperties ? nil : store.effectivePropertyFilter))
+                Text(line.text).foregroundStyle(line.stale ? Palette.warning : Palette.muted)
             }
             Section(L.plural("itemsToBuy", open.count)) {
                 ForEach(open) { item in row(item) }

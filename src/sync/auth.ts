@@ -39,7 +39,7 @@ export async function loadMembership(isNewHousehold = false): Promise<Result> {
   if (!user) return { ok: false, error: 'Not signed in' };
   const { data: member, error } = await db
     .from('household_members')
-    .select('household_id, role, staff_id, display_name')
+    .select('household_id, role, staff_id, display_name, property_ids')
     .eq('user_id', user.id)
     .maybeSingle();
   if (error) return fail(error);
@@ -55,6 +55,18 @@ export async function loadMembership(isNewHousehold = false): Promise<Result> {
     name: member.display_name || (user.user_metadata?.name as string | undefined),
     householdName: household?.name ?? '',
   });
+  if (member.role === 'staff' && member.staff_id) {
+    // Staff can't read staff records (they hold salaries), so build a minimal one from the membership.
+    const props: string[] = member.property_ids ?? [];
+    store.applyRemote([
+      {
+        key: 'staff',
+        id: member.staff_id,
+        deleted: false,
+        data: { id: member.staff_id, name: member.display_name || user.email || '', role: 'other', nationality: '', startDate: '', status: 'active', propertyIds: props, mainPropertyId: props[0] ?? '', salaryLevels: [], hue: 0 },
+      },
+    ]);
+  }
   const { data: settings } = await db.from('user_settings').select('accent, mode, lang').eq('user_id', user.id).maybeSingle();
   if (settings) {
     store.setAccent(settings.accent as AccentKey);

@@ -180,11 +180,15 @@ create policy "staff add records" on public.records
     and created_by = auth.uid()
     and staff_can_write(household_id, collection, data)
   );
-create policy "staff update own records" on public.records
+-- Staff may change their own records, and shared stock and shopping items at their properties
+-- (counting stock and ticking items off a list someone else added).
+create policy "staff update records" on public.records
   for update using (
-    not is_admin(household_id) and is_member(household_id) and created_by = auth.uid()
+    not is_admin(household_id) and is_member(household_id)
+    and (created_by = auth.uid() or collection in ('inventory_items', 'shopping_items'))
+    and staff_can_read(household_id, collection, data, created_by)
   ) with check (
-    created_by = auth.uid() and staff_can_write(household_id, collection, data)
+    staff_can_write(household_id, collection, data)
   );
 
 -- Nobody hard-deletes records from the app; deletes are `deleted = true` so other devices sync them.

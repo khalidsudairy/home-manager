@@ -171,7 +171,7 @@ private struct AttentionSection: View {
             let title = job?.title ?? asset?.name ?? ""
             guard !title.isEmpty else { return nil }
             let route: AppRoute = job.map { AppRoute.job($0.id) } ?? .asset(asset?.id ?? "")
-            let line = job != nil ? (asset?.name ?? L.t("alertMaintenance")) : L.t("alert_\(alert.kind.rawValue)")
+            let line = job != nil ? (asset?.name ?? L.t("alertMaintenance")) : AssetAlertText.label(alert.kind)
             return AttentionItem(id: alert.id, title: title, line: line,
                                  badge: ExpiryText.text(days: alert.days, date: alert.date, kind: alert.kind == .maintenance ? .contract : .document),
                                  tone: Tone(days: alert.days), symbol: Symbols.assetAlert(alert.kind), hue: asset?.hue ?? 6, route: route)
@@ -293,7 +293,7 @@ private struct StaffHomeSection: View {
             }
             LineDivider()
             Button { selection = .more } label: {
-                InfoRow(title: L.t("segStock"), subtitle: L.plural("itemsLow", low)) {
+                InfoRow(title: L.t("segStock"), subtitle: L.plural("alertLowStock", low)) {
                     IconTile(systemImage: "shippingbox", tone: low > 0 ? .warning : .neutral)
                 }
             }

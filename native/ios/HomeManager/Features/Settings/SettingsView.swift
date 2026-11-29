@@ -73,7 +73,7 @@ struct SettingsView: View {
                 Section(L.t("account")) {
                     LabeledContent(L.t("syncStatus"), value: syncStatusText)
                     if store.pendingCount > 0 {
-                        LabeledContent(L.t("syncPending"), value: "\(store.pendingCount)")
+                        Text(L.plural("pendingChanges", store.pendingCount))
                     }
                     Button {
                         Task { await sync.syncNow() }

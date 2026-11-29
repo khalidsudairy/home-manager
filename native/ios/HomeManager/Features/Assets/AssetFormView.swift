@@ -72,11 +72,11 @@ struct AssetFormView: View {
                     Section(L.t("vehicleSection")) {
                         TextField(L.t("plate"), text: $plate).textInputAutocapitalization(.characters)
                         TextField(L.t("vin"), text: $vin).textInputAutocapitalization(.characters)
-                        OptionalDatePicker(title: L.t("alert_istimara"), value: $istimara)
+                        OptionalDatePicker(title: L.t("istimaraExpiry"), value: $istimara)
                         TextField(L.t("insuranceCompany"), text: $insuranceCompany)
-                        OptionalDatePicker(title: L.t("alert_insurance"), value: $insuranceExpiry)
-                        OptionalDatePicker(title: L.t("alert_fahas"), value: $fahas)
-                        AmountFieldPlain(title: L.t("oilEveryKm"), unit: L.t("km"), text: $oilEveryKm)
+                        OptionalDatePicker(title: L.t("insuranceExpiry"), value: $insuranceExpiry)
+                        OptionalDatePicker(title: L.t("fahasExpiry"), value: $fahas)
+                        AmountFieldPlain(title: L.t("oilEveryKm"), unit: L.t("kmUnit"), text: $oilEveryKm)
                         Stepper(value: $oilEveryMonths, in: 1...24) {
                             LabeledContent(L.t("oilEveryMonths"), value: L.plural("months", oilEveryMonths))
                         }

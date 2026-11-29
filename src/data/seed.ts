@@ -332,7 +332,7 @@ export function buildSeed(now: Date = new Date()): AllData {
     { id: 'cash-c1', staffId: 'staff-cook', date: ago(0, 1) > today ? today : ago(0, 1), amount: 500, kind: 'topup' },
   ];
   for (const e of expenses) {
-    if (e.method === 'staffCash' && e.paidByStaffId && e.date >= ago(1, 1)) {
+    if (e.method === 'staffCash' && e.paidByStaffId && e.status === 'approved' && e.date >= ago(1, 1)) {
       cash.push({ id: `cash-${e.id}`, staffId: e.paidByStaffId, date: e.date, amount: -e.amount, kind: 'expense', expenseId: e.id });
     }
   }

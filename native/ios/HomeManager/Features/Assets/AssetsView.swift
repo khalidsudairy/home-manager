@@ -132,7 +132,7 @@ struct AssetRow: View {
                         StatusBadge(text: L.t("astatus_\(asset.status.rawValue)"), tone: asset.status == .needsRepair || asset.status == .broken ? .danger : .neutral)
                     }
                     if let alert {
-                        StatusBadge(text: "\(L.t("alert_\(alert.kind.rawValue)")) · \(ExpiryText.text(days: alert.days, date: alert.date))", tone: Tone(days: alert.days))
+                        StatusBadge(text: "\(AssetAlertText.label(alert.kind)) · \(ExpiryText.text(days: alert.days, date: alert.date))", tone: Tone(days: alert.days))
                     }
                 }
             }
