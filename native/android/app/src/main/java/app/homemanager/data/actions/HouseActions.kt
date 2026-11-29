@@ -117,11 +117,11 @@ class HouseActions(
 
     // ---------- Problem reports and maintenance ----------
 
-    fun sendReport(propertyId: Id, assetId: Id?, description: String, original: String?, byName: String, staffId: Id?, photo: StoredFile?) =
+    fun sendReport(propertyId: Id, assetId: Id?, description: String, original: String?, byName: String, staffId: Id?, photo: StoredFile?, id: Id = Ids.newId("rep")) =
         store.upsert(
             Collections.reports,
             ProblemReport(
-                id = Ids.newId("rep"),
+                id = id,
                 propertyId = propertyId,
                 assetId = assetId,
                 description = description,

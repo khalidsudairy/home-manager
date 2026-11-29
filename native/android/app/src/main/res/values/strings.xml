@@ -486,6 +486,7 @@
     <string name="perMonth">a month</string>
     <string name="perMonthTotal">%1$s a month in total</string>
     <string name="phone">Phone</string>
+    <string name="photo">Photo</string>
     <string name="photoReadNote">Reading receipts that have no QR code uses the AI service. It turns on once the server and the API key are connected.</string>
     <string name="photos">Photos</string>
     <string name="pickAtLeastOne">Pick at least one property</string>

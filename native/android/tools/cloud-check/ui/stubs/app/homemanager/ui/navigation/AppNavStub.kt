@@ -11,10 +11,12 @@ import app.homemanager.data.settings.LocalSession
 enum class Tab { home, staff, shopping, expenses, assets, more }
 
 class AppNav {
+    val controller = androidx.navigation.NavHostController()
     var pendingStaffId by mutableStateOf<String?>(null)
     var hideNavigation by mutableStateOf(false)
     fun go(route: Any) {}
     fun back() {}
+    fun replace(route: Any) {}
     fun switchTab(tab: Tab) {}
     fun openStaff(staffId: String) {}
 }

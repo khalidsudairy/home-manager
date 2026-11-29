@@ -23,6 +23,12 @@ class AppNav(val controller: NavHostController) {
         controller.popBackStack()
     }
 
+    /** Opens [route] in place of the current screen (the web's router.replace). */
+    fun replace(route: Any) {
+        controller.popBackStack()
+        controller.navigate(route)
+    }
+
     fun switchTab(tab: Tab) {
         val graph: Any = when (tab) {
             Tab.home -> HomeGraph

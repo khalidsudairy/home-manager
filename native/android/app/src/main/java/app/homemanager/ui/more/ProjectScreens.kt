@@ -28,7 +28,7 @@ import app.homemanager.ui.format.projectKindLabel
 import app.homemanager.ui.format.projectStatusLabel
 import app.homemanager.ui.format.propertyName
 import app.homemanager.ui.format.propertyNameById
-import app.homemanager.ui.navigation.ExpenseFormRoute
+import app.homemanager.ui.navigation.ExpenseDetailRoute
 import app.homemanager.ui.navigation.LocalAppNav
 import app.homemanager.ui.navigation.ProjectDetailRoute
 import app.homemanager.ui.navigation.ProjectFormRoute
@@ -148,7 +148,7 @@ fun ProjectDetailScreen(projectId: String) {
         if (expenses.isNotEmpty()) {
             item { SectionHeader(stringResource(R.string.linkedExpenses)) }
             items(expenses.size, key = { expenses[it].id }) { i ->
-                ExpenseRow(expenses[i], data.stores, data.categories, i > 0) { nav.go(ExpenseFormRoute(expenses[i].id)) }
+                ExpenseRow(expenses[i], data.stores, data.categories, i > 0) { nav.go(ExpenseDetailRoute(expenses[i].id)) }
             }
         }
     }

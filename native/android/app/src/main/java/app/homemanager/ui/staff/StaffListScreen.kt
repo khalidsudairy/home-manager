@@ -105,7 +105,7 @@ private fun StaffRow(s: Staff, divider: Boolean, alerts: List<Alert>, selected: 
     ListRow(
         title = s.name,
         subtitle = "${stringResource(roleLabel(s.role))} · $places",
-        leading = { Avatar(s.name, s.hue, size = 52.dp) },
+        leading = { StaffAvatar(s, 52.dp) },
         trailing = { AmountColumn(fmt.money(Payroll.salaryForMonth(s, thisMonth)), stringResource(R.string.perMonth)) },
         below = if (alerts.isEmpty()) null else {
             {

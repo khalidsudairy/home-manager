@@ -1,6 +1,7 @@
 // Type-checks the Compose UI against Compose Multiplatform desktop artifacts (same Material 3 API,
-// all on Maven Central). Not checked here: ui/navigation/AppNav, AppShell, AppNavHost (Navigation
-// Compose needs Google Maven) and the Android-only files outside ui/ (platform/, MainActivity…).
+// all on Maven Central). AppNavHost is checked against small Navigation stubs; AppNav and AppShell
+// are replaced by stubs (AppShell's scaffold code is checked as generated AppShellCheck.kt). Not
+// checked here: the Android-only files outside ui/ (platform/, MainActivity…).
 plugins {
     kotlin("jvm")
     kotlin("plugin.serialization")
@@ -20,7 +21,7 @@ kotlin {
 }
 sourceSets {
     main {
-        kotlin.exclude("**/navigation/AppNav.kt", "**/navigation/AppShell.kt", "**/navigation/AppNavHost.kt")
+        kotlin.exclude("**/navigation/AppNav.kt", "**/navigation/AppShell.kt")
         kotlin.setSrcDirs(listOf("data", "logic", "sync", "ui").map { app.resolve(it) } + listOf(file("stubs"), layout.buildDirectory.dir("generated").get().asFile))
     }
 }

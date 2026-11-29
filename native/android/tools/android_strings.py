@@ -14,11 +14,6 @@ EXTRA = {
         "The file is saved on this phone. With a connected account it is also uploaded to your household's private storage.",
         "يُحفظ الملف على هذا الجوال، ومع الحساب المتصل يُرفع أيضًا إلى مساحة منزلك الخاصة.",
     ),
-    "uploadFailed": (
-        "Saved. The file couldn't be uploaded yet, so it stays on this phone for now.",
-        "تم الحفظ. تعذّر رفع الملف الآن، فبقي على هذا الجوال مؤقتًا.",
-    ),
-    "openFile": ("Open file", "فتح الملف"),
     "previousYear": ("Previous year", "السنة السابقة"),
     "nextYear": ("Next year", "السنة التالية"),
     "pickMonth": ("Pick a month", "اختر شهرًا"),

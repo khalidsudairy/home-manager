@@ -24,7 +24,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable object MoreGraph
 @Serializable object MoreRoute
-@Serializable object MaintenanceRoute
+@Serializable data class MaintenanceRoute(val tab: String? = null)
 @Serializable data class JobFormRoute(val jobId: String? = null, val assetId: String? = null)
 @Serializable object ProvidersRoute
 @Serializable data class ProviderDetailRoute(val providerId: String)

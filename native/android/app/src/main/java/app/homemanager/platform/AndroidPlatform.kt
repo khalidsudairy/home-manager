@@ -55,6 +55,9 @@ class AndroidPlatform(private val context: Context, private val media: MediaFile
 
     override fun setLanguage(lang: Lang) = AppLanguage.set(lang)
 
+    override fun stringIn(lang: Lang, id: Int, vararg args: Any): String =
+        ReminderWorker.localized(context, lang).getString(id, *args)
+
     override val supportsDynamicColor: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     override fun dynamicColorScheme(dark: Boolean): ColorScheme? =

@@ -7,6 +7,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -82,7 +83,6 @@ fun ProviderDetailScreen(providerId: String) {
     val lines = listOfNotNull(
         p.company?.let { stringResource(R.string.company) to it },
         p.phone?.let { stringResource(R.string.phone) to it },
-        stars(p.rating)?.let { stringResource(R.string.rating) to it },
         p.notes?.let { stringResource(R.string.notes) to it },
     )
     ListScreen(
@@ -100,10 +100,30 @@ fun ProviderDetailScreen(providerId: String) {
                 modifier = Modifier.padding(vertical = Space.md),
             )
         }
-        items(lines.size) { i -> DetailLine(lines[i].first, lines[i].second, i > 0) }
+        p.rating?.takeIf { it > 0 }?.let { r ->
+            item {
+                Row(Modifier.fillMaxWidth().padding(vertical = Space.sm), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(stringResource(R.string.rating), color = HomeTheme.colors.muted, modifier = Modifier.weight(1f))
+                    Stars(r.toInt())
+                }
+            }
+        }
+        items(lines.size) { i -> DetailLine(lines[i].first, lines[i].second, true) }
         val phone = p.phone
         if (phone != null) {
             item { GradientButton("${stringResource(R.string.callLabel)} · $phone", onClick = { env.platform.dial(phone) }, icon = Icons.Outlined.Call, modifier = Modifier.fillMaxWidth().padding(top = Space.md)) }
+            item {
+                var copied by remember { mutableStateOf(false) }
+                SecondaryButton(
+                    if (copied) stringResource(R.string.copied) else "${stringResource(R.string.copyNumber)} · $phone",
+                    onClick = {
+                        env.platform.copyText(phone)
+                        copied = true
+                    },
+                    icon = Icons.Outlined.ContentCopy,
+                    modifier = Modifier.fillMaxWidth().padding(top = Space.sm),
+                )
+            }
         }
         item { SectionHeader(stringResource(R.string.jobsCount)) }
         if (jobs.isEmpty()) item { Text(stringResource(R.string.noJobs), color = HomeTheme.colors.muted) }
@@ -165,7 +185,8 @@ fun ProviderFormScreen(providerId: String?) {
                 TextInput(stringResource(R.string.company), company, { company = it }, hint = stringResource(R.string.optional), capitalization = KeyboardCapitalization.Words)
                 ChoiceChips(stringResource(R.string.trade), ProviderTrade.entries.map { Choice(it, stringResource(tradeLabel(it))) }, trade) { trade = it }
                 TextInput(stringResource(R.string.phone), phone, { phone = it }, keyboardType = KeyboardType.Phone)
-                ChoiceChips(stringResource(R.string.rating), (0..5).map { Choice(it, if (it == 0) stringResource(R.string.none) else "★ $it") }, rating) { rating = it }
+                Text(stringResource(R.string.rating), style = MaterialTheme.typography.labelLarge, color = HomeTheme.colors.muted)
+                Stars(rating, onChange = { rating = it }, size = 28.dp)
                 TextInput(stringResource(R.string.notes), notes, { notes = it }, singleLine = false)
                 GradientButton(stringResource(R.string.saveProvider), onClick = ::save, modifier = Modifier.fillMaxWidth())
             }

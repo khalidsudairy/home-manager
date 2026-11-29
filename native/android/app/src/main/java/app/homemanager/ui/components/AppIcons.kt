@@ -5,6 +5,7 @@ import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Agriculture
 import androidx.compose.material.icons.outlined.Apartment
+import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Build
@@ -59,6 +60,9 @@ fun namedIcon(name: String?): ImageVector = when (name) {
     "hammer" -> Icons.Outlined.Handyman
     "store" -> Icons.Outlined.Store
     "receipt" -> Icons.AutoMirrored.Outlined.ReceiptLong
+    "tv" -> Icons.Outlined.Tv
+    "gift" -> Icons.Outlined.CardGiftcard
+    "users" -> Icons.Outlined.Groups
     else -> Icons.Outlined.Sell
 }
 

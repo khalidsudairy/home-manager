@@ -13,7 +13,9 @@ import app.homemanager.data.model.Asset
 import app.homemanager.data.model.AssetStatus
 import app.homemanager.data.model.AssetType
 import app.homemanager.data.model.StaffStatus
+import app.homemanager.data.model.SmartInfo
 import app.homemanager.data.model.VehicleInfo
+import app.homemanager.data.model.WishlistInfo
 import app.homemanager.data.settings.AppSettings
 import app.homemanager.logic.Amounts
 import app.homemanager.logic.Ids
@@ -64,6 +66,11 @@ fun AssetFormScreen(assetId: String?) {
     var oilKm by rememberSaveable { mutableStateOf(num(v?.oilEveryKm)) }
     var oilMonths by rememberSaveable { mutableStateOf(v?.oilEveryMonths?.toString().orEmpty()) }
     var driver by rememberSaveable { mutableStateOf(v?.driverStaffId.orEmpty()) }
+    var lifeYears by rememberSaveable { mutableStateOf(num(existing?.lifeYears)) }
+    var smartApp by rememberSaveable { mutableStateOf(existing?.smart?.app.orEmpty()) }
+    var smartHub by rememberSaveable { mutableStateOf(existing?.smart?.hub.orEmpty()) }
+    var expected by rememberSaveable { mutableStateOf(num(existing?.wishlist?.expectedPrice)) }
+    var link by rememberSaveable { mutableStateOf(existing?.wishlist?.link.orEmpty()) }
     var error by remember { mutableStateOf<String?>(null) }
     val required = stringResource(R.string.required)
 
@@ -104,6 +111,9 @@ fun AssetFormScreen(assetId: String?) {
             specs = opt(specs),
             notes = opt(notes),
             vehicle = vehicle,
+            lifeYears = Amounts.parsePositive(lifeYears),
+            smart = if (type == AssetType.smartDevice) SmartInfo(opt(smartApp), opt(smartHub)) else null,
+            wishlist = if (status == AssetStatus.wishlist) WishlistInfo(opt(link), Amounts.parsePositive(expected)) else null,
         )
         env.houseActions.saveAsset(asset, Amounts.parsePositive(price))
         nav.back()
@@ -122,12 +132,17 @@ fun AssetFormScreen(assetId: String?) {
                     ChoiceChips(stringResource(R.string.property), data.properties.map { Choice(it.id, propertyName(it)) }, propertyId) { propertyId = it }
                 }
                 ChoiceChips(stringResource(R.string.status), AssetStatus.entries.map { Choice(it, stringResource(assetStatusLabel(it))) }, status) { status = it }
+                if (status == AssetStatus.wishlist) {
+                    AmountInput(stringResource(R.string.expectedPrice), expected, { expected = it }, hint = stringResource(R.string.optional))
+                    TextInput(stringResource(R.string.productLink), link, { link = it }, hint = stringResource(R.string.optional), keyboardType = KeyboardType.Uri, capitalization = KeyboardCapitalization.None)
+                }
                 TextInput(stringResource(R.string.location), location, { location = it })
                 TextInput(stringResource(R.string.brand), brand, { brand = it }, capitalization = KeyboardCapitalization.Words)
                 TextInput(stringResource(R.string.model), model, { model = it })
                 TextInput(stringResource(R.string.serial), serial, { serial = it }, capitalization = KeyboardCapitalization.Characters)
                 DateInput(stringResource(R.string.purchaseDate), purchaseDate, { purchaseDate = it }, optional = true)
                 AmountInput(stringResource(R.string.purchasePrice), price, { price = it }, hint = stringResource(R.string.optional))
+                TextInput(stringResource(R.string.lifeYears), lifeYears, { lifeYears = it }, hint = stringResource(R.string.optional), keyboardType = KeyboardType.Number)
                 DateInput(stringResource(R.string.warrantyEnd), warrantyEnd, { warrantyEnd = it }, optional = true)
                 TextInput(stringResource(R.string.specs), specs, { specs = it })
                 if (type == AssetType.vehicle) {
@@ -147,6 +162,10 @@ fun AssetFormScreen(assetId: String?) {
                         driver,
                         { driver = it },
                     )
+                }
+                if (type == AssetType.smartDevice) {
+                    TextInput(stringResource(R.string.smartApp), smartApp, { smartApp = it }, hint = stringResource(R.string.optional))
+                    TextInput(stringResource(R.string.smartHub), smartHub, { smartHub = it }, hint = stringResource(R.string.optional))
                 }
                 TextInput(stringResource(R.string.notes), notes, { notes = it }, singleLine = false)
                 GradientButton(stringResource(R.string.saveAsset), onClick = ::save, modifier = Modifier.fillMaxWidth().padding(top = Space.sm))

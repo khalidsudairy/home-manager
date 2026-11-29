@@ -10,65 +10,93 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.homemanager.R
+import app.homemanager.data.model.StaffRole
+import app.homemanager.data.model.StaffStatus
 import app.homemanager.data.settings.Lang
 import app.homemanager.data.settings.SessionKind
 import app.homemanager.data.store.DataSource
 import app.homemanager.sync.SyncStatus
 import app.homemanager.ui.LocalAppEnv
+import app.homemanager.ui.common.actingStaff
 import app.homemanager.ui.common.householdName
 import app.homemanager.ui.components.*
 import app.homemanager.ui.format.LocalFmt
 import app.homemanager.ui.format.accentLabel
+import app.homemanager.ui.format.kindLabel
+import app.homemanager.ui.format.roleLabel
 import app.homemanager.ui.format.modeLabel
 import app.homemanager.ui.format.plural
 import app.homemanager.ui.format.propertyName
 import app.homemanager.ui.navigation.*
 import app.homemanager.ui.rememberSettings
 import app.homemanager.ui.rememberStoreState
+import app.homemanager.ui.settings.AddPropertySheet
 import app.homemanager.ui.theme.HomeTheme
 import app.homemanager.ui.theme.Space
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 
-/** Other features, then account, appearance, language, sync, sample data and sign out. */
+/** More (web (tabs)/more.tsx): manage, properties, account and settings, sample data, sign out. */
 @Composable
 fun MoreScreen() {
     val env = LocalAppEnv.current
     val nav = LocalAppNav.current
-    val fmt = LocalFmt.current
     val settings = rememberSettings()
     val state = rememberStoreState()
     val session = settings.session
     val isAdmin = session?.isAdmin != false
+    val me = actingStaff()
+    val local = state.source == DataSource.sample
     val scope = rememberCoroutineScope()
     var confirmReset by remember { mutableStateOf(false) }
+    var addProperty by remember { mutableStateOf(false) }
+    val displayName = if (isAdmin) session?.displayName?.ifBlank { null } ?: session?.email?.ifBlank { null } ?: stringResource(R.string.you) else me?.name.orEmpty()
 
     ListScreen(title = stringResource(R.string.tabMore)) {
         item {
-            OutlineCard {
+            OutlineCard(Modifier.padding(top = Space.sm)) {
                 ListRow(
-                    title = session?.email?.ifBlank { null } ?: householdName(),
+                    title = displayName,
                     subtitle = "${stringResource(R.string.household)}: ${householdName()}",
-                    leading = { Avatar(session?.displayName?.ifBlank { null } ?: session?.email ?: "Me", 5, size = 52.dp) },
-                    trailing = { StatusBadge(stringResource(if (isAdmin) R.string.admin else R.string.staffBadge), Tone.accent) },
+                    leading = { if (me != null && !isAdmin) StaffAvatar(me, 52.dp) else Avatar(displayName.ifBlank { "Me" }, 5, size = 52.dp) },
+                    trailing = { StatusBadge(if (isAdmin) stringResource(R.string.admin) else stringResource(roleLabel(me?.role ?: StaffRole.other)), Tone.accent) },
                 )
             }
         }
 
-        item { SectionHeader(stringResource(R.string.sectionManage)) }
-        val features = buildList {
-            if (isAdmin) add(Triple(Icons.Outlined.Build, R.string.maintenance, MaintenanceRoute as Any))
-            if (isAdmin) add(Triple(Icons.Outlined.Engineering, R.string.providers, ProvidersRoute as Any))
-            if (isAdmin) add(Triple(Icons.Outlined.Architecture, R.string.projects, ProjectsRoute as Any))
-            if (isAdmin) add(Triple(Icons.Outlined.ShoppingCart, R.string.shoppingAndStock, ShoppingRoute as Any))
-            if (isAdmin) add(Triple(Icons.Outlined.Store, R.string.segStores, StoresRoute as Any))
-        }
-        items(features.size) { i ->
-            val (icon, label, route) = features[i]
-            ListRow(title = stringResource(label), leading = { IconTile(icon) }, chevron = true, divider = i > 0, onClick = { nav.go(route) })
+        if (isAdmin) {
+            item { SectionHeader(stringResource(R.string.sectionManage)) }
+            val features = listOf(
+                Triple(Icons.Outlined.Build, R.string.maintenance, MaintenanceRoute() as Any),
+                Triple(Icons.Outlined.Phone, R.string.providers, ProvidersRoute as Any),
+                Triple(Icons.Outlined.Handyman, R.string.projects, ProjectsRoute as Any),
+                Triple(Icons.Outlined.ShoppingCart, R.string.shoppingAndStock, ShoppingRoute as Any),
+                Triple(Icons.Outlined.CalendarMonth, R.string.staffCalendar, CalendarRoute as Any),
+                Triple(Icons.Outlined.Assignment, R.string.staffTasks, TasksRoute as Any),
+            )
+            items(features.size) { i ->
+                val (icon, label, route) = features[i]
+                ListRow(title = stringResource(label), leading = { IconTile(icon) }, chevron = true, divider = i > 0, onClick = { nav.go(route) })
+            }
+
+            item { SectionHeader(stringResource(R.string.propertiesTitle)) }
+            val properties = state.data.properties
+            items(properties.size, key = { "p-${properties[it].id}" }) { i ->
+                val p = properties[i]
+                val count = state.data.staff.count { it.status == StaffStatus.active && p.id in it.propertyIds }
+                ListRow(
+                    title = propertyName(p),
+                    subtitle = "${stringResource(kindLabel(p.kind))} · ${plural(R.plurals.staffAtProperty, count)}",
+                    leading = { IconTile(propertyIcon(p.kind)) },
+                    divider = i > 0,
+                )
+            }
+            item {
+                ListRow(title = stringResource(R.string.addProperty), leading = { IconTile(Icons.Outlined.Add) }, chevron = true, divider = true, onClick = { addProperty = true })
+            }
         }
 
-        item { SectionHeader(stringResource(R.string.settingsTitle)) }
+        item { SectionHeader(stringResource(R.string.sectionAccount)) }
         item {
             ListRow(
                 title = stringResource(R.string.appearance),
@@ -91,25 +119,50 @@ fun MoreScreen() {
         if (isAdmin) {
             item {
                 ListRow(
-                    title = stringResource(R.string.propertiesTitle),
-                    subtitle = fmt.listJoin(state.data.properties.take(3).map { propertyName(it) }),
-                    leading = { IconTile(Icons.Outlined.HomeWork) },
+                    title = stringResource(R.string.account),
+                    subtitle = if (local) stringResource(R.string.localModeTitle) else if (state.pendingCount > 0) plural(R.plurals.pendingChanges, state.pendingCount) else stringResource(R.string.cloudModeTitle),
+                    leading = { IconTile(if (local) Icons.Outlined.CloudOff else Icons.Outlined.Cloud) },
                     chevron = true,
                     divider = true,
-                    onClick = { nav.go(PropertiesRoute) },
+                    onClick = { nav.go(AccountRoute) },
+                )
+            }
+            item { ListRow(title = stringResource(R.string.activityLog), leading = { IconTile(Icons.Outlined.History) }, chevron = true, divider = true, onClick = { nav.go(ActivityRoute) }) }
+            if (local) {
+                item {
+                    ListRow(
+                        title = stringResource(R.string.previewAsStaff),
+                        subtitle = stringResource(R.string.previewAsStaffSub),
+                        leading = { IconTile(Icons.Outlined.Visibility) },
+                        chevron = true,
+                        divider = true,
+                        onClick = { nav.go(PreviewRoute) },
+                    )
+                }
+            }
+        } else if (local) {
+            item {
+                ListRow(
+                    title = stringResource(R.string.exitStaffPreview),
+                    leading = { IconTile(Icons.Outlined.SwapHoriz) },
+                    divider = true,
+                    onClick = {
+                        env.session.previewAsStaff(null)
+                        nav.switchTab(Tab.home)
+                    },
                 )
             }
         }
-
-        item { SectionHeader(stringResource(R.string.account)) }
-        item { SyncCard() }
         if (state.unreadableCount > 0) item { Note(stringResource(R.string.unreadableRecords), Modifier.padding(top = Space.sm)) }
-        if (state.source == DataSource.sample) {
+
+        if (isAdmin && local) {
+            item { SectionHeader(stringResource(R.string.sampleData)) }
             item {
                 ListRow(
                     title = stringResource(R.string.resetSample),
                     subtitle = stringResource(R.string.resetSampleBody),
                     leading = { IconTile(Icons.Outlined.Refresh) },
+                    chevron = true,
                     onClick = { confirmReset = true },
                 )
             }
@@ -124,7 +177,7 @@ fun MoreScreen() {
         }
         item {
             Text(
-                "${stringResource(R.string.appName)} 0.1" + if (session?.kind == SessionKind.sample) " · ${stringResource(R.string.sampleData)}" else "",
+                "${stringResource(R.string.appName)} 0.2 · ${stringResource(if (local) R.string.sampleData else R.string.cloudModeTitle)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = HomeTheme.colors.muted,
                 modifier = Modifier.fillMaxWidth().padding(top = Space.xxl),
@@ -133,6 +186,7 @@ fun MoreScreen() {
         }
     }
 
+    if (addProperty) AddPropertySheet(onDismiss = { addProperty = false })
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
@@ -152,7 +206,7 @@ fun MoreScreen() {
 
 /** Sample mode, or the Supabase sync state with "Sync now". */
 @Composable
-private fun SyncCard() {
+fun SyncCard() {
     val env = LocalAppEnv.current
     val fmt = LocalFmt.current
     val state = rememberStoreState()

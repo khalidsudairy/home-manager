@@ -25,6 +25,7 @@ import app.homemanager.ui.home.HomeScreen
 import app.homemanager.ui.more.JobDetailScreen
 import app.homemanager.ui.more.JobFormScreen
 import app.homemanager.ui.more.MaintenanceScreen
+import app.homemanager.ui.more.MaintenanceSegment
 import app.homemanager.ui.more.MoreScreen
 import app.homemanager.ui.more.ProjectDetailScreen
 import app.homemanager.ui.more.ProjectFormScreen
@@ -72,7 +73,7 @@ fun AppNavHost(nav: AppNav) {
         }
         navigation<MoreGraph>(startDestination = MoreRoute) {
             composable<MoreRoute> { MoreScreen() }
-            composable<MaintenanceRoute> { MaintenanceScreen() }
+            composable<MaintenanceRoute> { MaintenanceScreen(it.toRoute<MaintenanceRoute>().tab?.let { t -> MaintenanceSegment.entries.firstOrNull { s -> s.name == t } } ?: MaintenanceSegment.due) }
             composable<JobFormRoute> { it.toRoute<JobFormRoute>().let { r -> JobFormScreen(r.jobId, r.assetId) } }
             composable<ProvidersRoute> { ProvidersScreen() }
             composable<ProviderDetailRoute> { ProviderDetailScreen(it.toRoute<ProviderDetailRoute>().providerId) }

@@ -31,6 +31,8 @@ interface QrScanner {
 interface PlatformServices {
     fun hijri(date: IsoDate, lang: Lang): String?
     fun setLanguage(lang: Lang)
+    /** A string in a given language, whatever the app's language (the bilingual clearance letter). */
+    fun stringIn(lang: Lang, id: Int, vararg args: Any): String
     val supportsDynamicColor: Boolean
     fun dynamicColorScheme(dark: Boolean): ColorScheme?
     fun dial(phone: String)

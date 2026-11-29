@@ -486,6 +486,7 @@
     <string name="perMonth">شهريًا</string>
     <string name="perMonthTotal">%1$s شهريًا إجمالًا</string>
     <string name="phone">الجوال</string>
+    <string name="photo">صورة</string>
     <string name="photoReadNote">قراءة الإيصالات التي لا تحمل رمزًا تستخدم خدمة الذكاء الاصطناعي، وتعمل بعد ربط الخادم ومفتاح الخدمة.</string>
     <string name="photos">الصور</string>
     <string name="pickAtLeastOne">اختر موقعًا واحدًا على الأقل</string>
