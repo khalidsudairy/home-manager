@@ -14,7 +14,7 @@ export function transpileWebLogic(outDir) {
   fs.mkdirSync(outDir, { recursive: true });
   const files = {
     'lib/dates.ts': 'dates', 'lib/payroll.ts': 'payroll', 'lib/expenses.ts': 'expenses', 'lib/zatca.ts': 'zatca',
-    'lib/match.ts': 'match', 'lib/assets.ts': 'assets', 'lib/staffExtras.ts': 'staffExtras',
+    'lib/match.ts': 'match', 'lib/assets.ts': 'assets', 'lib/staffExtras.ts': 'staffExtras', 'lib/nationalities.ts': 'nationalities',
     'data/seed.ts': 'seed', 'data/types.ts': 'types',
   };
   const byAlias = { '@/lib/dates': 'dates', '@/lib/payroll': 'payroll', '@/data/types': 'types', './dates': 'dates', './payroll': 'payroll', './types': 'types' };

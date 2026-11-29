@@ -37,7 +37,10 @@ data class Membership(
 }
 
 @Serializable
-private data class HouseholdRow(val id: String, val name: String = "")
+private data class HouseholdRow(val id: String, val name: String = "", @SerialName("name_ar") val nameAr: String = "")
+
+/** The household's name and its optional Arabic name. */
+data class HouseholdNames(val name: String, val nameAr: String)
 
 @Serializable
 private data class InviteRow(val code: String)
@@ -117,10 +120,12 @@ class AuthService(private val client: SupabaseClient) {
         }.decodeSingleOrNull<Membership>()
     }
 
-    suspend fun householdName(householdId: String): String = call {
-        client.from("households").select {
+    /** `households.name` and `name_ar`, loaded at sign-in (web signInWithEmail). */
+    suspend fun householdNames(householdId: String): HouseholdNames = call {
+        val row = client.from("households").select {
             filter { eq("id", householdId) }
-        }.decodeSingleOrNull<HouseholdRow>()?.name.orEmpty()
+        }.decodeSingleOrNull<HouseholdRow>()
+        HouseholdNames(row?.name.orEmpty(), row?.nameAr.orEmpty())
     }
 
     /** `rpc('create_household', {household_name, admin_name})` → new household id. */
@@ -167,8 +172,14 @@ class AuthService(private val client: SupabaseClient) {
         }.decodeSingle<InviteRow>().code
     }
 
-    suspend fun renameHousehold(householdId: String, name: String) = call {
-        client.from("households").update(buildJsonObject { put("name", name.trim()) }) {
+    /** Both household names (web saveHouseholdNames). RLS lets only Admins update `households`. */
+    suspend fun saveHouseholdNames(householdId: String, name: String, nameAr: String) = call {
+        client.from("households").update(
+            buildJsonObject {
+                put("name", name.trim())
+                put("name_ar", nameAr.trim())
+            },
+        ) {
             filter { eq("id", householdId) }
         }
         Unit

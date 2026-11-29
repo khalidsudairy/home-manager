@@ -18,6 +18,7 @@ const Z = await load('zatca');
 const M = await load('match');
 const A = await load('assets');
 const S = await load('staffExtras');
+const N = await load('nationalities');
 
 const now = new Date(Date.UTC(2026, 10, 29, 12, 0, 0));
 const today = '2026-11-29';
@@ -143,6 +144,20 @@ const match = {
   best85: typed.map((t) => M.bestMatch(t, items, (i) => [i], 0.85)?.item ?? null),
 };
 
+// Nationalities typed in English or Arabic (src/lib/nationalities.ts), plus every list entry's own spellings.
+const natInputs = [
+  'Philippines', ' filipina ', 'فلبينية', 'فلبيني', 'الفلبين', 'اندونيسيا', 'إندونيسيا', 'Sri Lankan', 'srilanka', 'الهند', 'INDIA',
+  'Nepalese', 'Burma', 'KSA', 'uae', 'Türkiye', 'الإِمارات', 'الســعودية', 'sri   lanka', 'Atlantis', '', 'Bangladeshi', 'مصري',
+  ...N.NATIONALITIES.flatMap((n) => [n.country, n.adjective, n.countryAr, n.adjectiveAr, ...(n.also ?? [])]),
+];
+const nationalities = natInputs.map((v) => ({
+  value: v,
+  adjectiveEn: N.nationalityAdjective(v, 'en'),
+  adjectiveAr: N.nationalityAdjective(v, 'ar'),
+  labelEn: N.nationalityLabel(v, 'en'),
+  labelAr: N.nationalityLabel(v, 'ar'),
+}));
+
 const result = {
   generatedFrom: 'src/lib + src/data/seed.ts via tools/web-expected/generate.mjs',
   now: now.toISOString(),
@@ -165,6 +180,7 @@ const result = {
   clearance,
   zatca,
   match,
+  nationalities,
 };
 const target = path.resolve(here, '../../app/src/test/resources/web-expected.json');
 fs.mkdirSync(path.dirname(target), { recursive: true });

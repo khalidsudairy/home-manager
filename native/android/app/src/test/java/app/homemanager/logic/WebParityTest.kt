@@ -220,6 +220,32 @@ class WebParityTest {
         assertEquals(m.arr("best85").map { it.strOrNull() }, typed.map { NameMatch.bestMatch(it, items, { x -> listOf(x) }, 0.85)?.item })
     }
 
+    @Test fun nationalitiesMatchTheWeb() {
+        val list = web.arr("nationalities")
+        assertEquals(true, list.size > 100)
+        for (e in list) {
+            val o = e.jsonObject
+            val v = o.str("value")
+            assertEquals("en adjective of '$v'", o.str("adjectiveEn"), Nationalities.adjective(v, arabic = false))
+            assertEquals("ar adjective of '$v'", o.str("adjectiveAr"), Nationalities.adjective(v, arabic = true))
+            assertEquals("en label of '$v'", o.str("labelEn"), Nationalities.label(v, arabic = false))
+            assertEquals("ar label of '$v'", o.str("labelAr"), Nationalities.label(v, arabic = true))
+        }
+    }
+
+    /** The cases in the web's src/lib/__tests__/features.test.ts ("nationalities"). */
+    @Test fun nationalitiesLikeTheWebTests() {
+        assertEquals("Filipino", Nationalities.adjective("Philippines", arabic = false))
+        assertEquals("الفلبينية", Nationalities.adjective("Philippines", arabic = true))
+        assertEquals("الفلبينية", Nationalities.adjective(" filipina ", arabic = true))
+        assertEquals("Filipino", Nationalities.adjective("فلبينية", arabic = false))
+        assertEquals("Indonesian", Nationalities.adjective("اندونيسيا", arabic = false))
+        assertEquals("سريلانكا", Nationalities.label("Sri Lankan", arabic = true))
+        assertEquals("India", Nationalities.label("الهند", arabic = false))
+        assertEquals("Atlantis", Nationalities.adjective("Atlantis", arabic = true))
+        assertEquals("", Nationalities.label("", arabic = true))
+    }
+
     @Test fun qrStickerMatrixIsSquare() {
         val m = QrCodes.matrix("homemanager://assets/as-car1")
         assertEquals(m.size, m.first().size)

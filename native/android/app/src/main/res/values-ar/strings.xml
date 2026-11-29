@@ -95,6 +95,7 @@
     <string name="authError">تعذّر تسجيل الدخول: %1$s</string>
     <string name="autocorrectNote">يتم تصحيح الإملاء تلقائيًا، ويمكنك رؤية النص الأصلي.</string>
     <string name="average">المتوسط</string>
+    <string name="averagePerVisit">لكل زيارة</string>
     <string name="back">رجوع</string>
     <string name="baseSalary">الراتب الأساسي</string>
     <string name="benefitType">النوع</string>
@@ -215,6 +216,7 @@
     <string name="delete">حذف</string>
     <string name="deleteConfirm">نعم، احذف</string>
     <string name="deleteItem">حذف</string>
+    <string name="details">التفاصيل</string>
     <string name="dismiss">تجاهل</string>
     <string name="doc_contract">عقد</string>
     <string name="doc_drawing">مخطط أو رسم</string>
@@ -248,6 +250,7 @@
     <string name="editItem">تعديل الصنف</string>
     <string name="editProfile">تعديل الملف</string>
     <string name="editStaffTitle">تعديل الملف</string>
+    <string name="editStore">تعديل المتجر</string>
     <string name="effectiveFrom">تبدأ من</string>
     <string name="em_applePay">Apple Pay</string>
     <string name="em_bank">تحويل بنكي</string>
@@ -296,6 +299,8 @@
     <string name="hijri">هجري: %1$s</string>
     <string name="historyLabel">السجل</string>
     <string name="household">المنزل</string>
+    <string name="householdNameArHint">يُستخدم في النصوص العربية مثل المخالصة.</string>
+    <string name="householdNameArLabel">اسم المنزل بالعربية</string>
     <string name="householdNameLabel">اسم المنزل</string>
     <string name="iconLabel">الأيقونة</string>
     <string name="imGoingShopping">سأذهب للتسوق</string>
@@ -436,6 +441,7 @@
     <string name="noStaffBody">أضف السائق أو الطباخ أو المربية أو أي شخص يعمل لدى منزلك.</string>
     <string name="noStaffTitle">لا توجد عمالة بعد</string>
     <string name="noStockChecker">لا يوجد عامل في هذا الموقع لطلب الجرد منه.</string>
+    <string name="noStoreExpenses">لا توجد مصاريف في هذا المتجر بعد.</string>
     <string name="noTasksToday">لا توجد مهام اليوم.</string>
     <string name="noWarranty">بدون ضمان</string>
     <string name="none">لا شيء</string>
@@ -603,6 +609,7 @@
     <string name="saveStore">حفظ المتجر</string>
     <string name="saveSubscription">حفظ الاشتراك</string>
     <string name="saveTask">حفظ المهمة</string>
+    <string name="savedLabel">تم الحفظ</string>
     <string name="savedToAccount">يُحفظ في حسابك ويظهر على كل أجهزتك.</string>
     <string name="scanDocument">مسح بالكاميرا</string>
     <string name="scanReceipt">مسح إيصال</string>

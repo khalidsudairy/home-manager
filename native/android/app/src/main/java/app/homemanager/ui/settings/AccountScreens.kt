@@ -64,10 +64,8 @@ fun AccountScreen() {
     val state = rememberStoreState()
     val isAdmin = rememberIsAdmin()
     val household = householdName()
-    var name by rememberSaveable { mutableStateOf(household) }
     var code by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    var saved by remember { mutableStateOf(false) }
     val local = state.source == DataSource.sample
     val networkError = stringResource(R.string.networkError)
 
@@ -83,6 +81,7 @@ fun AccountScreen() {
             } else {
                 Note(stringResource(R.string.serverNotConfigured), tone = Tone.warning)
             }
+            HouseholdNamesForm()
         } else {
             SoftCard {
                 IconTile(Icons.Outlined.Cloud, Tone.success)
@@ -92,6 +91,7 @@ fun AccountScreen() {
             }
             SyncCard()
             if (isAdmin) {
+                HouseholdNamesForm()
                 Text(stringResource(R.string.inviteAdmin), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.inviteBody), color = HomeTheme.colors.muted)
                 code?.let { Note(stringResource(R.string.inviteCode, it)) }
@@ -110,26 +110,39 @@ fun AccountScreen() {
                 }, icon = Icons.Outlined.Mail, modifier = Modifier.fillMaxWidth())
             }
         }
-        if (isAdmin) {
-            TextInput(stringResource(R.string.householdNameLabel), name, {
-                name = it
-                saved = false
-            })
-            SecondaryButton(stringResource(R.string.save), onClick = {
-                scope.launch {
-                    try {
-                        env.session.renameHousehold(name)
-                        saved = true
-                        error = null
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        error = e.message ?: networkError
-                    }
+    }
+}
+
+/**
+ * The household's name in English and Arabic (web HouseholdNamesForm). The Arabic one is used in
+ * Arabic text such as the clearance letter. Saved on the server for a connected Admin, then kept here.
+ */
+@Composable
+private fun HouseholdNamesForm() {
+    val env = LocalAppEnv.current
+    val scope = rememberCoroutineScope()
+    val session = rememberSettings().session
+    var name by rememberSaveable { mutableStateOf(session?.householdName.orEmpty()) }
+    var nameAr by rememberSaveable { mutableStateOf(session?.householdNameAr.orEmpty()) }
+    var message by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
+    val savedText = stringResource(R.string.savedLabel)
+    val networkError = stringResource(R.string.networkError)
+    androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+        TextInput(stringResource(R.string.householdNameLabel), name, { name = it }, hint = stringResource(R.string.ourHome))
+        TextInput(stringResource(R.string.householdNameArLabel), nameAr, { nameAr = it }, hint = stringResource(R.string.householdNameArHint))
+        SecondaryButton(stringResource(R.string.save), onClick = {
+            scope.launch {
+                message = try {
+                    env.session.saveHouseholdNames(name, nameAr)
+                    true to savedText
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    false to (e.message ?: networkError)
                 }
-            }, modifier = Modifier.fillMaxWidth())
-            if (saved) Note(stringResource(R.string.done))
-        }
+            }
+        }, modifier = Modifier.fillMaxWidth())
+        message?.let { (ok, text) -> Note(text, tone = if (ok) Tone.neutral else Tone.warning) }
     }
 }
 

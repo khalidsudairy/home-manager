@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import app.homemanager.R
 import app.homemanager.data.model.Staff
 import app.homemanager.data.settings.AppSettings
+import app.homemanager.data.settings.Lang
 import app.homemanager.data.settings.LocalSession
 import app.homemanager.ui.rememberSettings
 import app.homemanager.ui.rememberStoreState
@@ -32,9 +33,24 @@ fun currentPersonName(): String {
         ?: fallback
 }
 
-/** The household's name, or "Our Home". */
+/** The household's name in the app's language: in Arabic the Arabic name if set, else the name, else "Our Home" (web useHouseholdName). */
 @Composable
-fun householdName(): String = rememberSettings().session?.householdName?.takeIf { it.isNotBlank() } ?: stringResource(R.string.ourHome)
+fun householdName(): String {
+    val settings = rememberSettings()
+    val session = settings.session
+    return session?.householdNameAr?.takeIf { settings.lang == Lang.ar && it.isNotBlank() }
+        ?: session?.householdName?.takeIf { it.isNotBlank() }
+        ?: stringResource(R.string.ourHome)
+}
+
+/** The name for English text and for Arabic text, whatever the app's language (web useHouseholdNames). */
+data class HouseholdNames(val en: String, val ar: String)
+
+fun householdNames(session: LocalSession?, ourHomeEn: String, ourHomeAr: String): HouseholdNames {
+    val name = session?.householdName?.trim().orEmpty()
+    val nameAr = session?.householdNameAr?.trim().orEmpty()
+    return HouseholdNames(en = name.ifEmpty { ourHomeEn }, ar = nameAr.ifEmpty { name.ifEmpty { ourHomeAr } })
+}
 
 /** The staff member a staff login (or "preview as staff") acts as, else null. */
 @Composable

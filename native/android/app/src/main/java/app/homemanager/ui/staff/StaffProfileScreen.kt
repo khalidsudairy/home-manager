@@ -28,7 +28,10 @@ import app.homemanager.data.model.MonthKey
 import app.homemanager.data.model.Staff
 import app.homemanager.data.model.StaffStatus
 import app.homemanager.logic.Dates
+import app.homemanager.logic.Nationalities
 import app.homemanager.logic.Payroll
+import app.homemanager.data.settings.Lang
+import app.homemanager.ui.rememberSettings
 import app.homemanager.ui.components.*
 import app.homemanager.ui.format.LocalFmt
 import app.homemanager.ui.format.durationText
@@ -190,7 +193,7 @@ private fun Header(staff: Staff, today: String) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(staff.name, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-        Text("${stringResource(roleLabel(staff.role))} · ${staff.nationality}", color = HomeTheme.colors.muted, textAlign = TextAlign.Center)
+        Text("${stringResource(roleLabel(staff.role))} · ${Nationalities.label(staff.nationality, rememberSettings().lang == Lang.ar)}", color = HomeTheme.colors.muted, textAlign = TextAlign.Center)
         Text(stringResource(R.string.worksAt, places), color = HomeTheme.colors.muted, textAlign = TextAlign.Center)
         StatusBadge(
             if (staff.status == StaffStatus.active) {

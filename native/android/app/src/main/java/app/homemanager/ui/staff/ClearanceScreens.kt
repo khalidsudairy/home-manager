@@ -42,11 +42,14 @@ import app.homemanager.data.settings.Lang
 import app.homemanager.logic.Amounts
 import app.homemanager.logic.Dates
 import app.homemanager.logic.Ids
+import app.homemanager.logic.Nationalities
 import app.homemanager.logic.StaffExtras
 import app.homemanager.logic.StaffLogin
 import app.homemanager.sync.AuthFailure
 import app.homemanager.ui.LocalAppEnv
-import app.homemanager.ui.common.householdName
+import app.homemanager.ui.common.HouseholdNames
+import app.homemanager.ui.common.householdNames
+import app.homemanager.ui.rememberSettings
 import app.homemanager.ui.components.Choice
 import app.homemanager.ui.components.ChoiceChips
 import app.homemanager.ui.components.DateInput
@@ -80,15 +83,15 @@ import kotlin.random.Random
 private fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
 
 /** The letter's two paragraphs, word for word as the web app writes them (staff/[id]/clearance.tsx). */
-internal fun letterText(platform: PlatformServices, staff: Staff, household: String, lastDay: String): Pair<String, String> {
+internal fun letterText(platform: PlatformServices, staff: Staff, household: HouseholdNames, lastDay: String): Pair<String, String> {
     val en = Fmt(Lang.en, "SAR")
     val ar = Fmt(Lang.ar, "ريال")
     val iq = staff.iqama?.number ?: "—"
     val pp = staff.passport?.number ?: "—"
     val roleEn = platform.stringIn(Lang.en, roleLabel(staff.role)).lowercase()
     val roleAr = platform.stringIn(Lang.ar, roleLabel(staff.role))
-    val textEn = "I, ${staff.name}, of ${staff.nationality} nationality, holder of iqama no. $iq and passport no. $pp, confirm that I worked for $household as a $roleEn from ${en.date(staff.startDate)} to ${en.date(lastDay)}. I have received in full all my dues listed below, and I have no further claims against my employer."
-    val textAr = "أقر أنا ${staff.name}، الجنسية ${staff.nationality}، حامل الإقامة رقم $iq وجواز السفر رقم $pp، بأنني عملت لدى $household بمهنة $roleAr من ${ar.date(staff.startDate)} حتى ${ar.date(lastDay)}، وأنني استلمت كامل مستحقاتي المبينة أدناه، ولا يحق لي المطالبة بأي مستحقات أخرى تجاه صاحب العمل."
+    val textEn = "I, ${staff.name}, of ${Nationalities.adjective(staff.nationality, arabic = false)} nationality, holder of iqama no. $iq and passport no. $pp, confirm that I worked for ${household.en} as a $roleEn from ${en.date(staff.startDate)} to ${en.date(lastDay)}. I have received in full all my dues listed below, and I have no further claims against my employer."
+    val textAr = "أقر أنا ${staff.name}، الجنسية ${Nationalities.adjective(staff.nationality, arabic = true)}، حامل الإقامة رقم $iq وجواز السفر رقم $pp، بأنني عملت لدى ${household.ar} بمهنة $roleAr من ${ar.date(staff.startDate)} حتى ${ar.date(lastDay)}، وأنني استلمت كامل مستحقاتي المبينة أدناه، ولا يحق لي المطالبة بأي مستحقات أخرى تجاه صاحب العمل."
     return textEn to textAr
 }
 
@@ -133,7 +136,8 @@ fun ClearanceScreen(staffId: String) {
     val fmt = LocalFmt.current
     val data = rememberStoreState().data
     val today = rememberToday()
-    val household = householdName()
+    val session = rememberSettings().session
+    val household = householdNames(session, env.platform.stringIn(Lang.en, R.string.ourHome), env.platform.stringIn(Lang.ar, R.string.ourHome))
     val staff = data.staff.firstOrNull { it.id == staffId }
     if (staff == null) {
         RemovedScreen(nav::back)

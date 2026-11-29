@@ -71,7 +71,7 @@ class SessionController(
     suspend fun createHousehold(householdName: String, yourName: String) {
         val service = auth ?: return
         val householdId = service.createHousehold(householdName, yourName)
-        openRemote(householdId, service.currentEmail.orEmpty(), yourName, householdName, isAdmin = true, staffId = null, propertyIds = emptyList())
+        openRemote(householdId, service.currentEmail.orEmpty(), yourName, HouseholdNames(householdName.trim(), ""), isAdmin = true, staffId = null, propertyIds = emptyList())
         val empty = BuiltIns.emptyData()
         store.edit {
             upsertAll(Collections.properties, empty.properties)
@@ -83,7 +83,7 @@ class SessionController(
     suspend fun joinWithInvite(code: String, yourName: String) {
         val service = auth ?: return
         val householdId = service.acceptInvite(code, yourName)
-        openRemote(householdId, service.currentEmail.orEmpty(), yourName, service.householdName(householdId), isAdmin = true, staffId = null, propertyIds = emptyList())
+        openRemote(householdId, service.currentEmail.orEmpty(), yourName, service.householdNames(householdId), isAdmin = true, staffId = null, propertyIds = emptyList())
         sync?.syncQuietly()
     }
 
@@ -115,12 +115,15 @@ class SessionController(
         settings.update { s -> s.copy(session = s.session?.copy(previewStaffId = staffId), activeProperty = "all") }
     }
 
-    /** Renames the household (on the server too when connected). */
-    suspend fun renameHousehold(name: String) {
+    /**
+     * Saves the household's names (web saveHouseholdNames): on the server for a connected Admin, then
+     * on this device. Throws [AuthFailure] if the server refuses; nothing is changed then.
+     */
+    suspend fun saveHouseholdNames(name: String, nameAr: String) {
         val session = settings.value.session ?: return
         val householdId = session.householdId
-        if (auth != null && householdId != null && session.kind != SessionKind.sample) auth.renameHousehold(householdId, name)
-        settings.update { it.copy(session = it.session?.copy(householdName = name.trim())) }
+        if (auth != null && householdId != null && session.kind != SessionKind.sample) auth.saveHouseholdNames(householdId, name, nameAr)
+        settings.update { it.copy(session = it.session?.copy(householdName = name.trim(), householdNameAr = nameAr.trim())) }
     }
 
     /** A one-time invite code for another Admin. */
@@ -157,7 +160,7 @@ class SessionController(
             householdId = member.householdId,
             email = email,
             displayName = member.displayName,
-            householdName = service.householdName(member.householdId),
+            names = service.householdNames(member.householdId),
             isAdmin = member.isAdmin,
             staffId = member.staffId,
             propertyIds = member.propertyIds,
@@ -188,7 +191,7 @@ class SessionController(
         householdId: String,
         email: String,
         displayName: String,
-        householdName: String,
+        names: HouseholdNames,
         isAdmin: Boolean,
         staffId: String?,
         propertyIds: List<String>,
@@ -201,7 +204,8 @@ class SessionController(
                     email = email.trim(),
                     displayName = displayName,
                     householdId = householdId,
-                    householdName = householdName,
+                    householdName = names.name,
+                    householdNameAr = names.nameAr,
                     staffId = staffId,
                     propertyIds = propertyIds,
                     userId = auth?.currentUserId,

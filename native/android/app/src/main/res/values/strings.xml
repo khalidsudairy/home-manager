@@ -95,6 +95,7 @@
     <string name="authError">Couldn\'t sign in: %1$s</string>
     <string name="autocorrectNote">Spelling is checked automatically. You can see the original text.</string>
     <string name="average">Average</string>
+    <string name="averagePerVisit">Per visit</string>
     <string name="back">Back</string>
     <string name="baseSalary">Base salary</string>
     <string name="benefitType">Type</string>
@@ -215,6 +216,7 @@
     <string name="delete">Delete</string>
     <string name="deleteConfirm">Yes, delete</string>
     <string name="deleteItem">Delete</string>
+    <string name="details">Details</string>
     <string name="dismiss">Dismiss</string>
     <string name="doc_contract">Contract</string>
     <string name="doc_drawing">Drawing or plan</string>
@@ -248,6 +250,7 @@
     <string name="editItem">Edit item</string>
     <string name="editProfile">Edit profile</string>
     <string name="editStaffTitle">Edit profile</string>
+    <string name="editStore">Edit store</string>
     <string name="effectiveFrom">Starts from</string>
     <string name="em_applePay">Apple Pay</string>
     <string name="em_bank">Bank transfer</string>
@@ -296,6 +299,8 @@
     <string name="hijri">Hijri: %1$s</string>
     <string name="historyLabel">History</string>
     <string name="household">Household</string>
+    <string name="householdNameArHint">Used in Arabic text, such as the clearance letter.</string>
+    <string name="householdNameArLabel">Household name in Arabic</string>
     <string name="householdNameLabel">Household name</string>
     <string name="iconLabel">Icon</string>
     <string name="imGoingShopping">I\'m going shopping</string>
@@ -436,6 +441,7 @@
     <string name="noStaffBody">Add your driver, cook, nanny or anyone else who works for your household.</string>
     <string name="noStaffTitle">No staff yet</string>
     <string name="noStockChecker">No staff member at this property to ask.</string>
+    <string name="noStoreExpenses">No expenses at this store yet.</string>
     <string name="noTasksToday">No tasks for today.</string>
     <string name="noWarranty">No warranty</string>
     <string name="none">None</string>
@@ -603,6 +609,7 @@
     <string name="saveStore">Save store</string>
     <string name="saveSubscription">Save subscription</string>
     <string name="saveTask">Save task</string>
+    <string name="savedLabel">Saved</string>
     <string name="savedToAccount">Saved to your account, so it follows you to every device.</string>
     <string name="scanDocument">Scan with camera</string>
     <string name="scanReceipt">Scan receipt</string>

@@ -39,6 +39,8 @@ data class LocalSession(
     val displayName: String = "",
     val householdId: String? = null,
     val householdName: String = "",
+    /** Optional Arabic name (`households.name_ar`), used in Arabic text such as the clearance letter. */
+    val householdNameAr: String = "",
     /** For staff logins: their `staff` record and the properties they work at. */
     val staffId: String? = null,
     val propertyIds: List<String> = emptyList(),
