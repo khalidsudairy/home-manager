@@ -14,6 +14,7 @@ The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, is
 - **Web:** Expo SDK 58 (React Native + Expo Router). State lives in a Zustand store saved on the device and synced with Supabase.
 - **iPhone and iPad:** native SwiftUI app in `native/ios`, designed for Liquid Glass and Apple's current guidelines, adapting to every iPhone size, larger/foldable iPhones and iPad. Talks to Supabase with URLSession (no Supabase SDK), stores data locally with SwiftData, **no iCloud sync**.
 - **Android:** native Kotlin + Jetpack Compose app in `native/android`, Material 3, adaptive for phones, foldables and tablets.
+- **Same features everywhere (owner's decision):** the iPhone, iPad and Android apps get every feature the web app has, including photos and files. The web app is the reference; when a feature is added to the web, it is added to both phone apps too.
 - **Server:** Supabase (accounts, database with row-level security, file storage, two server functions). Setup: [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Contract shared by all apps: [DATA_MODEL.md](DATA_MODEL.md).
 
 ---
