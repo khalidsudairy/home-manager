@@ -28,6 +28,9 @@ struct Preferences: Codable, Sendable, Equatable {
     var mode: AppearanceMode = .system
     var activeProperty: String = Preferences.allProperties
     var householdName: String = ""
+    /// The household's name in Arabic (`households.name_ar`): used in Arabic text such as the
+    /// clearance letter, and wherever the name shows when the app is in Arabic.
+    var householdNameAr: String = ""
     /// Local notifications for the things Home flags (Settings › Reminders).
     var remindersEnabled = false
 
@@ -42,6 +45,7 @@ struct Preferences: Codable, Sendable, Equatable {
         mode = (try? c.decodeIfPresent(AppearanceMode.self, forKey: .mode)) ?? .system
         activeProperty = (try? c.decodeIfPresent(String.self, forKey: .activeProperty)) ?? Preferences.allProperties
         householdName = (try? c.decodeIfPresent(String.self, forKey: .householdName)) ?? ""
+        householdNameAr = (try? c.decodeIfPresent(String.self, forKey: .householdNameAr)) ?? ""
         remindersEnabled = (try? c.decodeIfPresent(Bool.self, forKey: .remindersEnabled)) ?? false
     }
 }

@@ -112,6 +112,10 @@ struct SettingsView: View {
                 }
             }
 
+            if auth.isAdmin || auth.session?.isPreview == true {
+                HouseholdNamesSection()
+            }
+
             Section {
                 Button(role: .destructive) { confirmSignOut = true } label: {
                     Label(L.t("signOut"), systemImage: "rectangle.portrait.and.arrow.forward")
@@ -137,7 +141,7 @@ struct SettingsView: View {
     }
 
     private var householdName: String {
-        store.preferences.householdName.isEmpty ? L.t("ourHome") : store.preferences.householdName
+        HouseholdName.display(store.preferences)
     }
 
     private var syncStatusText: String {
@@ -222,6 +226,62 @@ private struct RemindersSection: View {
         Task {
             let allowed = await services.notifications.requestPermission()
             store.preferences.remindersEnabled = allowed
+        }
+    }
+}
+
+/// The household's name in English and Arabic (`HouseholdNamesForm` in settings/account.tsx). The
+/// Arabic one is used in Arabic text such as the clearance letter, and shown when the app is in Arabic.
+private struct HouseholdNamesSection: View {
+    @Environment(HouseholdStore.self) private var store
+    @Environment(AuthService.self) private var auth
+    @State private var name = ""
+    @State private var nameAr = ""
+    @State private var loaded = false
+    @State private var saving = false
+    @State private var message: String?
+    @State private var failed = false
+
+    var body: some View {
+        Section {
+            TextField(L.t("householdNameLabel"), text: $name, prompt: Text(L.t("ourHome")))
+                .textInputAutocapitalization(.words)
+            TextField(L.t("householdNameArLabel"), text: $nameAr, prompt: Text(verbatim: "منزلنا"))
+                .environment(\.layoutDirection, .rightToLeft)
+                .multilineTextAlignment(.leading)
+            Button(L.t("save"), action: save)
+                .disabled(saving || (name == store.preferences.householdName && nameAr == store.preferences.householdNameAr))
+            if let message {
+                Text(message).font(.footnote).foregroundStyle(failed ? Palette.warning : Palette.muted)
+            }
+        } header: {
+            Text(L.t("householdNameLabel"))
+        } footer: {
+            Text(L.t("householdNameArHint"))
+        }
+        .onAppear {
+            guard !loaded else { return }
+            loaded = true
+            name = store.preferences.householdName
+            nameAr = store.preferences.householdNameAr
+        }
+    }
+
+    private func save() {
+        saving = true
+        message = nil
+        Task {
+            defer { saving = false }
+            do {
+                try await auth.saveHouseholdNames(name: name, nameAr: nameAr)
+                name = store.preferences.householdName
+                nameAr = store.preferences.householdNameAr
+                failed = false
+                message = L.t("savedLabel")
+            } catch {
+                failed = true
+                message = error.localizedDescription
+            }
         }
     }
 }

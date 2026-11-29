@@ -198,6 +198,18 @@ actor SupabaseClient {
         ))
     }
 
+    /// `PATCH /rest/v1/<table>?<filters>` with `Prefer: return=minimal` (row-level security decides
+    /// which rows change).
+    func update(_ table: String, body: Data, filters: [QueryItem]) async throws {
+        try await sendIgnoringBody(Request(
+            method: "PATCH",
+            path: "/rest/v1/\(table)",
+            query: filters,
+            headers: ["Prefer": "return=minimal"],
+            body: body
+        ))
+    }
+
     /// `POST /rest/v1/rpc/<name>`.
     func rpc<T: Decodable & Sendable>(_ name: String, params: Data) async throws -> T {
         try await send(Request(method: "POST", path: "/rest/v1/rpc/\(name)", body: params))

@@ -194,3 +194,61 @@ struct AutocorrectAndShoppingTests {
         #expect(store.requestStockCheck(propertyId: "farm", title: "Check") == nil)
     }
 }
+
+@Suite("Nationalities (port of src/lib/nationalities.ts)")
+struct NationalitiesTests {
+    // Same cases as the `nationalities` tests in src/lib/__tests__/features.test.ts.
+    @Test func readsANationalityTypedInEnglishOrArabic() {
+        #expect(Nationalities.adjective("Philippines", lang: .en) == "Filipino")
+        #expect(Nationalities.adjective("Philippines", lang: .ar) == "الفلبينية")
+        #expect(Nationalities.adjective(" filipina ", lang: .ar) == "الفلبينية")
+        #expect(Nationalities.adjective("فلبينية", lang: .en) == "Filipino")
+        #expect(Nationalities.adjective("اندونيسيا", lang: .en) == "Indonesian")
+        #expect(Nationalities.label("Sri Lankan", lang: .ar) == "سريلانكا")
+        #expect(Nationalities.label("الهند", lang: .en) == "India")
+    }
+
+    @Test func keepsAnythingItDoesNotKnowAsTyped() {
+        #expect(Nationalities.adjective("Atlantis", lang: .ar) == "Atlantis")
+        #expect(Nationalities.label("", lang: .ar) == "")
+    }
+
+    @Test func normalizesArabicSpellings() {
+        #expect(Nationalities.normalize("  إندونيسيّة  ") == "اندونيسية")
+        #expect(Nationalities.normalize("Sri   Lanka") == "sri lanka")
+        #expect(Nationalities.adjective("فلبيني", lang: .en) == "Filipino")
+        #expect(Nationalities.label("KSA", lang: .ar) == "المملكة العربية السعودية")
+    }
+}
+
+@Suite("Household name in English and Arabic")
+@MainActor
+struct HouseholdNameTests {
+    @Test func showsTheArabicNameInArabic() {
+        #expect(HouseholdName.display(name: "Al Noor Home", nameAr: "بيت النور", lang: .ar) == "بيت النور")
+        #expect(HouseholdName.display(name: "Al Noor Home", nameAr: "بيت النور", lang: .en) == "Al Noor Home")
+        #expect(HouseholdName.display(name: "Al Noor Home", nameAr: "", lang: .ar) == "Al Noor Home")
+        #expect(HouseholdName.display(name: "", nameAr: "", lang: .ar) == "منزلنا")
+        #expect(HouseholdName.display(name: "", nameAr: "", lang: .en) == "Our Home")
+    }
+
+    @Test func letterFallsBackToTheNameThenOurHome() {
+        #expect(HouseholdName.letter(name: "Al Noor Home", nameAr: "بيت النور") == HouseholdName.Letter(en: "Al Noor Home", ar: "بيت النور"))
+        #expect(HouseholdName.letter(name: "Al Noor Home", nameAr: "") == HouseholdName.Letter(en: "Al Noor Home", ar: "Al Noor Home"))
+        #expect(HouseholdName.letter(name: "", nameAr: "") == HouseholdName.Letter(en: "Our Home", ar: "منزلنا"))
+    }
+
+    @Test func clearanceLetterUsesNationalityAdjectivesAndBothNames() {
+        let person = Staff(id: "s1", name: "Maria Santos", role: .nanny, nationality: "Philippines", startDate: "2023-01-01", status: .active,
+                           propertyIds: ["p"], mainPropertyId: "p", salaryLevels: [], hue: 0)
+        let text = ClearanceLetter.text(person, household: HouseholdName.Letter(en: "Al Noor Home", ar: "بيت النور"), lastDay: "2026-11-29")
+        #expect(text.en.contains("of Filipino nationality"))
+        #expect(text.en.contains("worked for Al Noor Home as a"))
+        #expect(text.ar.contains("الجنسية الفلبينية،"))
+        #expect(text.ar.contains("لدى بيت النور بمهنة"))
+
+        var other = person
+        other.nationality = "Atlantis"
+        #expect(ClearanceLetter.text(other, household: HouseholdName.letter(name: "", nameAr: ""), lastDay: "2026-11-29").ar.contains("الجنسية Atlantis،"))
+    }
+}

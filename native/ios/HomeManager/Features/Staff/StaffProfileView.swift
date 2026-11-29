@@ -224,7 +224,7 @@ private struct StaffHeader: View {
                 .font(.title2.weight(.heavy))
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
-            Text(verbatim: "\(L.t("role_\(person.role.rawValue)")) · \(person.nationality)")
+            Text(verbatim: "\(L.t("role_\(person.role.rawValue)")) · \(Nationalities.label(person.nationality, lang: .current))")
                 .font(.subheadline)
                 .foregroundStyle(Palette.muted)
             Text(L.t("worksAt", "places", places))

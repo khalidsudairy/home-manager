@@ -1650,6 +1650,23 @@
         }
       }
     },
+    "averagePerVisit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لكل زيارة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per visit"
+          }
+        }
+      }
+    },
     "back": {
       "extractionState": "manual",
       "localizations": {
@@ -5951,6 +5968,40 @@
         }
       }
     },
+    "householdNameArHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم في النصوص العربية مثل المخالصة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used in Arabic text, such as the clearance letter."
+          }
+        }
+      }
+    },
+    "householdNameArLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم المنزل بالعربية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Household name in Arabic"
+          }
+        }
+      }
+    },
     "householdNameLabel": {
       "extractionState": "manual",
       "localizations": {
@@ -8603,6 +8654,23 @@
         }
       }
     },
+    "noStoreExpenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مصاريف في هذا المتجر بعد."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No expenses at this store yet."
+          }
+        }
+      }
+    },
     "noTasksToday": {
       "extractionState": "manual",
       "localizations": {
@@ -9670,6 +9738,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phone"
+          }
+        }
+      }
+    },
+    "photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
           }
         }
       }
@@ -11885,6 +11970,23 @@
       }
     },
     "saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحفظ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "savedLabel": {
       "extractionState": "manual",
       "localizations": {
         "ar": {

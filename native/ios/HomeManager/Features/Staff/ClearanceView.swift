@@ -25,7 +25,7 @@ struct ClearanceView: View {
         let owed = lines.filter { $0.kind == .owed }.reduce(0) { $0 + $1.amount }
         let deducted = lines.filter { $0.kind == .deducted }.reduce(0) { $0 + $1.amount }
         let net = StaffExtras.clearanceTotal(lines)
-        let text = ClearanceLetter.text(person, household: householdName, lastDay: Dates.isValidISODate(lastDay) ? lastDay : Dates.todayISO())
+        let text = ClearanceLetter.text(person, household: household, lastDay: Dates.isValidISODate(lastDay) ? lastDay : Dates.todayISO())
         NavigationStack {
             Form {
                 Section {
@@ -141,8 +141,9 @@ struct ClearanceView: View {
         )
     }
 
-    private var householdName: String {
-        store.preferences.householdName.isEmpty ? L.t("ourHome") : store.preferences.householdName
+    /// English text uses the household name; Arabic text the Arabic name (then the name, then "منزلنا").
+    private var household: HouseholdName.Letter {
+        HouseholdName.letter(name: store.preferences.householdName, nameAr: store.preferences.householdNameAr)
     }
 
     private func load() {
@@ -181,26 +182,28 @@ struct ClearanceView: View {
     }
 
     private func makePDF() {
-        pdfURL = ClearanceLetter.pdf(record(), person: person, household: householdName)
+        pdfURL = ClearanceLetter.pdf(record(), person: person, household: household)
     }
 }
 
 /// The letter text and the printable PDF.
 @MainActor
 enum ClearanceLetter {
-    /// The exact English and Arabic templates of the web letter (clearance.tsx `letterText`).
-    static func text(_ staff: Staff, household: String, lastDay: ISODate) -> (en: String, ar: String) {
+    /// The exact English and Arabic templates of the web letter (clearance.tsx `letterText`). The
+    /// nationality reads as an adjective in each language ("Filipino" / "الفلبينية"); values not in
+    /// the list stay as typed.
+    static func text(_ staff: Staff, household: HouseholdName.Letter, lastDay: ISODate) -> (en: String, ar: String) {
         let iq = staff.iqama?.number ?? "—"
         let pp = staff.passport?.number ?? "—"
         let roleEn = L.t("role_\(staff.role.rawValue)", lang: .en).lowercased()
         let roleAr = L.t("role_\(staff.role.rawValue)", lang: .ar)
-        let en = "I, \(staff.name), of \(staff.nationality) nationality, holder of iqama no. \(iq) and passport no. \(pp), confirm that I worked for \(household) as a \(roleEn) from \(Fmt.date(staff.startDate, lang: .en)) to \(Fmt.date(lastDay, lang: .en)). I have received in full all my dues listed below, and I have no further claims against my employer."
-        let ar = "أقر أنا \(staff.name)، الجنسية \(staff.nationality)، حامل الإقامة رقم \(iq) وجواز السفر رقم \(pp)، بأنني عملت لدى \(household) بمهنة \(roleAr) من \(Fmt.date(staff.startDate, lang: .ar)) حتى \(Fmt.date(lastDay, lang: .ar))، وأنني استلمت كامل مستحقاتي المبينة أدناه، ولا يحق لي المطالبة بأي مستحقات أخرى تجاه صاحب العمل."
+        let en = "I, \(staff.name), of \(Nationalities.adjective(staff.nationality, lang: .en)) nationality, holder of iqama no. \(iq) and passport no. \(pp), confirm that I worked for \(household.en) as a \(roleEn) from \(Fmt.date(staff.startDate, lang: .en)) to \(Fmt.date(lastDay, lang: .en)). I have received in full all my dues listed below, and I have no further claims against my employer."
+        let ar = "أقر أنا \(staff.name)، الجنسية \(Nationalities.adjective(staff.nationality, lang: .ar))، حامل الإقامة رقم \(iq) وجواز السفر رقم \(pp)، بأنني عملت لدى \(household.ar) بمهنة \(roleAr) من \(Fmt.date(staff.startDate, lang: .ar)) حتى \(Fmt.date(lastDay, lang: .ar))، وأنني استلمت كامل مستحقاتي المبينة أدناه، ولا يحق لي المطالبة بأي مستحقات أخرى تجاه صاحب العمل."
         return (en, ar)
     }
 
     /// Renders the letter to an A4 PDF in the temporary folder.
-    static func pdf(_ clearance: Clearance, person: Staff, household: String) -> URL? {
+    static func pdf(_ clearance: Clearance, person: Staff, household: HouseholdName.Letter) -> URL? {
         let page = CGSize(width: 595, height: 842)
         let view = ClearancePage(clearance: clearance, person: person, text: text(person, household: household, lastDay: clearance.lastDay))
             .frame(width: page.width, height: page.height)

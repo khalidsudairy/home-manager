@@ -54,7 +54,7 @@ With keys set:
 | Layer | Folder | Notes |
 |---|---|---|
 | Models | `HomeManager/Models` | Codable structs for every collection in `src/data/types.ts` (camelCase, `YYYY-MM-DD`, `YYYY-MM`, SAR numbers). Renamed in Swift only: `Category` → `ExpenseCategory`, `Store` → `Shop`, `Subscription` → `SubscriptionItem`, `Alert` → `StaffAlert`. Unknown enum values from a newer app decode to a fallback (`other`, …) instead of failing. |
-| Logic | `HomeManager/Logic` | `Dates` and `Payroll` are line-by-line ports of `dates.ts` and `payroll.ts` (pure, string dates, integer day numbers, so no time-zone or Hijri-calendar surprises). `StaffExtras` (leave, calendar, tasks, clearance lines), `ExpenseRules` (budgets, duplicates, cash, bills, renewals, CSV), `Zatca` (receipt QR) and `Match` (`bestMatch`) port `staffExtras.ts`, `expenses.ts`, `zatca.ts` and `match.ts`; `Reminders` ports the `assets.ts` rules; `ReminderPlanner` plans the reminder notifications. `Seed` ports `seed.ts`; `SeedExtras` / `SeedMore` add the other sample data. |
+| Logic | `HomeManager/Logic` | `Dates` and `Payroll` are line-by-line ports of `dates.ts` and `payroll.ts` (pure, string dates, integer day numbers, so no time-zone or Hijri-calendar surprises). `StaffExtras` (leave, calendar, tasks, clearance lines), `ExpenseRules` (budgets, duplicates, cash, bills, renewals, CSV), `Zatca` (receipt QR) and `Match` (`bestMatch`) port `staffExtras.ts`, `expenses.ts`, `zatca.ts` and `match.ts`; `Reminders` ports the `assets.ts` rules; `Nationalities` ports `nationalities.ts`; `ReminderPlanner` plans the reminder notifications. `Seed` ports `seed.ts`; `SeedExtras` / `SeedMore` add the other sample data. |
 | Storage | `Services/Storage` | **SwiftData, local store only** (`ModelConfiguration(cloudKitDatabase: .none)`, no iCloud entitlements). One `RecordEntity` per Supabase record: `collection`, `recordID`, raw `json`, `serverUpdatedAt`, `dirty`, `deleted`, `changeSeq`. The UI reads decoded structs from `HouseholdStore.data`. |
 | Unknown fields | `Models/JSONValue.swift` | Saving a model merges it over the stored JSON (`UnknownFields`), so fields a newer web/Android version added are kept, including inside nested objects. Records of unknown collections are stored and kept untouched. |
 | Store | `Services/HouseholdStore*.swift` | `@Observable @MainActor`. `save(_:)` / `delete(_:)` update memory and SwiftData and mark the row dirty; domain actions (`markPaid`, `addRaise`, `addLoan`, `extendContract`, `completeJob`, `setQuantity`, `finishStockCheck`, …) build on them. |
@@ -127,7 +127,10 @@ their cash and their quick actions.
   More › Staff tasks lists everyone's.
 - **Clearance letter** (مخالصة نهائية): starting lines from `defaultClearanceLines`, editable
   owed/deducted lines and totals, the legal note, the exact English and Arabic letter templates from
-  `clearance.tsx` (fixed-language strings and dates whatever the app language), two signature pads
+  `clearance.tsx` (fixed-language strings and dates whatever the app language). The nationality reads
+  as an adjective in each language ("of Filipino nationality" / "الجنسية الفلبينية", values not in the
+  list stay as typed), and the Arabic letter uses the household's Arabic name (then the English name,
+  then "منزلنا"), two signature pads
   (SVG path data on a 300×120 box, the web's format), save, and an A4 PDF (ImageRenderer) to share
   or print (`UIPrintInteractionController`).
 - Sheets: mark paid, raise, loan, deduction, benefit, document (VisionKit scanner → PDF, Photos,
@@ -179,7 +182,14 @@ which marks a working asset "needs repair", or *Dismiss*), Service providers, Pr
 (count screen, auto shopping list), Shopping list, Staff calendar, Staff tasks, **Activity log**
 (the server's `activity` table with member names; "Nothing yet" without an account), Settings
 (incl. **Invite an Admin**, which inserts into `household_invites` and shows the code to share,
-and **Reminders**).
+**Reminders**, and the **household name in English and Arabic** for Admins, or anyone in sample-data
+mode: connected Admins save with `PATCH /rest/v1/households?id=eq.<id>` `{name, name_ar}`, then it's
+kept on the device; both names load at sign-in). In Arabic the app shows the Arabic household name
+wherever the name appears (Home title, Settings).
+
+**Nationalities** — `Logic/Nationalities.swift` ports `src/lib/nationalities.ts` (same list,
+spellings and matching: case, spaces, alef forms, Arabic diacritics and tatweel). The staff profile
+subtitle shows the country in the app's language ("الفلبين" in Arabic).
 
 **Shopping list** — the stock-check line ("Stock checked 2 hours ago by …"), **I'm going shopping**
 for Admins (gives the person who checks stock there a one-off stock-check task for today: whoever
@@ -218,7 +228,8 @@ name matching, leave/tasks/clearance, budgets, duplicates, unusual bills, renewa
 paths, deep links, and the store actions (cash deduction on approval, bill payment, renewal,
 budgets, report → repair job, task ticks and stock-check completion), photo/document JSON and
 `dataUrl` stripping, file names and folders, data URLs, the reminder plan (offset days, passed days
-skipped, paid salaries, the limit), auto-correct (device match, server answer), the shopping list
+skipped, paid salaries, the limit), nationalities (the web's `nationalities` tests), the household
+name fallbacks and the clearance letter's nationality and names, auto-correct (device match, server answer), the shopping list
 add and "I'm going shopping". Expected values were produced by running the web's `src/lib/*.ts`
 with Node.
 
@@ -262,7 +273,7 @@ with Node.
   and passport schedules; the other schedules start the day Home first shows the item.
 - Expense notes, report descriptions and shopping items use auto-correct, as on the web. Task notes
   and store names (also listed in FEATURES.md) aren't corrected on the web yet, so not here either.
-- The store page goes beyond the web (whose store page is only the form), as asked for the iOS app.
+- The store page matches the web's store page (`src/app/stores/[id].tsx`).
 
 ## Unverified APIs
 
@@ -304,6 +315,8 @@ Written from memory of the iOS 26 SDK; check these first if the build fails:
   `UIGraphicsImageRenderer` with `format.scale = 1`, `NSCache` on the main actor, `PDFView` /
   `PDFDocument(url:)` in a `UIViewRepresentable`, `.fileImporter(allowedContentTypes: [.pdf, .image])`
   with security-scoped URLs.
+- `PATCH /rest/v1/households?id=eq.<id>` with `Prefer: return=minimal` for the household names
+  (row-level security lets only Admins change it; a non-Admin PATCH changes nothing without an error).
 - Storage REST shapes: `POST /storage/v1/object/sign/<bucket>/<path>` with `{"expiresIn": 3600}`
   answering `{"signedURL": "/object/sign/…?token=…"}` (made absolute under `/storage/v1`), and
   `DELETE /storage/v1/object/<bucket>` with `{"prefixes": [paths]}`.

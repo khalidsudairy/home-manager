@@ -125,7 +125,7 @@ struct HomeView: View {
         if !auth.isAdmin, let me = store.staff(auth.session?.staffId) {
             return L.t("staffHello", "name", String(me.name.split(separator: " ").first ?? ""))
         }
-        return store.preferences.householdName.isEmpty ? L.t("ourHome") : store.preferences.householdName
+        return HouseholdName.display(store.preferences)
     }
 
     private var greeting: String {

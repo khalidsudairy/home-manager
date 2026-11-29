@@ -113,10 +113,13 @@ final class AuthService {
             return
         }
         let households: [HouseholdRow] = (try? await client.select("households", query: [
-            .init(name: "select", value: "name"),
+            .init(name: "select", value: "name,name_ar"),
             .init(name: "id", value: "eq.\(member.householdId)"),
         ])) ?? []
-        if let name = households.first?.name { store.preferences.householdName = name }
+        if let household = households.first {
+            store.preferences.householdName = household.name
+            store.preferences.householdNameAr = household.nameAr ?? ""
+        }
         finish(AccountSession(
             email: tokens.email ?? email,
             userId: tokens.userId,
@@ -139,6 +142,21 @@ final class AuthService {
         Task { await sync.syncNow() }
     }
 
+    // MARK: - Household names
+
+    /// `saveHouseholdNames` in sync/auth.ts: connected Admins update `households` (name and
+    /// name_ar), then the names are kept on this device. In sample-data mode only the device copy.
+    func saveHouseholdNames(name: String, nameAr: String) async throws {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let nameAr = nameAr.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let client, let session, !session.isPreview {
+            let body = try JSONEncoder().encode(HouseholdNamesPatch(name: name, nameAr: nameAr))
+            try await client.update("households", body: body, filters: [.init(name: "id", value: "eq.\(session.householdId)")])
+        }
+        store.preferences.householdName = name
+        store.preferences.householdNameAr = nameAr
+    }
+
     // MARK: - Household setup (first Admin sign-in)
 
     /// `rpc('create_household', {household_name, admin_name})`, then adds the first property
@@ -150,6 +168,7 @@ final class AuthService {
         let params = try JSONEncoder().encode(["household_name": name, "admin_name": adminName])
         let householdId: String = try await client.rpc("create_household", params: params)
         store.preferences.householdName = name
+        store.preferences.householdNameAr = ""
         finish(AccountSession(email: tokens.email ?? email, userId: tokens.userId, role: .admin, displayName: adminName,
                               householdId: householdId, propertyIds: [], isPreview: false))
         store.batch {
@@ -333,6 +352,22 @@ private struct MemberRow: Decodable, Sendable {
 
 private struct HouseholdRow: Decodable, Sendable {
     var name: String
+    var nameAr: String?
+
+    enum CodingKeys: String, CodingKey {
+        case name
+        case nameAr = "name_ar"
+    }
+}
+
+private struct HouseholdNamesPatch: Encodable, Sendable {
+    var name: String
+    var nameAr: String
+
+    enum CodingKeys: String, CodingKey {
+        case name
+        case nameAr = "name_ar"
+    }
 }
 
 private struct UserSettingsRow: Codable, Sendable {
