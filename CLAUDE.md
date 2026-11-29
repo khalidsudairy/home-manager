@@ -1,16 +1,32 @@
 # Home Manager
 
-An app to run a household in Saudi Arabia: household staff, expenses, assets, maintenance, service providers, staff tasks and inventory, across one or more properties (e.g. Home and Farm). Web app first, then iPhone and Android.
+An app to run a household in Saudi Arabia: household staff, expenses, assets, maintenance, service providers, staff tasks, inventory and home projects, across one or more properties (e.g. Home and Farm). Web app first, then iPhone and Android, from one Expo codebase.
 
 ## Read first
 
 - [`docs/FEATURES.md`](docs/FEATURES.md): the feature plan and every decision so far. It is the source of truth for scope.
-- [`docs/DESIGN.md`](docs/DESIGN.md): look and feel (Airbnb-inspired, 8 accent colors, light/dark).
-- [`docs/design/style-mockup.html`](docs/design/style-mockup.html): visual mockup of the style.
+- [`docs/DESIGN.md`](docs/DESIGN.md): look and feel (Airbnb-inspired, 8 accent colors, light/dark). Tokens live in `src/theme/tokens.ts`; keep both in sync.
+- [`AGENTS.md`](AGENTS.md): Expo-specific rules (Expo changes every SDK; check versioned docs, use `npx expo install`).
 
 ## Status
 
-Planning. No app code yet. The tech stack in FEATURES.md is a proposal, not confirmed.
+Household staff is built as a working preview with sample data stored on the device. The owner reviews it, then everything else in FEATURES.md gets built.
+
+## Code map
+
+- `src/app/` — screens (Expo Router). `(tabs)/` holds Home, Staff, Expenses, Assets, Profile. `staff/[id]/` holds the profile and its forms.
+- `src/components/` — shared UI (`ui.tsx`), icons, forms, chart, tab bar.
+- `src/data/` — types, Zustand store (persisted), sample data, hooks.
+- `src/lib/` — pure logic: dates and payroll (salary by month, loans, alerts).
+- `src/i18n/` — English and Arabic strings; `useI18n()` gives `t`, plurals, money and dates.
+- `scripts/build-preview.mjs` — turns the web export into one self-contained HTML page.
+
+## Commands
+
+- `npx tsc --noEmit` — type-check (run before every commit).
+- `npx expo start --web` — run locally.
+- `npm run build:preview` — web export + single-file preview in `preview/`.
+- In cloud sessions `npx expo install` needs `EXPO_OFFLINE=1` (api.expo.dev is blocked).
 
 ## Working with the owner
 
@@ -24,4 +40,5 @@ Planning. No app code yet. The tech stack in FEATURES.md is a proposal, not conf
 - Money is in SAR. Use Saudi terms: iqama (residence permit), istimara (vehicle registration), Fahas (vehicle inspection), ZATCA e-invoice QR codes.
 - Domestic workers fall under Saudi Arabia's Domestic Workers Regulation, not the general Labor Law. Never invent legal rules for the clearance letter or leave entitlements; check the current regulation and say where a rule comes from.
 - Only Admins can see salaries, loans, staff documents and clearance letters. Staff only see staff features for the properties they work at.
-- Arabic and English must both work, including right-to-left layout.
+- Arabic and English must both work, including right-to-left layout. Every string goes through `src/i18n/strings.ts` in both languages.
+- Sample people and numbers are invented; never present them as real records.

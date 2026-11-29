@@ -46,12 +46,21 @@ Each accent has four values. `accent` → `accent-end` is the gradient on primar
 | **Graphite** | Light | `#3D3D3D` | `#1A1A1A` | `#222222` | `#FFFFFF` |
 | | Dark | `#EDEDED` | `#BDBDBD` | `#F5F5F5` | `#121212` |
 
-Status colors (overdue, paid, warning) are separate from the accent and will be defined when the first screens are built.
+### Status colors
+
+Separate from the accent, so "overdue" looks the same whatever color a person picks.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `danger` / `dangerSoft` | `#C62F2F` / `#FDE8E8` | `#FF7A7A` / `#3A1C1C` | Unpaid, expired, within 30 days |
+| `warning` / `warningSoft` | `#9A5800` / `#FDF0DC` | `#F2B24C` / `#3A2C14` | Within 90 days, loan balance left |
+| `success` / `successSoft` | `#1E7B45` / `#E3F4EA` | `#4CC38A` / `#173226` | Paid, valid, raises |
 
 ## Typography
 
 - **Font:** [Figtree](https://fonts.google.com/specimen/Figtree) (free, Google Fonts). Airbnb's own font can't be used in other apps; Figtree has the same friendly, rounded feel.
-- **Arabic:** pairing font to decide.
+- **Arabic:** [IBM Plex Sans Arabic](https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic). On the web one font stack covers both scripts; on phones the app switches family by language.
+- Dates use the Gregorian calendar with Latin digits in both languages; iqama expiry also shows the Hijri date.
 
 | Role | Size | Weight |
 |---|---|---|

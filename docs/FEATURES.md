@@ -1,6 +1,6 @@
 # Home Manager — Feature Plan
 
-Status: **planning, no code yet**. Last updated 29 Nov 2026.
+Status: **preview of Household staff built** (sample data, stored on the device). Waiting for the owner's OK to build everything else. Last updated 29 Nov 2026.
 
 This is the source of truth for what the app does. When a decision changes, update this file in the same pull request.
 
@@ -11,7 +11,24 @@ The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, is
 ## Platforms
 
 - Web app first, then iPhone and Android apps.
-- **Proposed stack (not yet confirmed):** one codebase with Expo (React Native + Expo Router) for web, iOS and Android; Supabase for accounts, database and file storage; Vercel for web preview links on every pull request.
+- **Stack (in use):** one codebase with Expo SDK 58 (React Native + Expo Router) for web, iOS and Android. State lives in a Zustand store saved on the device.
+- **Server (not built yet):** Supabase is the proposed home for accounts, the database and file storage once sign-up opens. Vercel can give web preview links on every pull request.
+
+---
+
+## Households, sign-in and rollout
+
+- **Many households from day one.** Every record belongs to a household; households never see each other's data.
+- **One login belongs to one household.** A worker employed by two families gets a separate login from each family.
+- **Rollout:** the owner uses it alone first. Later, extended family and friends can sign up. Free, no billing for now.
+- **Admins** sign in with email and password, with password reset by email.
+- **Staff** sign in with a username and PIN that an Admin creates and can reset or remove.
+- No text-message codes for now (cost per message and sender-name registration in Saudi Arabia).
+
+## Build order
+
+1. **Version 1 (preview built):** the base (household, properties, Admin sign-in, Arabic and English, Appearance) and Household staff core: profiles, length of service, salary paid/unpaid, raises with chart, deductions, loans, payment totals, extra benefits, iqama/passport/contract dates with reminders on Home, contract extensions, staff documents list.
+2. **After the owner's OK:** everything else in this plan, in one go.
 
 ---
 
@@ -175,6 +192,21 @@ Anything at a property worth tracking.
 
 ---
 
+## 8. Home projects
+
+From the owner's Notion "Home Center" and "Future Home" pages.
+- Projects such as landscaping, a house facelift, roof work or interior design.
+- Budget vs. spent (linked to Expenses), contractors (linked to Service providers), quotes, timeline, photos and notes.
+
+## Added from the owner's Notion
+
+- **Subscriptions** (Expenses › bills): streaming, apps, memberships; renewal date, price, reminder.
+- **House plans and drawings** (Assets › the property itself): AutoCAD and PDF drawings, original contracts.
+- **Smart home devices** (Assets type): hubs and devices such as Aqara, Alexa and Home Assistant, with the app each uses.
+- **Wishlist** (Assets): things to buy later, with links and expected price.
+
+---
+
 ## Later ideas (not in the first version)
 
 - Staff request leave in the app; an Admin approves.
@@ -182,7 +214,5 @@ Anything at a property worth tracking.
 
 ## Open questions
 
-- Confirm the tech stack.
 - Which extra languages staff need.
-- Arabic font to pair with Figtree.
-- Which feature to build first.
+- When to set up the server (Supabase) and where to host the web app.
