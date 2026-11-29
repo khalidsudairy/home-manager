@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Assignment
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Inventory2
@@ -175,7 +175,7 @@ fun ShoppingScreen() {
             Column(Modifier.padding(top = Space.lg), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 SoftCard {
                     Row(horizontalArrangement = Arrangement.spacedBy(Space.md), verticalAlignment = Alignment.CenterVertically) {
-                        IconTile(Icons.Outlined.Assignment, if (stale) Tone.warning else Tone.success)
+                        IconTile(Icons.AutoMirrored.Outlined.Assignment, if (stale) Tone.warning else Tone.success)
                         Text(lineText, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -185,7 +185,7 @@ fun ShoppingScreen() {
                                 message = who?.let { requestedTemplate.replace("\u0000", it.name) } ?: noChecker
                             }, icon = Icons.Outlined.ShoppingCart, modifier = Modifier.weight(1f))
                         }
-                        SecondaryButton(stringResource(R.string.countStock), onClick = { nav.go(StockCheckRoute(target)) }, icon = Icons.Outlined.Assignment, modifier = Modifier.weight(1f))
+                        SecondaryButton(stringResource(R.string.countStock), onClick = { nav.go(StockCheckRoute(target)) }, icon = Icons.AutoMirrored.Outlined.Assignment, modifier = Modifier.weight(1f))
                     }
                 }
                 message?.let { Note(it) }

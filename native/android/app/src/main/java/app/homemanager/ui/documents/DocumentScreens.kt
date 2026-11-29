@@ -35,6 +35,7 @@ import app.homemanager.ui.components.ChoiceChips
 import app.homemanager.ui.components.DateInput
 import app.homemanager.ui.components.DeleteButton
 import app.homemanager.ui.components.FormScreen
+import app.homemanager.ui.components.RemovedScreen
 import app.homemanager.ui.components.GradientButton
 import app.homemanager.ui.components.KeyValue
 import app.homemanager.ui.components.Note
@@ -64,7 +65,7 @@ fun DocumentScreen(documentId: String) {
     val scope = rememberCoroutineScope()
     val doc = rememberStoreState().data.documents.firstOrNull { it.id == documentId }
     if (doc == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     var failed by remember { mutableStateOf(false) }

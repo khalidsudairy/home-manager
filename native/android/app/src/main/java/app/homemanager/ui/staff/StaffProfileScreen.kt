@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.*
@@ -211,7 +212,7 @@ private fun Segments(selected: ProfileSegment, onSelect: (ProfileSegment) -> Uni
         Triple(ProfileSegment.loans, R.string.segLoans, Icons.Outlined.Savings),
         Triple(ProfileSegment.benefits, R.string.segBenefits, Icons.Outlined.CardGiftcard),
         Triple(ProfileSegment.leave, R.string.segLeave, Icons.Outlined.FlightTakeoff),
-        Triple(ProfileSegment.tasks, R.string.segTasks, Icons.Outlined.Assignment),
+        Triple(ProfileSegment.tasks, R.string.segTasks, Icons.AutoMirrored.Outlined.Assignment),
         Triple(ProfileSegment.papers, R.string.segPapers, Icons.Outlined.Description),
     )
     PrimaryScrollableTabRow(

@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -331,7 +332,7 @@ fun PapersTab(staff: Staff, onExtend: () -> Unit) {
                     fmt.date(d.addedOn),
                 ).joinToString(" · "),
                 leading = { IconTile(documentIcon(d.type)) },
-                trailing = if (days != null && days <= 90) ({ StatusBadge(expiryText(days, d.expiry ?: today), toneForDays(days)) }) else null,
+                trailing = if (days != null && days <= 90) ({ StatusBadge(expiryText(days, d.expiry), toneForDays(days)) }) else null,
                 divider = i > 0,
                 chevron = true,
                 onClick = { nav.go(DocumentRoute(d.id)) },
@@ -409,7 +410,7 @@ fun TasksTab(staff: Staff) {
             ListRow(
                 title = x.title,
                 subtitle = stringResource(repeatLabel(x.repeat)),
-                leading = { IconTile(if (x.kind == StaffTaskKind.stockCheck) Icons.Outlined.Assignment else Icons.Outlined.Check) },
+                leading = { IconTile(if (x.kind == StaffTaskKind.stockCheck) Icons.AutoMirrored.Outlined.Assignment else Icons.Outlined.Check) },
                 divider = i > 0,
                 chevron = true,
                 onClick = { nav.go(TaskRoute(taskId = x.id)) },

@@ -87,6 +87,7 @@ import app.homemanager.ui.components.Choice
 import app.homemanager.ui.components.ChoiceChips
 import app.homemanager.ui.components.DateInput
 import app.homemanager.ui.components.FormScreen
+import app.homemanager.ui.components.RemovedScreen
 import app.homemanager.ui.components.FormSheet
 import app.homemanager.ui.components.GradientButton
 import app.homemanager.ui.components.IconTile
@@ -203,7 +204,7 @@ fun AssetDetailScreen(assetId: String) {
     val myName = currentPersonName()
     val asset = data.assets.firstOrNull { it.id == assetId }
     if (asset == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     var photoError by remember { mutableStateOf<String?>(null) }
@@ -631,7 +632,7 @@ fun StickerScreen(assetId: String) {
     val data = rememberStoreState().data
     val asset = data.assets.firstOrNull { it.id == assetId }
     if (asset == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     val link = "homemanager://assets/${asset.id}"

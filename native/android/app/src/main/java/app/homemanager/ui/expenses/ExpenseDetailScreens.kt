@@ -73,6 +73,7 @@ import app.homemanager.ui.components.CorrectedFrom
 import app.homemanager.ui.components.DateInput
 import app.homemanager.ui.components.DeleteButton
 import app.homemanager.ui.components.FormScreen
+import app.homemanager.ui.components.RemovedScreen
 import app.homemanager.ui.components.GradientButton
 import app.homemanager.ui.components.IconTile
 import app.homemanager.ui.components.KeyValue
@@ -118,7 +119,7 @@ fun ExpenseDetailScreen(expenseId: String) {
     val me = actingStaff()
     val expense = data.expenses.firstOrNull { it.id == expenseId }
     if (expense == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     val store = data.stores.firstOrNull { it.id == expense.storeId }
@@ -342,7 +343,7 @@ fun BillScreen(billId: String) {
     val today = rememberToday()
     val bill = data.bills.firstOrNull { it.id == billId }
     if (bill == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     val history = Spending.statementsFor(data.billStatements, bill.id)
@@ -425,7 +426,7 @@ fun SubscriptionScreen(subscriptionId: String?) {
     val today = rememberToday()
     val existing = data.subscriptions.firstOrNull { it.id == subscriptionId }
     if (subscriptionId != null && existing == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     var name by rememberSaveable { mutableStateOf(existing?.name.orEmpty()) }
@@ -504,7 +505,7 @@ fun CashScreen(staffId: String) {
     val today = rememberToday()
     val staff = data.staff.firstOrNull { it.id == staffId }
     if (staff == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     var kind by rememberSaveable { mutableStateOf(CashKind.topup) }
@@ -580,7 +581,7 @@ fun StoreFormScreen(storeId: String?) {
     val data = rememberStoreState().data
     val existing = data.stores.firstOrNull { it.id == storeId }
     if (storeId != null && existing == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     var name by rememberSaveable { mutableStateOf(existing?.name.orEmpty()) }

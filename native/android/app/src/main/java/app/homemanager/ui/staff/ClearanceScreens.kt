@@ -51,6 +51,7 @@ import app.homemanager.ui.components.Choice
 import app.homemanager.ui.components.ChoiceChips
 import app.homemanager.ui.components.DateInput
 import app.homemanager.ui.components.FormScreen
+import app.homemanager.ui.components.RemovedScreen
 import app.homemanager.ui.components.GradientButton
 import app.homemanager.ui.components.KeyValue
 import app.homemanager.ui.components.Note
@@ -135,7 +136,7 @@ fun ClearanceScreen(staffId: String) {
     val household = householdName()
     val staff = data.staff.firstOrNull { it.id == staffId }
     if (staff == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     val existing = data.clearances.firstOrNull { it.staffId == staffId }
@@ -265,7 +266,7 @@ fun StaffLoginScreen(staffId: String) {
     val scope = rememberCoroutineScope()
     val staff = rememberStoreState().data.staff.firstOrNull { it.id == staffId }
     if (staff == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     var username by rememberSaveable { mutableStateOf(staff.username ?: suggestUsername(staff.name)) }

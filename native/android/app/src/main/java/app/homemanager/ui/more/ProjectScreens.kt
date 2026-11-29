@@ -120,7 +120,7 @@ fun ProjectDetailScreen(projectId: String) {
             StatStrip(
                 listOf(
                     Stat(stringResource(R.string.budget), p.budget?.let { fmt.money(it) } ?: "—"),
-                    Stat(stringResource(R.string.spent), fmt.money(spent), if (p.budget != null && spent > (p.budget ?: 0.0)) Tone.danger else null),
+                    Stat(stringResource(R.string.spent), fmt.money(spent), p.budget?.let { b -> if (spent > b) Tone.danger else null }),
                     Stat(stringResource(R.string.status), stringResource(projectStatusLabel(p.status))),
                 ),
                 modifier = Modifier.padding(vertical = Space.md),

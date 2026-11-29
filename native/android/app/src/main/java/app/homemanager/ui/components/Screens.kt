@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -215,5 +216,16 @@ fun FormScreen(
                 content = content,
             )
         }
+    }
+}
+
+/**
+ * Shown when the record a page is for no longer exists (deleted here, or on another device). It never
+ * navigates by itself: a page that is leaving after a delete must not pop a second screen.
+ */
+@Composable
+fun RemovedScreen(onBack: () -> Unit) {
+    FormScreen(title = "", onBack = onBack) {
+        EmptyState(Icons.Outlined.Info, stringResource(R.string.itemRemoved))
     }
 }

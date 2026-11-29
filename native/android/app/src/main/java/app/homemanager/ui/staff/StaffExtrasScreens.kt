@@ -15,10 +15,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Assignment
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -101,8 +101,8 @@ fun LeaveScreen(staffId: String?) {
     var error by remember { mutableStateOf<String?>(null) }
     val s = start
     val e = end
-    val valid = Dates.isValidIsoDate(s) && Dates.isValidIsoDate(e) && s != null && e != null && s <= e
-    val clashes = if (valid && s != null && e != null) data.leaves.filter { it.staffId != who && StaffExtras.overlaps(it.start, it.end, s, e) } else emptyList()
+    val valid = s != null && e != null && Dates.isValidIsoDate(s) && Dates.isValidIsoDate(e) && s <= e
+    val clashes = if (valid) data.leaves.filter { it.staffId != who && StaffExtras.overlaps(it.start, it.end, s, e) } else emptyList()
     val invalid = stringResource(R.string.invalidDate)
     val nameOf = { id: String -> data.staff.firstOrNull { it.id == id }?.name.orEmpty() }
 
@@ -111,7 +111,7 @@ fun LeaveScreen(staffId: String?) {
         onBack = nav::back,
         footer = {
             GradientButton(stringResource(R.string.saveLeave), onClick = {
-                if (!valid || s == null || e == null || who.isEmpty()) {
+                if (!valid || who.isEmpty()) {
                     error = invalid
                 } else {
                     env.staffActions.saveLeave(who, type, s, e, note.trim().ifEmpty { null })
@@ -126,9 +126,8 @@ fun LeaveScreen(staffId: String?) {
         ChoiceChips(stringResource(R.string.leaveType), LeaveType.entries.map { Choice(it, stringResource(leaveLabel(it))) }, type) { type = it }
         DateInput(stringResource(R.string.fromLabel), start, { start = it })
         DateInput(stringResource(R.string.toLabel), end, { end = it }, error = error)
-        if (valid && s != null && e != null) StatusBadge(plural(R.plurals.days, StaffExtras.leaveDays(s, e)), Tone.accent)
-        for (c in clashes) {
-            if (s == null || e == null) break
+        if (valid) StatusBadge(plural(R.plurals.days, StaffExtras.leaveDays(s, e)), Tone.accent)
+        if (valid) for (c in clashes) {
             Note(
                 stringResource(
                     R.string.overlapWarning,
@@ -304,7 +303,7 @@ fun TaskList(tasks: List<StaffTask>, showWho: Boolean = false, editable: Boolean
                     Box(contentAlignment = Alignment.Center) {
                         Checkbox(checked = done != null, onCheckedChange = { toggle() })
                         if (done == null && task.kind == StaffTaskKind.stockCheck) {
-                            Icon(Icons.Outlined.Assignment, contentDescription = null, tint = HomeTheme.colors.muted, modifier = Modifier.size(12.dp))
+                            Icon(Icons.AutoMirrored.Outlined.Assignment, contentDescription = null, tint = HomeTheme.colors.muted, modifier = Modifier.size(12.dp))
                         }
                     }
                 },

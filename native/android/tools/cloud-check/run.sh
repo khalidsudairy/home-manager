@@ -12,7 +12,7 @@ mkdir -p "$GEN/app/homemanager" "$GEN/checkonly"
 python3 -I "$ANDROID/tools/gen_strings.py" > /dev/null
 python3 -I "$HERE/gen_r.py" "$ANDROID/app/src/main/res/values/strings.xml" "$GEN/app/homemanager/R.kt"
 
-# AppShell's NavigationSuiteScaffold code, minus the Navigation Compose parts.
+# AppShell's NavigationSuiteScaffold code, minus the back-stack parts of Navigation Compose.
 python3 -I - "$ANDROID/app/src/main/java/app/homemanager/ui/navigation/AppShell.kt" "$GEN/checkonly/AppShellCheck.kt" <<'PY'
 import sys
 s = open(sys.argv[1]).read()
@@ -24,7 +24,7 @@ s = s.replace("import app.homemanager.R\n", "import app.homemanager.R\nimport ap
 s = s.replace("    val controller = rememberNavController()\n    val nav = remember(controller) { AppNav(controller) }", "    val nav = remember { AppNav() }")
 s = s.replace("    val entry by controller.currentBackStackEntryAsState()\n", "")
 s = s.replace("tabs.firstOrNull { spec -> entry?.destination?.hierarchy?.any { it.hasRoute(spec.graph) } == true }?.tab ?: lastTab", "tabs.firstOrNull { false }?.tab ?: lastTab")
-s = s.replace("            AppNavHost(nav)\n", "").replace("fun AppShell(", "fun AppShellCheck(")
+s = s.replace("fun AppShell(", "fun AppShellCheck(")
 open(sys.argv[2], "w").write(s)
 PY
 

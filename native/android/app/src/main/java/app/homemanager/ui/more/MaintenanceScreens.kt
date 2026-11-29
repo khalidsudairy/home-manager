@@ -58,6 +58,7 @@ import app.homemanager.ui.components.CorrectedFrom
 import app.homemanager.ui.components.DateInput
 import app.homemanager.ui.components.DeleteButton
 import app.homemanager.ui.components.FormScreen
+import app.homemanager.ui.components.RemovedScreen
 import app.homemanager.ui.components.GradientButton
 import app.homemanager.ui.components.IconTile
 import app.homemanager.ui.components.KeyValue
@@ -232,7 +233,7 @@ fun JobDetailScreen(jobId: String) {
     val today = rememberToday()
     val job = data.jobs.firstOrNull { it.id == jobId }
     if (job == null) {
-        nav.back()
+        RemovedScreen(nav::back)
         return
     }
     val logs = data.jobLogs.filter { it.jobId == jobId }.sortedByDescending { it.date }

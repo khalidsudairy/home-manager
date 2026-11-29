@@ -2,6 +2,7 @@ package app.homemanager.ui.more
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -72,7 +73,7 @@ fun MoreScreen() {
                 Triple(Icons.Outlined.Handyman, R.string.projects, ProjectsRoute as Any),
                 Triple(Icons.Outlined.ShoppingCart, R.string.shoppingAndStock, ShoppingRoute as Any),
                 Triple(Icons.Outlined.CalendarMonth, R.string.staffCalendar, CalendarRoute as Any),
-                Triple(Icons.Outlined.Assignment, R.string.staffTasks, TasksRoute as Any),
+                Triple(Icons.AutoMirrored.Outlined.Assignment, R.string.staffTasks, TasksRoute as Any),
             )
             items(features.size) { i ->
                 val (icon, label, route) = features[i]

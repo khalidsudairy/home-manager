@@ -201,7 +201,7 @@ class AndroidPlatform(private val context: Context, private val media: MediaFile
         // The WebView must live until the print dialog has its pages.
         val holder = remember { arrayOfNulls<WebView>(1) }
         return remember(ctx) {
-            { jobName, html ->
+            { jobName: String, html: String ->
                 val web = WebView(ctx)
                 holder[0] = web
                 web.webViewClient = object : WebViewClient() {

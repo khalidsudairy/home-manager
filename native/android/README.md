@@ -42,58 +42,79 @@ Rebuild after changing them. They end up in `BuildConfig.SUPABASE_URL` / `BuildC
 
 ## What is in the app
 
-| Area | Status |
+Every feature of the web app (`src/app`) is built. The web screens were ported one by one; the store
+rules behind them (`src/data/store.ts`, `src/lib/*.ts`) live in `data/actions` and `logic`.
+
+| Area | What it does |
 |---|---|
 | Sign-in | Admin email + password, create account, password reset email, Staff username + PIN, set up or join a household, sample mode |
-| Shell | `NavigationSuiteScaffold`: bottom bar on phones, navigation rail on medium widths, permanent drawer on expanded widths. Tabs: Home, Staff, Expenses, Assets, More. Staff logins get Shopping instead of Staff |
-| Property switcher | Top-app-bar icon button with a dropdown (All + each property, check on the current one, "Add property" for Admins); hidden with one property. On Home, Staff, Expenses, Assets, Shopping (also Maintenance and Projects) |
-| Home | Greeting, "Needs attention" cards (unpaid salaries from the 25th, iqama/passport/contract within 60 days, maintenance due within a week, low stock), this month's payroll, salaries paid, loans outstanding, spending this month |
-| Household staff | List with payroll summary and alert badges, former staff. `ListDetailPaneScaffold` (list and profile side by side on tablets/foldables, predictive back on phones). Profile: hero, stat strip, tabs Pay / Raises (Canvas step chart) / Loans (progress) / Benefits / Papers (expiry badges, Hijri date under the iqama expiry, documents). Bottom "Mark paid" bar. Sheets: mark paid (with breakdown) or unpaid, add raise, loan, deduction, benefit, document (ML Kit document scanner, Photo Picker, PDF picker), extend contract. Add/edit staff |
-| Settings (More) | Appearance (System/Light/Dark cards with mini previews, 8 accent swatches + Dynamic color on Android 12+, live preview), Language (per-app locale, full RTL), Properties + add property, sync status + "Sync now", reset sample data, sign out |
-| Expenses | Grouped by month with category totals, add/edit by hand (store typed or picked, matched by name/alias or created; category, property, method, paid by, VAT, note), approve/reject staff expenses, delete, stores list + add/edit store |
-| Assets | List by type with status and nearest-date badges, wishlist, detail (key dates: warranty, istimara, insurance, Fahas; specs; vehicle info, mileage, oil change; spare parts; papers; maintenance; total cost), add/edit with vehicle fields; prices kept apart in `asset_costs` |
-| Maintenance | Due recurring jobs, open repairs, staff problem reports (make a repair job / dismiss), history; job detail with "Mark done" (logs it and moves the next due date), add/edit job |
-| Service providers | List, detail (jobs, total spent, call), add/edit |
-| Home projects | List with budget progress, detail (quotes with accept, linked expenses), add quote, add/edit project |
-| Shopping and stock | Shopping list (add, tick, clear bought), stock levels with −/+, items at or below their low level go on the list automatically, "Add low items to the list", "Stock checked 2 hours ago by Lakshmi", quick stock count screen that records a `stock_checks` entry |
-| Sync | `SyncService`: pull `records` with `updated_at > since` in pages of 1000, apply, push local changes as upserts (`deleted: true` for deletes); runs while the app is open, soon after each change and every minute |
-
-### Not built yet (data is stored and synced, but there is no screen)
-
-- Staff logins management (the `AuthService.createStaffLogin / resetStaffPin / removeStaffLogin` calls exist), inviting another Admin (only joining with a code is built).
-- Leave and the staff calendar, staff daily tasks (including opening the stock count from a `stockCheck` task; use "Count stock now" in Shopping for now), the clearance letter.
-- Bills, subscriptions, budgets and staff cash screens; expense charts beyond category totals; CSV export.
-- Receipt scanning (ZATCA QR / OCR), auto-correct, photos of people and assets, asset document upload, QR stickers.
-- Reminders / push notifications, activity log, staff problem-report form.
-- Retrying a failed document upload (the file stays on the phone and the record has no `path`).
+| Shell | `NavigationSuiteScaffold`: bottom bar on phones, navigation rail on medium widths, permanent drawer on expanded widths. Tabs: Home, Staff, Expenses, Assets, More; staff logins get Shopping instead of Staff. "Previewing as …" banner while an Admin previews as staff |
+| Property switcher | Top-app-bar icon button with a dropdown (All + each property, check on the current one, "Add property" for Admins); hidden with one property |
+| Home | "Needs attention" cards in the web's order (`logic/Attention.kt`: people and pay, then cars, bills and maintenance, then the rest; soonest first): unpaid salaries, iqama/passport/contract, maintenance, bills due within a week, subscriptions renewing, car papers/oil/warranties, pending expenses, problem reports, low stock, leave overlaps. This month (spending with budgets at risk, payroll, salaries paid, loans, on leave today) and quick actions. Staff home: today's tasks, my cash, quick actions, upcoming leave |
+| Household staff | List and profile side by side on tablets (`ListDetailPaneScaffold`). Profile photo (hero and list). Tabs Pay / Raises / Loans / Benefits / **Leave** (allowance left, days taken by type) / **Tasks** / Papers (expiry badges, Hijri date under the iqama, clearance letter, staff login, documents that open in the viewer). Add/edit staff with photo (pick or take) and leave allowance |
+| Leave and calendar | Add leave with the number of days and a warning when it overlaps someone else's; month calendar (Sunday first) with who is off, clashes highlighted, upcoming leave |
+| Staff tasks | Daily, on certain weekdays, or once; all staff's tasks today; a stock-check task opens the count and ticks itself when the count is finished |
+| Clearance letter | English and Arabic side by side (the web's wording), editable owed/deducted lines (suggested: unpaid salary and loans left only; legal amounts are for the Admin to add, with the legal note), two signature pads stored as the web's SVG path data, print or save as PDF through the system print dialog |
+| Staff logins, invites | Create, reset PIN or remove a staff login (`staff-login` function); invite another Admin (one-time code); household name |
+| Expenses | Overview (month picker, total vs last month, donut by category with "include salaries", budgets, top stores, by person, by property, last 6 months bars, recent, CSV export via the share sheet), Bills (due, all bills, unusual-bill flag), Subscriptions (monthly total), Staff cash, Stores. Staff see "My expenses" and their cash |
+| Expense form | Store picker (as you type, other spellings, closest match, add new store), category, property, method, paid by, note (auto-corrected), VAT, link to an asset or project, duplicate warning with "Save anyway". Expense page with approve/reject (an approved staff-cash purchase comes out of their cash once), edit, delete |
+| Receipt scanning | ZATCA e-invoice QR with the camera (Google code scanner) or from a photo of the receipt (ML Kit), or pasted text; "Try an example". The store is matched by VAT number, then by name |
+| Bills, subscriptions, budgets, cash, stores | Bill page with a 12-month chart (unusual months in red), add a month, Mark paid creates the expense. Subscription form with "Renewed" (logs the expense, moves the date). Budgets per category. Give/return cash and history. Store page: name, icon, color, default category, VAT number, other spellings |
+| Assets | Two-column grid with cover photos and date badges, filter by type, wishlist. Asset page: swipeable photo hero with "1 / N", value now and total cost of ownership, report a problem, Photos (add, take, make cover, remove), key dates, vehicle (mileage reading, oil done, fines and accidents), smart-device info, spare parts with "Add to shopping list", maintenance, linked expenses, documents (photo or PDF), QR sticker (print four) |
+| Maintenance | Due / Repairs / Reports (with the photo; tap to open it full size; make a repair job or dismiss) / History. Job page: Mark done with cost, optionally added as an expense; edit; delete. Add/edit job (prefilled from an asset) |
+| Problem reports | Staff and Admins, with an optional photo and auto-corrected text |
+| Shopping and stock | Stock-check line ("Stock checked 2 hours ago by Lakshmi", or stale), "I'm going shopping" (asks the right person for a stock check today), Count stock, add with auto-correct ("already on the list", "matched …"), tick/clear bought, stock −/+, low items go on the list, add/edit stock items. Staff see only their properties |
+| Files | `household-files/<householdId>/<folder>/<name>` with 1-hour signed URLs (cached); in sample mode files up to 2 MB stay on the phone as a `data:` URL and are never pushed |
+| Reminders | A daily WorkManager job posts one notification with today's reminder days (`logic/Reminders.kt`), in the app's language. Asks for the notification permission once (Android 13+) |
+| Activity log | Who changed what and when (last 300, on this device) |
+| Deep links | `homemanager://assets/<id>` (the QR stickers) opens the asset |
+| Sync | `SyncService`: pull `records` with `updated_at > since` in pages of 1000, apply, push local changes as upserts (`deleted: true` for deletes); runs while the app is open |
 
 ## Decisions made while building (owner was asleep)
 
 - **Versions:** Kotlin 2.3.21, kotlinx.serialization 1.11.0, coroutines 1.10.2 and Ktor 3.4.3 match what
   supabase-kt 3.6.0 is built with (checked on Maven Central). AGP 8.13 with the classic
   `kotlin-android` plugin rather than AGP 9's built-in Kotlin, because its DSL is the one I am sure of.
-- **Sample data** is a port of the web app's current `buildSeed()` (4 staff, Home + Farm, expenses,
-  bills, assets, jobs, providers, projects, stock, one stock check), relative to today.
+- **Sample data** is a port of the web app's `buildSeed()` (4 staff, Home + Farm, expenses, bills,
+  assets, jobs, providers, projects, stock, one stock check), relative to today. The parity test checks
+  it field for field against the web's own seed.
 - **Unknown JSON fields are kept.** Every record is stored as raw JSON. Saving merges the new values over
   it: unknown keys stay (top level, nested objects, and list items with the same `id`); a known optional
   field that was cleared is removed. Records this version cannot read (for example a new enum value from a
   newer app) are kept, re-synced untouched and hidden from the screens (More shows a note).
 - **Sync order** follows DATA_MODEL.md (pull, apply, push). A pulled row is skipped while the same record
   has an unpushed local change, so the local edit wins until it is pushed (last write wins).
-- **Numbers:** whole amounts are written as `2500`, not `2500.0`. On screen, money shows up to two
-  decimals (the web rounds to whole SAR). All digits are Latin; dates are Gregorian with Arabic month
-  names in Arabic; the iqama Hijri date uses Umm al-Qura via ICU.
+- **Numbers and dates:** whole amounts are written as `2500`, not `2500.0`; timestamps like JavaScript's
+  `toISOString()` (`…T10:00:00.000Z`). On screen all digits are Latin; dates are Gregorian with Arabic
+  month names in Arabic; the iqama Hijri date uses Umm al-Qura via ICU.
 - **Documents** use `ownerType` / `ownerId` from types.ts; an old `staffId`-only document still shows.
-  Files are copied to the app's private storage and, with Supabase, uploaded to
-  `household-files/<household>/staff/<staffId>/<docId>-<file>`.
+  Files are saved like the web (`src/sync/files.ts`): `staff/<id>/<docId>-<file>`, `assets/<id>/…`
+  (asset photos `assets/<id>/<photoId>.jpg`), profile photos `staff/<id>/photo-<time>.jpg`. Photos are
+  shrunk to 1600 px JPEG (quality 0.78) and turned upright. If an upload fails, nothing is saved and the
+  web's message is shown.
+- **Problem-report photos** use `ProblemReport.photo` (same as the web and iOS), stored at
+  `<householdId>/receipts/<userId>/report-<reportId>.jpg`, because the storage rules only let staff
+  upload under `receipts/<their id>/`. Admins see a thumbnail in Maintenance › Reports and tap it to open
+  the full photo.
+- **Receipt store match:** a receipt's store is picked by VAT number, then by the closest name (the web
+  only suggests the name match; here it is pre-selected and can be changed).
+- **Reminder days** (`logic/Reminders.kt`): iqama 60/30/7, passport 90/60/30, contract 60/30/7 days
+  before (FEATURES.md); car papers, warranties and maintenance 30/7/1; bills 3/1; subscriptions 3/1;
+  unpaid salaries on the 25th and the 1st; everything also on the day itself and weekly once overdue.
+  FEATURES.md gives only the iqama, passport and contract defaults; the others are my choice.
+- **Clearance letter:** the text is the web's, word for word, in both languages. The app suggests only
+  unpaid salary and loans left; end-of-service and leave amounts are left for the Admin to enter (the
+  app works out no legal amounts). Signatures are drawn left to right in both languages.
 - **Dynamic color** is a 9th accent on Android 12+, saved on the phone only (`user_settings.accent` keeps
   the last design accent, so the web app is not sent a value it does not know).
-- **Material 3 Expressive** components are not used: the stable Material 3 versions available when this
-  was written may not include them, so standard Material 3 is used throughout.
+- **Material 3 Expressive** components are not used: standard Material 3 throughout.
 - **Fonts:** the system font. To use Figtree and IBM Plex Sans Arabic, add the TTFs under `res/font` and
   set the `FontFamily` in `ui/theme/Theme.kt` (`AppTypography`).
-- **Staff logins** see Home, Shopping, Expenses, Assets and More, never salaries, loans or papers.
-- **Sync runs only while the app is open** (no background work yet).
+- **Staff logins** see Home, Shopping, Expenses, Assets and More, never salaries, loans or papers, and only
+  the properties they work at.
+- **Sync runs only while the app is open.** The only background work is the daily reminder check, which
+  reads the data on the phone and sends nothing anywhere.
+- **Leave** can be added but not edited or deleted, as on the web.
 - **Built-in categories** use the same fixed ids as the web app (`cat-groceries` …), so two devices
   adding them write the same records.
 
@@ -106,17 +127,24 @@ app/src/main/java/app/homemanager/
   data/json/       JSON settings and the unknown-field merge
   data/store/      HouseholdStore (StateFlow, local file, pending changes), collections registry
   data/seed/       sample household and built-in categories
-  data/actions/    StaffActions, HouseActions (what the screens change)
+  data/actions/    StaffActions, HouseActions, ExpenseActions (what the screens change)
   data/settings/   accent, mode, language, property filter, session
-  logic/           Dates and Payroll (ports of src/lib), amounts, ids, staff-login rules, summaries
-  sync/            Supabase client, SyncService, AuthService, SessionController, FileUploader
-  platform/        Android-only: AtomicFile storage, per-app language, Hijri, pickers and scanner
+  logic/           ports of src/lib: Dates, Payroll, Spending (expenses.ts), Zatca, NameMatch (match.ts),
+                   AssetMath (assets.ts), StaffExtras; plus Attention (Home cards), Reminders,
+                   StockRules, QrCodes (ZXing), amounts, ids, staff-login rules
+  sync/            Supabase client, SyncService, AuthService, SessionController, FileUploader,
+                   FileStore (uploads / data URLs / signed URLs), Autocorrect (`autocorrect` function)
+  platform/        Android-only: AtomicFile storage, per-app language, Hijri, photo/file/camera
+                   pickers, document scanner, QR scanners, printing, sharing, ReminderWorker
   ui/theme/        DESIGN.md tokens → Material color schemes, typography, shapes
   ui/format/       money/date formatting, enum labels, expiry texts
-  ui/components/   badges, rows, stat strip, gradient button, fields, sheets, property menu
+  ui/components/   badges, rows, stat strip, buttons, fields, sheets, property menu, charts (donut,
+                   bars), stored images (Coil), signature pad, attach file
   ui/navigation/   type-safe routes, NavigationSuiteScaffold shell, NavHost
-  ui/<feature>/    signin, home, staff (+ sheets), expenses, assets, more, settings, shopping
-app/src/test/      JUnit tests (plain JVM): dates, payroll, JSON contract, store, seed, sync
+  ui/<feature>/    signin, home, staff, expenses, assets, documents, more, settings, shopping
+app/src/test/      JUnit tests (plain JVM): dates, payroll, JSON contract, store, seed, sync, actions,
+                   web parity (resources/web-expected.json)
+tools/web-expected/                               runs the web TypeScript with Node for the parity test
 app/src/main/res/  strings (en + ar, generated), themes, adaptive icon, locales_config
 tools/gen_strings.py, tools/android_strings.py   strings.xml generator
 tools/cloud-check/                                 checks that work without Google Maven
@@ -135,13 +163,18 @@ never shows Arabic-Indic digits. Keys ending in `_one … _other` become `<plura
 Done in the cloud container (no Android SDK):
 
 - `data/`, `logic/` and `sync/` compile on the JVM against the real supabase-kt 3.6.0,
-  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 41 unit tests pass**.
-- Everything under `ui/` except `navigation/AppNav.kt`, `AppNavHost.kt` and the nav-controller part of
-  `AppShell.kt` **type-checks** against Compose Multiplatform 1.8.2 desktop artifacts (Material 3,
-  adaptive 1.1.2, navigation suite, icons), with small stubs for `R`, `stringResource` and
-  `collectAsStateWithLifecycle`.
-- Not compiled: Navigation Compose wiring, `platform/`, `MainActivity`, `HomeManagerApp`,
-  `AppContainer`, Gradle/AGP scripts and resources (checked by reading only).
+  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 64 unit tests pass**.
+- **Web parity:** `WebParityTest` compares the Kotlin ports with values produced by running the web
+  app's own TypeScript (`src/lib/expenses.ts`, `zatca.ts`, `match.ts`, `assets.ts`, `staffExtras.ts`,
+  `payroll.ts`, `dates.ts`, the sample data and the Home card order) under Node:
+  `TZ=UTC node tools/web-expected/generate.mjs` writes `app/src/test/resources/web-expected.json`.
+- Everything under `ui/`, including `AppNavHost.kt` (against small Navigation stubs, so every screen is
+  called with the right argument types) and the scaffold part of `AppShell.kt`, **type-checks** against
+  Compose Multiplatform 1.8.2 desktop artifacts (Material 3, adaptive 1.1.2, navigation suite, icons,
+  Coil 3.3.0), with small stubs for `R`, `stringResource` and `collectAsStateWithLifecycle`.
+- Every `R.string` / `R.plurals` key used in Kotlin exists in both languages.
+- Not compiled: `platform/` (pickers, scanners, printing, ReminderWorker), `MainActivity`,
+  `HomeManagerApp`, `AppContainer`, `AppNav.kt`, Gradle/AGP scripts and resources (checked by reading).
 
 Re-run with `tools/cloud-check/run.sh --cache` (needs `gradle`, JDK 21, Python 3; `--cache` adds a local
 cache that retries the flaky Maven Central responses seen behind the cloud proxy).
@@ -151,7 +184,8 @@ cache that retries the flaky Maven Central responses seen behind the cloud proxy
 `gradle/libs.versions.toml`: AGP 8.13.0, Kotlin 2.3.21, compileSdk/targetSdk 36, minSdk 26,
 Compose BOM 2025.10.00 (Material 3 1.4.0), material3-adaptive 1.1.0, Navigation 2.9.0,
 activity-compose 1.10.1, appcompat 1.7.0, lifecycle 2.8.7, supabase-kt BOM 3.6.0, Ktor OkHttp 3.4.3,
-ML Kit document scanner 16.0.0-beta1. Newer stable versions should work; bump them in the catalog.
+ML Kit document scanner 16.0.0-beta1, Google code scanner 16.1.0, ML Kit barcode-scanning 17.3.0,
+ZXing core 3.5.3, Coil 3.3.0, WorkManager 2.10.1. Newer stable versions should work; bump them in the catalog.
 
 ## Unverified APIs
 
@@ -159,31 +193,42 @@ Could not be compiled against the real Android artifacts here. Most likely to ne
 
 1. **Library versions from memory** (Google Maven was blocked): AGP 8.13.0, Compose BOM 2025.10.00,
    core-ktx 1.16.0, activity-compose 1.10.1, appcompat 1.7.0, lifecycle 2.8.7, navigation 2.9.0,
-   material3-adaptive 1.1.0, ML Kit document scanner 16.0.0-beta1, compileSdk 36.
-2. **Navigation Compose type-safe routes** (`ui/navigation/AppNavHost.kt`, `AppNav.kt`, `AppShell.kt`):
-   `navigation<Graph>(startDestination = Route)`, `composable<Route>`, `toRoute<T>()`,
-   `NavDestination.hierarchy` / `hasRoute(KClass)`, `findStartDestination()`.
+   material3-adaptive 1.1.0, ML Kit document scanner 16.0.0-beta1, play-services-code-scanner 16.1.0,
+   ML Kit barcode-scanning 17.3.0, work-runtime-ktx 2.10.1, compileSdk 36.
+2. **Navigation Compose** (`ui/navigation/AppNav.kt`, `AppShell.kt`): `findStartDestination()`,
+   `NavDestination.hierarchy` / `hasRoute(KClass)`, `popBackStack` + `navigate` for "replace".
+   `AppNavHost.kt` was checked against stubs with the 2.9 shapes (`navigation<Graph>`, `composable<Route>`,
+   `toRoute<T>()`).
 3. **`NavigableListDetailPaneScaffold`** (`ui/staff/StaffListDetail.kt`): the Android-only scaffold with
-   predictive back; the rest of the adaptive 1.1 API used (`rememberListDetailPaneScaffoldNavigator`,
-   suspend `navigateTo` / `navigateBack`, `currentDestination?.contentKey`, `AnimatedPane`) was
-   type-checked through Compose Multiplatform.
+   predictive back.
 4. **Material 3 1.4 deprecations** (warnings, not errors expected):
-   `NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo` and
-   `WindowSizeClass.windowWidthSizeClass` (window-core 1.4).
-5. **ML Kit Document Scanner** (`platform/AndroidPlatform.kt`): `GmsDocumentScannerOptions`,
-   `GmsDocumentScanning.getClient(...).getStartScanIntent(activity)`,
-   `GmsDocumentScanningResult.fromActivityResultIntent(...).pdf`. Needs Google Play services.
-6. **Hijri date** (`platform/HijriFormatter.kt`): `android.icu.text.SimpleDateFormat` with
+   `NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo`, `WindowSizeClass.windowWidthSizeClass`.
+5. **Pickers and camera** (`platform/AndroidPlatform.kt`, `MediaFiles.kt`): `PickVisualMedia`,
+   `PickMultipleVisualMedia(10)`, `TakePicture` into a `FileProvider` cache file, `OpenDocument`,
+   `android.media.ExifInterface(InputStream)` for rotation, `res/xml/file_paths.xml`.
+6. **ML Kit**: Document Scanner (`GmsDocumentScanning…getStartScanIntent`,
+   `GmsDocumentScanningResult.fromActivityResultIntent(...).pdf`), Google code scanner
+   (`GmsBarcodeScanning.getClient(context, options).startScan()`), barcode scanning on a photo
+   (`InputImage.fromFilePath`, `BarcodeScanning.getClient(options).process`). Need Google Play services.
+7. **Printing**: an off-screen `WebView` + `PrintManager.print(createPrintDocumentAdapter(...))` for the
+   clearance letter and QR stickers. The SVG signatures and QR codes should print; check on a device.
+8. **Reminders**: `PeriodicWorkRequestBuilder<ReminderWorker>(1, DAYS)`, `enqueueUniquePeriodicWork(KEEP)`,
+   `NotificationCompat` with a channel, `POST_NOTIFICATIONS`; the small icon is the launcher
+   foreground for now.
+9. **Coil 3** (`ui/components/Images.kt`): `AsyncImage` with a `ByteArray` (sample-mode data URL) or a
+   signed URL through `coil-network-okhttp`.
+10. **Hijri date** (`platform/HijriFormatter.kt`): `android.icu.text.SimpleDateFormat` with
    `ULocale("ar_SA@calendar=islamic-umalqura;numbers=latn")`; falls back to `java.time.chrono.HijrahDate`.
-   Check the exact output text on a device.
-7. **Per-app language** below Android 13: `AppCompatDelegate.setApplicationLocales` with
-   `AppLocalesMetadataHolderService` (`autoStoreLocales`) and an `AppCompatActivity`.
-8. **System bars**: `enableEdgeToEdge(SystemBarStyle.auto(...) { dark })` from Compose
-   (`MainActivity.kt`).
-9. **Photo Picker / file picker**: `ActivityResultContracts.PickVisualMedia`, `OpenDocument`,
-   `PickVisualMediaRequest(...)`; `FileProvider` (`res/xml/file_paths.xml`).
-10. **Supabase at runtime**: compiled against 3.6.0, but never run against a live project:
-    `rpc(...).decodeAs<String>()` for the uuid results, `upsert { onConflict = … }`, RLS for staff logins,
-    and the `staff-login` function's response.
-11. **Release build**: R8 rules in `app/proguard-rules.pro` for kotlinx.serialization and Ktor are
+11. **Per-app language** below Android 13: `AppCompatDelegate.setApplicationLocales` with
+   `AppLocalesMetadataHolderService` (`autoStoreLocales`). Notifications and the bilingual letter use
+   `createConfigurationContext` for the language they need.
+12. **Supabase at runtime**: compiled against 3.6.0, but never run against a live project: storage
+   upload/`createSignedUrl`/download, `functions.invoke("staff-login" | "autocorrect")`,
+   `rpc(...).decodeAs<String>()`, `upsert { onConflict = … }`, RLS for staff logins.
+13. **Release build**: R8 rules in `app/proguard-rules.pro` for kotlinx.serialization and Ktor are
     a starting point; try a release build before shipping.
+
+## Notes for the web app
+
+- `nextDueAfter` in `src/lib/assets.ts` does not clamp the day: a job done on 31 August every 6 months
+  gets "2027-02-31". The Android port does the same so both apps agree; worth fixing in both.
