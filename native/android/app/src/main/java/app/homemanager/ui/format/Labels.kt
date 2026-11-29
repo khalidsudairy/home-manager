@@ -3,7 +3,15 @@ package app.homemanager.ui.format
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import app.homemanager.R
+import app.homemanager.data.model.ActivityAction
 import app.homemanager.data.model.AssetStatus
+import app.homemanager.data.model.BillKind
+import app.homemanager.data.model.CashKind
+import app.homemanager.data.model.LeaveType
+import app.homemanager.data.model.ReportStatus
+import app.homemanager.data.model.StaffTaskRepeat
+import app.homemanager.data.model.SubscriptionCycle
+import app.homemanager.data.model.VehicleEventKind
 import app.homemanager.data.model.AssetType
 import app.homemanager.data.model.BenefitType
 import app.homemanager.data.model.Category
@@ -179,6 +187,92 @@ fun modeLabel(m: ModePref) = when (m) {
     ModePref.system -> R.string.mode_system
     ModePref.light -> R.string.mode_light
     ModePref.dark -> R.string.mode_dark
+}
+
+fun leaveLabel(l: LeaveType) = when (l) {
+    LeaveType.annual -> R.string.leave_annual
+    LeaveType.sick -> R.string.leave_sick
+    LeaveType.emergency -> R.string.leave_emergency
+    LeaveType.unpaid -> R.string.leave_unpaid
+}
+
+fun repeatLabel(r: StaffTaskRepeat) = when (r) {
+    StaffTaskRepeat.daily -> R.string.repeat_daily
+    StaffTaskRepeat.weekly -> R.string.repeat_weekly
+    StaffTaskRepeat.once -> R.string.repeat_once
+}
+
+fun billKindLabel(k: BillKind) = when (k) {
+    BillKind.electricity -> R.string.bill_electricity
+    BillKind.water -> R.string.bill_water
+    BillKind.internet -> R.string.bill_internet
+    BillKind.mobile -> R.string.bill_mobile
+    BillKind.gas -> R.string.bill_gas
+    BillKind.rent -> R.string.bill_rent
+    BillKind.other -> R.string.bill_other
+}
+
+fun cashKindLabel(k: CashKind) = when (k) {
+    CashKind.topup -> R.string.cash_topup
+    CashKind.expense -> R.string.cash_expense
+    CashKind.returned -> R.string.cash_return
+}
+
+fun cycleLabel(c: SubscriptionCycle) = when (c) {
+    SubscriptionCycle.monthly -> R.string.monthly
+    SubscriptionCycle.yearly -> R.string.yearly
+}
+
+fun vehicleEventLabel(k: VehicleEventKind) = when (k) {
+    VehicleEventKind.fine -> R.string.ve_fine
+    VehicleEventKind.accident -> R.string.ve_accident
+}
+
+fun reportStatusLabel(s: ReportStatus) = when (s) {
+    ReportStatus.new -> R.string.report_new
+    ReportStatus.converted -> R.string.report_converted
+    ReportStatus.dismissed -> R.string.report_dismissed
+}
+
+fun activityActionLabel(a: ActivityAction) = when (a) {
+    ActivityAction.add -> R.string.act_add
+    ActivityAction.change -> R.string.act_change
+    ActivityAction.delete -> R.string.act_delete
+}
+
+/** The web's `coll_<name>` labels for the activity log (null for a collection it doesn't name). */
+fun collectionLabel(remote: String): Int? = when (remote) {
+    "properties" -> R.string.coll_properties
+    "staff" -> R.string.coll_staff
+    "payments" -> R.string.coll_payments
+    "deductions" -> R.string.coll_deductions
+    "loans" -> R.string.coll_loans
+    "benefits" -> R.string.coll_benefits
+    "documents" -> R.string.coll_documents
+    "leaves" -> R.string.coll_leaves
+    "clearances" -> R.string.coll_clearances
+    "tasks" -> R.string.coll_tasks
+    "taskCompletions" -> R.string.coll_taskCompletions
+    "categories" -> R.string.coll_categories
+    "stores" -> R.string.coll_stores
+    "expenses" -> R.string.coll_expenses
+    "bills" -> R.string.coll_bills
+    "billStatements" -> R.string.coll_billStatements
+    "subscriptions" -> R.string.coll_subscriptions
+    "budgets" -> R.string.coll_budgets
+    "cash" -> R.string.coll_cash
+    "assets" -> R.string.coll_assets
+    "assetCosts" -> R.string.coll_assetCosts
+    "vehicleEvents" -> R.string.coll_vehicleEvents
+    "jobs" -> R.string.coll_jobs
+    "jobLogs" -> R.string.coll_jobLogs
+    "reports" -> R.string.coll_reports
+    "providers" -> R.string.coll_providers
+    "projects" -> R.string.coll_projects
+    "inventory" -> R.string.coll_inventory
+    "shopping" -> R.string.coll_shopping
+    "stockChecks" -> R.string.coll_stockChecks
+    else -> null
 }
 
 /** A property's display name: what the user typed, or its kind in the current language. */

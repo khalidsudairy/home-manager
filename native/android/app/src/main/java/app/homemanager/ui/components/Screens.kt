@@ -178,3 +178,42 @@ fun FormSheet(
         }
     }
 }
+
+/**
+ * A full-screen form or detail page (the web's `Sheet` routes): small top bar with a back arrow,
+ * scrolling content, and an optional [footer] pinned above the navigation bar.
+ */
+@Composable
+fun FormScreen(
+    title: String,
+    onBack: () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {},
+    snackbarHostState: SnackbarHostState? = null,
+    footer: (@Composable RowScope.() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                navigationIcon = { BackButton(onBack) },
+                actions = actions,
+            )
+        },
+        bottomBar = { if (footer != null) BottomActionBar(footer) },
+        snackbarHost = { snackbarHostState?.let { SnackbarHost(it) } },
+    ) { padding ->
+        Box(Modifier.fillMaxWidth().padding(padding).imePadding(), contentAlignment = Alignment.TopCenter) {
+            Column(
+                modifier = Modifier
+                    .widthIn(max = MaxContentWidth)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = Space.screen)
+                    .padding(top = Space.sm, bottom = Space.xxl),
+                verticalArrangement = Arrangement.spacedBy(Space.lg),
+                content = content,
+            )
+        }
+    }
+}

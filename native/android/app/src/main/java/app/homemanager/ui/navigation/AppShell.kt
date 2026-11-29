@@ -22,6 +22,7 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,7 +36,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.window.core.layout.WindowWidthSizeClass
 import app.homemanager.R
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.homemanager.data.settings.LocalSession
+import app.homemanager.data.settings.SessionKind
+import app.homemanager.ui.LocalAppEnv
+import app.homemanager.ui.rememberSettings
+import app.homemanager.ui.rememberStoreState
 import app.homemanager.ui.theme.HomeTheme
 import kotlin.reflect.KClass
 
@@ -72,6 +78,34 @@ fun AppShell(session: LocalSession) {
         else -> NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo)
     }
     val bg = HomeTheme.colors.bg
+
+    val env = LocalAppEnv.current
+    val state = rememberStoreState()
+    // Who the activity log names: the staff member's own name, else the Admin's name or email.
+    val actor = if (session.kind == SessionKind.staff) {
+        state.data.staff.firstOrNull { it.id == session.staffId }?.name ?: stringResource(R.string.staffBadge)
+    } else {
+        session.displayName.ifBlank { session.email }.ifBlank { stringResource(R.string.you) }
+    }
+    SideEffect { env.store.actor = actor }
+
+    // A scanned QR sticker opens its asset.
+    val link by env.deepLinks.collectAsStateWithLifecycle()
+    LaunchedEffect(link) {
+        val id = link ?: return@LaunchedEffect
+        env.deepLinks.value = null
+        if (state.data.assets.any { it.id == id }) nav.go(AssetDetailRoute(id))
+    }
+
+    // Reminders: ask once for the notification permission, then check every day.
+    val settings = rememberSettings()
+    val askNotifications = env.platform.rememberNotificationPermission { granted ->
+        env.settings.update { it.copy(askedNotifications = true) }
+        if (granted) env.platform.scheduleReminders()
+    }
+    LaunchedEffect(Unit) {
+        if (settings.askedNotifications) env.platform.scheduleReminders() else askNotifications()
+    }
 
     CompositionLocalProvider(LocalAppNav provides nav) {
         NavigationSuiteScaffold(

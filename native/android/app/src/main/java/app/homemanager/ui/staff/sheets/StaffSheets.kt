@@ -31,7 +31,6 @@ sealed interface StaffSheet {
     data object Loan : StaffSheet
     data object Deduction : StaffSheet
     data object Benefit : StaffSheet
-    data object Document : StaffSheet
     data object Extend : StaffSheet
 }
 
@@ -43,7 +42,6 @@ fun StaffSheetHost(staff: Staff, sheet: StaffSheet, onDismiss: () -> Unit) {
         StaffSheet.Loan -> LoanSheet(staff, onDismiss)
         StaffSheet.Deduction -> DeductionSheet(staff, onDismiss)
         StaffSheet.Benefit -> BenefitSheet(staff, onDismiss)
-        StaffSheet.Document -> DocumentSheet(staff, onDismiss)
         StaffSheet.Extend -> ExtendSheet(staff, onDismiss)
     }
 }

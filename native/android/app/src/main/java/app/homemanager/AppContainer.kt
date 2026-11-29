@@ -7,8 +7,12 @@ import app.homemanager.data.settings.SettingsStore
 import app.homemanager.data.store.HouseholdStore
 import app.homemanager.platform.AndroidPlatform
 import app.homemanager.platform.AtomicTextFile
-import app.homemanager.platform.LocalFiles
+import app.homemanager.platform.MediaFiles
 import app.homemanager.sync.AuthService
+import app.homemanager.sync.Autocorrect
+import app.homemanager.sync.FileStore
+import app.homemanager.data.actions.ExpenseActions
+import app.homemanager.data.store.DataSource
 import app.homemanager.sync.FileUploader
 import app.homemanager.sync.SessionController
 import app.homemanager.sync.SupabaseConfig
@@ -31,14 +35,19 @@ class AppContainer(context: Context) {
     private val auth: AuthService? = client?.let { AuthService(it) }
     val session = SessionController(settings, store, auth, sync)
 
+    /** Supabase household id while signed in to a real account (null for sample data). */
+    private fun cloudHousehold(): String? = store.state.value.let { if (it.source == DataSource.remote) it.householdId else null }
+
     val env = AppEnv(
         store = store,
         settings = settings,
         staffActions = StaffActions(store),
         houseActions = HouseActions(store),
+        expenseActions = ExpenseActions(store),
         session = session,
         sync = sync,
-        uploader = client?.let { FileUploader(it) },
-        platform = AndroidPlatform(app, LocalFiles(app)),
+        files = FileStore(client?.let { FileUploader(it) }, ::cloudHousehold),
+        autocorrect = Autocorrect(client) { cloudHousehold() != null },
+        platform = AndroidPlatform(app, MediaFiles(app)),
     )
 }

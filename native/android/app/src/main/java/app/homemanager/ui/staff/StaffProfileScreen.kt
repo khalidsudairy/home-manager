@@ -45,7 +45,7 @@ import app.homemanager.ui.theme.Space
 import app.homemanager.ui.theme.Tokens
 import app.homemanager.ui.theme.tabular
 
-enum class ProfileSegment { pay, raises, loans, benefits, papers }
+enum class ProfileSegment { pay, raises, loans, benefits, leave, tasks, papers }
 
 /** Staff profile (port of staff/[id]/index.tsx): hero, stat strip, tabs, bottom "Mark paid" bar. */
 @Composable
@@ -124,7 +124,9 @@ fun StaffProfileScreen(staffId: String, showBack: Boolean, onBack: () -> Unit) {
                             ProfileSegment.raises -> RaisesTab(staff, onAdd = { sheet = StaffSheet.Raise })
                             ProfileSegment.loans -> LoansTab(staff, onLoan = { sheet = StaffSheet.Loan }, onDeduction = { sheet = StaffSheet.Deduction })
                             ProfileSegment.benefits -> BenefitsTab(staff, onAdd = { sheet = StaffSheet.Benefit })
-                            ProfileSegment.papers -> PapersTab(staff, onExtend = { sheet = StaffSheet.Extend }, onAddDocument = { sheet = StaffSheet.Document })
+                            ProfileSegment.leave -> LeaveTab(staff)
+                            ProfileSegment.tasks -> TasksTab(staff)
+                            ProfileSegment.papers -> PapersTab(staff, onExtend = { sheet = StaffSheet.Extend })
                         }
                     }
                 }
@@ -149,9 +151,8 @@ private fun Hero(staff: Staff, showBack: Boolean, onBack: () -> Unit, onEdit: ()
             Spacer(Modifier.weight(1f))
             FloatButton(Icons.Outlined.Edit, stringResource(R.string.editProfile), onEdit)
         }
-        Avatar(
-            staff.name,
-            staff.hue,
+        StaffAvatar(
+            staff,
             size = 96.dp,
             modifier = Modifier.align(Alignment.Center).padding(bottom = 22.dp).border(3.dp, Color.White.copy(alpha = 0.7f), CircleShape),
         )
@@ -209,6 +210,8 @@ private fun Segments(selected: ProfileSegment, onSelect: (ProfileSegment) -> Uni
         Triple(ProfileSegment.raises, R.string.segRaises, Icons.AutoMirrored.Outlined.TrendingUp),
         Triple(ProfileSegment.loans, R.string.segLoans, Icons.Outlined.Savings),
         Triple(ProfileSegment.benefits, R.string.segBenefits, Icons.Outlined.CardGiftcard),
+        Triple(ProfileSegment.leave, R.string.segLeave, Icons.Outlined.FlightTakeoff),
+        Triple(ProfileSegment.tasks, R.string.segTasks, Icons.Outlined.Assignment),
         Triple(ProfileSegment.papers, R.string.segPapers, Icons.Outlined.Description),
     )
     PrimaryScrollableTabRow(

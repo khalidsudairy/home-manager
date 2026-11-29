@@ -5,15 +5,26 @@ import androidx.compose.runtime.Composable
 import app.homemanager.data.model.IsoDate
 import app.homemanager.data.settings.Lang
 
-/** A file copied into the app's private storage. */
-data class PickedFile(val localPath: String, val fileName: String, val mimeType: String?, val pages: Int?)
+/** A file the person picked, scanned or photographed, read into memory. Photos are JPEGs of at most 1600 px. */
+class PickedBytes(val name: String, val mime: String, val bytes: ByteArray, val pages: Int? = null) {
+    val size: Int get() = bytes.size
+    val isImage: Boolean get() = mime.startsWith("image/")
+}
 
-/** Photo Picker, document picker and (where available) the ML Kit document scanner. */
-interface DocumentPicker {
+/** Photo Picker, camera, document picker and (where available) the ML Kit document scanner. */
+interface MediaPicker {
     val canScan: Boolean
-    fun scan()
-    fun pickPhoto()
-    fun pickPdf()
+    fun pickPhotos()
+    fun takePhoto()
+    /** A photo or a PDF. */
+    fun pickFile()
+    fun scanDocument()
+}
+
+/** Reads a Saudi e-invoice QR: from the camera (Google code scanner) or from a photo (ML Kit). */
+interface QrScanner {
+    fun scanWithCamera()
+    fun scanPhoto()
 }
 
 /** What the screens need from Android. Implemented in app.homemanager.platform.AndroidPlatform. */
@@ -22,11 +33,26 @@ interface PlatformServices {
     fun setLanguage(lang: Lang)
     val supportsDynamicColor: Boolean
     fun dynamicColorScheme(dark: Boolean): ColorScheme?
-    fun openFile(localPath: String, mimeType: String?): Boolean
-    /** Local copy of a saved document, if this phone has it. */
-    fun findLocalFile(fileName: String?): String?
     fun dial(phone: String)
+    fun copyText(text: String)
+    /** Shares a text file (CSV export). */
+    fun shareText(fileName: String, mime: String, text: String)
+    /** Opens a file in another app (PDFs). Returns false when no app can open it. */
+    fun openBytes(bytes: ByteArray, mime: String, fileName: String): Boolean
+    /** Schedules the daily reminder check (notifications). */
+    fun scheduleReminders()
 
     @Composable
-    fun rememberDocumentPicker(onPicked: (PickedFile) -> Unit): DocumentPicker
+    fun rememberMediaPicker(multiple: Boolean = false, onPicked: (List<PickedBytes>) -> Unit): MediaPicker
+
+    @Composable
+    fun rememberQrScanner(onResult: (String?) -> Unit): QrScanner
+
+    /** The system print dialog for an HTML page (it can also save a PDF). */
+    @Composable
+    fun rememberPrinter(): (jobName: String, html: String) -> Unit
+
+    /** Asks for the notification permission (Android 13+), once. */
+    @Composable
+    fun rememberNotificationPermission(onResult: (Boolean) -> Unit): () -> Unit
 }

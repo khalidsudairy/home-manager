@@ -1,5 +1,6 @@
 package app.homemanager
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -27,6 +28,8 @@ class MainActivity : AppCompatActivity() {
         val lang = AppLanguage.current()
         if (container.settings.value.lang != lang) container.settings.update { it.copy(lang = lang) }
 
+        handleLink(intent)
+
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle()
             val dark = isDark(settings.mode, isSystemInDarkTheme())
@@ -40,6 +43,19 @@ class MainActivity : AppCompatActivity() {
             }
             HomeManagerRoot(container.env)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleLink(intent)
+    }
+
+    /** homemanager://assets/<id> from a QR sticker: the shell opens that asset. */
+    private fun handleLink(intent: Intent?) {
+        val uri = intent?.data ?: return
+        if (uri.scheme != "homemanager" || uri.host != "assets") return
+        val id = uri.pathSegments.firstOrNull()?.takeIf { it.isNotBlank() } ?: return
+        (application as HomeManagerApp).container.env.deepLinks.value = id
     }
 
     private companion object {

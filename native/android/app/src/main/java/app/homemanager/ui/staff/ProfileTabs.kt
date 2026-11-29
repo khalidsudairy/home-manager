@@ -12,12 +12,27 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.homemanager.R
+import app.homemanager.data.model.DocumentOwner
 import app.homemanager.data.model.DocumentType
+import app.homemanager.data.model.LeaveType
+import app.homemanager.data.model.StaffTaskKind
 import app.homemanager.data.model.IdPaper
 import app.homemanager.data.model.Staff
 import app.homemanager.data.model.StaffStatus
 import app.homemanager.logic.Dates
 import app.homemanager.logic.Payroll
+import app.homemanager.logic.StaffExtras
+import app.homemanager.ui.format.leaveLabel
+import app.homemanager.ui.format.plural
+import app.homemanager.ui.format.repeatLabel
+import app.homemanager.ui.navigation.CalendarRoute
+import app.homemanager.ui.navigation.ClearanceRoute
+import app.homemanager.ui.navigation.DocumentNewRoute
+import app.homemanager.ui.navigation.DocumentRoute
+import app.homemanager.ui.navigation.LeaveRoute
+import app.homemanager.ui.navigation.LocalAppNav
+import app.homemanager.ui.navigation.StaffLoginRoute
+import app.homemanager.ui.navigation.TaskRoute
 import app.homemanager.ui.LocalAppEnv
 import app.homemanager.ui.components.*
 import app.homemanager.ui.format.LocalFmt
@@ -229,8 +244,9 @@ fun BenefitsTab(staff: Staff, onAdd: () -> Unit) {
 /* ---------- Papers ---------- */
 
 @Composable
-fun PapersTab(staff: Staff, onExtend: () -> Unit, onAddDocument: () -> Unit) {
+fun PapersTab(staff: Staff, onExtend: () -> Unit) {
     val env = LocalAppEnv.current
+    val nav = LocalAppNav.current
     val fmt = LocalFmt.current
     val lang = rememberSettings().lang
     val data = rememberStoreState().data
@@ -286,11 +302,27 @@ fun PapersTab(staff: Staff, onExtend: () -> Unit, onAddDocument: () -> Unit) {
             ListRow(title = stringResource(R.string.contract), subtitle = stringResource(R.string.notSet), leading = { IconTile(Icons.Outlined.Description) })
         }
 
+        SectionHeader(stringResource(R.string.clearanceTitle))
+        ListRow(
+            title = stringResource(R.string.clearanceTitle),
+            subtitle = stringResource(R.string.clearanceSub, staff.name),
+            leading = { IconTile(Icons.Outlined.Draw) },
+            chevron = true,
+            onClick = { nav.go(ClearanceRoute(staff.id)) },
+        )
+        ListRow(
+            title = stringResource(R.string.staffLogin),
+            subtitle = staff.username?.let { stringResource(R.string.hasLogin, it) } ?: stringResource(R.string.createLogin),
+            leading = { IconTile(Icons.Outlined.Key) },
+            divider = true,
+            chevron = true,
+            onClick = { nav.go(StaffLoginRoute(staff.id)) },
+        )
+
         SectionHeader(stringResource(R.string.documents))
         if (docs.isEmpty()) Text(stringResource(R.string.noDocuments), color = HomeTheme.colors.muted)
         docs.forEachIndexed { i, d ->
             val days = d.expiry?.let { Dates.daysBetween(today, it) }
-            val local = env.platform.findLocalFile(d.fileName)
             ListRow(
                 title = d.name,
                 subtitle = listOfNotNull(
@@ -301,10 +333,89 @@ fun PapersTab(staff: Staff, onExtend: () -> Unit, onAddDocument: () -> Unit) {
                 leading = { IconTile(documentIcon(d.type)) },
                 trailing = if (days != null && days <= 90) ({ StatusBadge(expiryText(days, d.expiry ?: today), toneForDays(days)) }) else null,
                 divider = i > 0,
-                onClick = local?.let { path -> { env.platform.openFile(path, null); Unit } },
+                chevron = true,
+                onClick = { nav.go(DocumentRoute(d.id)) },
             )
         }
-        GradientButton(stringResource(R.string.addDocument), onClick = onAddDocument, icon = Icons.Outlined.UploadFile, modifier = Modifier.fillMaxWidth().padding(top = Space.lg))
+        GradientButton(
+            stringResource(R.string.addDocument),
+            onClick = { nav.go(DocumentNewRoute(DocumentOwner.staff.name, staff.id)) },
+            icon = Icons.Outlined.UploadFile,
+            modifier = Modifier.fillMaxWidth().padding(top = Space.lg),
+        )
+    }
+}
+
+/** Leave: allowance left, days taken by type this year, the list (web LeaveTab). */
+@Composable
+fun LeaveTab(staff: Staff) {
+    val nav = LocalAppNav.current
+    val fmt = LocalFmt.current
+    val data = rememberStoreState().data
+    val today = rememberToday()
+    val year = Dates.yearOf(today)
+    val taken = StaffExtras.daysTakenInYear(data.leaves, staff.id, year)
+    val mine = data.leaves.filter { it.staffId == staff.id }.sortedByDescending { it.start }
+    val allowance = staff.leaveAllowanceDays
+    Column {
+        if (allowance != null && allowance > 0) {
+            val annual = taken[LeaveType.annual] ?: 0
+            SoftCard(Modifier.padding(top = Space.xl)) {
+                Text(
+                    stringResource(R.string.allowanceLeft, year.toString(), fmt.number(maxOf(allowance - annual, 0)), fmt.number(allowance)),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                ProgressLine(annual.toFloat() / allowance)
+            }
+        }
+        SectionHeader(stringResource(R.string.takenThisYear, year.toString()))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+            for (type in LeaveType.entries) {
+                val n = taken[type] ?: 0
+                StatusBadge("${stringResource(leaveLabel(type))} · ${plural(R.plurals.days, n)}", if (n > 0) Tone.accent else Tone.neutral)
+            }
+        }
+        SectionHeader(stringResource(R.string.segLeave))
+        if (mine.isEmpty()) Text(stringResource(R.string.noLeave), color = HomeTheme.colors.muted)
+        mine.forEachIndexed { i, l ->
+            ListRow(
+                title = "${stringResource(leaveLabel(l.type))} · ${plural(R.plurals.days, StaffExtras.leaveDays(l))}",
+                subtitle = listOfNotNull("${fmt.date(l.start)} – ${fmt.date(l.end)}", l.note).joinToString(" · "),
+                leading = { IconTile(Icons.Outlined.FlightTakeoff) },
+                divider = i > 0,
+            )
+        }
+        Row(Modifier.padding(top = Space.lg), horizontalArrangement = Arrangement.spacedBy(Space.md)) {
+            GradientButton(stringResource(R.string.addLeave), onClick = { nav.go(LeaveRoute(staff.id)) }, icon = Icons.Outlined.Add, modifier = Modifier.weight(1f))
+            SecondaryButton(stringResource(R.string.staffCalendar), onClick = { nav.go(CalendarRoute) }, icon = Icons.Outlined.CalendarMonth, modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+/** Today's tasks with tick boxes, then the person's other tasks (web TasksTab). */
+@Composable
+fun TasksTab(staff: Staff) {
+    val nav = LocalAppNav.current
+    val data = rememberStoreState().data
+    val today = rememberToday()
+    val todays = StaffExtras.tasksForDay(data.tasks, today, staff.id)
+    val ids = todays.map { it.id }.toSet()
+    val others = data.tasks.filter { it.staffId == staff.id && it.active && it.id !in ids }
+    Column {
+        SectionHeader(stringResource(R.string.todayLabel))
+        TaskList(todays, editable = true)
+        if (others.isNotEmpty()) SectionHeader(stringResource(R.string.segTasks))
+        others.forEachIndexed { i, x ->
+            ListRow(
+                title = x.title,
+                subtitle = stringResource(repeatLabel(x.repeat)),
+                leading = { IconTile(if (x.kind == StaffTaskKind.stockCheck) Icons.Outlined.Assignment else Icons.Outlined.Check) },
+                divider = i > 0,
+                chevron = true,
+                onClick = { nav.go(TaskRoute(taskId = x.id)) },
+            )
+        }
+        GradientButton(stringResource(R.string.addTask), onClick = { nav.go(TaskRoute(staffId = staff.id)) }, icon = Icons.Outlined.Add, modifier = Modifier.fillMaxWidth().padding(top = Space.lg))
     }
 }
 

@@ -299,12 +299,13 @@ fun OutlineCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.
 
 /** Gray info note. */
 @Composable
-fun Note(text: String, modifier: Modifier = Modifier) {
+fun Note(text: String, modifier: Modifier = Modifier, tone: Tone = Tone.neutral) {
+    val colors = if (tone == Tone.neutral) null else toneColors(tone)
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
-        color = HomeTheme.colors.muted,
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.tile)).background(HomeTheme.colors.soft).padding(Space.md),
+        color = colors?.content ?: HomeTheme.colors.muted,
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(Radius.tile)).background(colors?.container ?: HomeTheme.colors.soft).padding(Space.md),
     )
 }
 
