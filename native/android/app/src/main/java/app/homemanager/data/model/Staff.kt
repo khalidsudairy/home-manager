@@ -68,6 +68,8 @@ data class Staff(
     val contract: Contract? = null,
     /** Paid annual leave days per year. */
     val leaveAllowanceDays: Int? = null,
+    /** Profile photo (replaces the initials). Kept and synced; not shown yet on Android. */
+    val photo: StoredFile? = null,
     /** Staff login, if one was created (Supabase auth user id). */
     val userId: String? = null,
     val username: String? = null,

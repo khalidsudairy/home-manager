@@ -42,3 +42,15 @@ typealias Sar = @Serializable(with = CleanNumberSerializer::class) Double
 
 /** Any other number that may have decimals (km, quantities, ratings). */
 typealias Num = @Serializable(with = CleanNumberSerializer::class) Double
+
+/**
+ * A stored file or photo. With an account the file is in Supabase storage at [path] (bucket
+ * `household-files`); [dataUrl] is the web app's sample-mode copy and is never synced or written here.
+ */
+@Serializable
+data class StoredFile(
+    val path: String? = null,
+    val dataUrl: String? = null,
+    val mime: String? = null,
+    val size: Num? = null,
+)

@@ -13,3 +13,4 @@
 /tools/cloud-check/*/build/
 /tools/cloud-check/.gradle/
 /tools/cloud-check/.kotlin/
+__pycache__/

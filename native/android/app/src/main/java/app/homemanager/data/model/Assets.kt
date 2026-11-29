@@ -57,7 +57,20 @@ data class Asset(
     val wishlist: WishlistInfo? = null,
     /** Years over which the estimated value falls to zero. */
     val lifeYears: Num? = null,
+    /** The first photo is the cover. Kept and synced; not shown yet on Android. */
+    val photos: List<AssetPhoto>? = null,
     val hue: Int = 0,
+)
+
+/** A photo of an asset (`StoredFile & { id, addedOn }` in types.ts). */
+@Serializable
+data class AssetPhoto(
+    val id: Id,
+    val addedOn: IsoDate,
+    val path: String? = null,
+    val dataUrl: String? = null,
+    val mime: String? = null,
+    val size: Num? = null,
 )
 
 /** Money about an asset, kept apart so staff (who can see assets) never see prices. Admins only. */

@@ -128,6 +128,8 @@ class StaffActions(
         pages: Int? = null,
         path: String? = null,
         id: Id = Ids.newId("doc"),
+        mime: String? = null,
+        size: Long? = null,
     ): Id {
         store.upsert(
             Collections.documents,
@@ -142,6 +144,8 @@ class StaffActions(
                 pages = pages,
                 fileName = fileName,
                 path = path,
+                mime = mime,
+                size = size?.toDouble(),
             ),
         )
         return id

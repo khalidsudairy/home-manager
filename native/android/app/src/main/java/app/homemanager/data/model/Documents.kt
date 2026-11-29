@@ -29,6 +29,10 @@ data class StaffDocument(
     val fileName: String? = null,
     /** Path in the Supabase storage bucket `household-files`. */
     val path: String? = null,
+    /** Web sample-data mode only (the file itself); never written by this app. */
+    val dataUrl: String? = null,
+    val mime: String? = null,
+    val size: Num? = null,
     /** Not in types.ts: the first web preview wrote `staffId` instead of ownerType/ownerId. Read for compatibility only. */
     val staffId: Id? = null,
 ) {

@@ -59,7 +59,17 @@ fun DocumentSheet(staff: Staff, onDismiss: () -> Unit) {
                 }
                 val picked = file
                 val docId = Ids.newId("doc")
-                env.staffActions.addDocument(staff.id, finalName, type, expiry, picked?.fileName, picked?.pages, id = docId)
+                env.staffActions.addDocument(
+                    staff.id,
+                    finalName,
+                    type,
+                    expiry,
+                    picked?.fileName,
+                    picked?.pages,
+                    id = docId,
+                    mime = picked?.mimeType,
+                    size = picked?.let { File(it.localPath).length() },
+                )
                 val state = env.store.state.value
                 val householdId = state.householdId
                 val uploader = env.uploader
