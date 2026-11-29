@@ -54,7 +54,7 @@ This is the contract shared by the web app (`src/`), the iOS app (`native/ios/`)
 | `vehicle_events` | `VehicleEvent` | read/write | — |
 | `maintenance_jobs` | `MaintenanceJob` | read/write | — |
 | `maintenance_logs` | `MaintenanceLog` | read/write | — |
-| `problem_reports` | `ProblemReport` | read/write | add at their properties; read their own |
+| `problem_reports` | `ProblemReport` | read/write | add at their properties; read their own. Optional `photo` is stored under `receipts/<userId>/` |
 | `providers` | `Provider` | read/write | — |
 | `projects` | `Project` | read/write | — |
 | `inventory_items` | `InventoryItem` | read/write | read/add at their properties |

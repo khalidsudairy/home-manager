@@ -302,6 +302,8 @@ export type ProblemReport = {
   date: ISODate;
   status: 'new' | 'converted' | 'dismissed';
   jobId?: ID;
+  /** Optional photo of the problem. Saved under receipts/<userId>/ because staff may only upload there. */
+  photo?: StoredFile;
 };
 
 export type ProviderTrade = 'plumber' | 'electrician' | 'ac' | 'pest' | 'cleaning' | 'carpenter' | 'painter' | 'mechanic' | 'landscaping' | 'contractor' | 'other';

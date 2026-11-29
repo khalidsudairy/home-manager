@@ -4,11 +4,14 @@ import { View } from 'react-native';
 
 import { JobBadge } from '@/components/JobBadge';
 import { Sheet } from '@/components/Sheet';
-import { AppText, Badge, IconTile, ListRow, PrimaryButton, Row, SecondaryButton, UnderlineTabs } from '@/components/ui';
+import { AppText, Badge, IconTile, ListRow, PrimaryButton, Row, SecondaryButton, Tap, UnderlineTabs } from '@/components/ui';
 import { CorrectedFrom } from '@/components/more-ui';
 import { useLabels } from '@/data/hooks';
 import { atProperty, newId, useStore } from '@/data/store';
 import type { MaintenanceJob, ProblemReport } from '@/data/types';
+import { StoredImage } from '@/components/StoredImage';
+import { openStoredFile } from '@/lib/openFile';
+
 import { useI18n } from '@/i18n';
 import { daysBetween, todayISO } from '@/lib/dates';
 import { jobLevel } from '@/lib/assets';
@@ -89,6 +92,11 @@ export default function MaintenanceScreen() {
                   below={
                     <View style={{ gap: 8, marginTop: 6 }}>
                       <CorrectedFrom original={r.descriptionOriginal} />
+                      {r.photo ? (
+                        <Tap onPress={() => r.photo && openStoredFile(r.photo)} accessibilityLabel={t('openFile')}>
+                          <StoredImage file={r.photo} style={{ width: 160, height: 120, borderRadius: 12 }} />
+                        </Tap>
+                      ) : null}
                       {r.status === 'new' ? (
                         <Row gap={8}>
                           <SecondaryButton label={t('convertToJob')} icon="wrench" onPress={() => convert(r)} />
