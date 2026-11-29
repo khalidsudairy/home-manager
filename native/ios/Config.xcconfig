@@ -1,0 +1,16 @@
+// Build settings shared by Debug and Release.
+//
+// Supabase keys. Leave them empty and the app runs offline with sample data
+// ("preview mode"). To connect to your Supabase project, don't edit this file:
+// create Config.local.xcconfig next to it (it's git-ignored) with:
+//
+//   SUPABASE_URL = https:/$()/YOUR-PROJECT.supabase.co
+//   SUPABASE_ANON_KEY = eyJhbGciOi...
+//
+// The `$()` keeps xcconfig from treating `//` as the start of a comment.
+// A value without the scheme (YOUR-PROJECT.supabase.co) also works; the app adds https://.
+
+SUPABASE_URL =
+SUPABASE_ANON_KEY =
+
+#include? "Config.local.xcconfig"

@@ -108,7 +108,7 @@ $$;
 -- What a staff login may read. Everything else is Admin-only.
 --   properties, categories, stores ............ readable (names only, needed for forms)
 --   assets ..................................... at their properties (prices live in asset_costs)
---   inventory_items, shopping_items ............ at their properties
+--   inventory_items, shopping_items, stock_checks  at their properties
 --   staff_tasks ................................ assigned to them
 --   task_completions, expenses, problem_reports  their own
 --   cash_transactions .......................... their own float
@@ -116,7 +116,7 @@ create or replace function public.staff_can_read(hid uuid, coll text, doc jsonb,
 language sql stable security definer set search_path = public as $$
   select case
     when coll in ('properties', 'categories', 'stores') then true
-    when coll in ('assets', 'inventory_items', 'shopping_items') then (doc ->> 'propertyId') = any (my_property_ids(hid))
+    when coll in ('assets', 'inventory_items', 'shopping_items', 'stock_checks') then (doc ->> 'propertyId') = any (my_property_ids(hid))
     when coll = 'staff_tasks' then (doc ->> 'staffId') = my_staff_id(hid)
     when coll = 'cash_transactions' then (doc ->> 'staffId') = my_staff_id(hid)
     when coll in ('task_completions', 'expenses', 'problem_reports') then author = auth.uid()
@@ -128,7 +128,7 @@ create or replace function public.staff_can_write(hid uuid, coll text, doc jsonb
 language sql stable security definer set search_path = public as $$
   select case
     when coll = 'expenses' then (doc ->> 'status') = 'pending' and (doc ->> 'propertyId') = any (my_property_ids(hid))
-    when coll in ('inventory_items', 'shopping_items', 'problem_reports') then (doc ->> 'propertyId') = any (my_property_ids(hid))
+    when coll in ('inventory_items', 'shopping_items', 'problem_reports', 'stock_checks') then (doc ->> 'propertyId') = any (my_property_ids(hid))
     when coll = 'task_completions' then true
     else false
   end;

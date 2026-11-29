@@ -155,7 +155,7 @@ export function PrimaryButton({
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  icon?: IconName;
+  icon?: IconName | string;
   style?: StyleProp<ViewStyle>;
 }) {
   const { colors } = useTheme();
@@ -186,7 +186,7 @@ export function SecondaryButton({
 }: {
   label: string;
   onPress: () => void;
-  icon?: IconName;
+  icon?: IconName | string;
   tone?: 'ink' | 'danger';
   style?: StyleProp<ViewStyle>;
 }) {
@@ -211,7 +211,7 @@ export function RoundButton({
   variant = 'soft',
   size = 38,
 }: {
-  icon: IconName;
+  icon: IconName | string;
   onPress?: () => void;
   label: string;
   variant?: 'soft' | 'float' | 'outline';
@@ -256,7 +256,7 @@ export function TextLink({ label, onPress, color = 'ink' }: { label: string; onP
 
 export type Tone = 'danger' | 'warning' | 'success' | 'neutral' | 'accent';
 
-export function Badge({ label, tone = 'neutral', icon }: { label: string; tone?: Tone; icon?: IconName }) {
+export function Badge({ label, tone = 'neutral', icon }: { label: string; tone?: Tone; icon?: IconName | string }) {
   const { colors } = useTheme();
   const map: Record<Tone, [string, string]> = {
     danger: [colors.dangerSoft, colors.danger],
@@ -300,7 +300,7 @@ export function Avatar({ name, hue, size = 48 }: { name: string; hue: number; si
   );
 }
 
-export function IconTile({ icon, tone = 'neutral', size = 46 }: { icon: IconName; tone?: Tone; size?: number }) {
+export function IconTile({ icon, tone = 'neutral', size = 46 }: { icon: IconName | string; tone?: Tone; size?: number }) {
   const { colors } = useTheme();
   const map: Record<Tone, [string, string]> = {
     danger: [colors.dangerSoft, colors.danger],
@@ -403,7 +403,7 @@ export function UnderlineTabs<T extends string>({
   value,
   onChange,
 }: {
-  items: { value: T; label: string; icon?: IconName }[];
+  items: { value: T; label: string; icon?: IconName | string }[];
   value: T;
   onChange: (v: T) => void;
 }) {
@@ -436,7 +436,7 @@ export function ChoiceChips<T extends string>({
   value,
   onChange,
 }: {
-  options: { value: T; label: string; icon?: IconName }[];
+  options: { value: T; label: string; icon?: IconName | string }[];
   value: T | T[];
   onChange: (v: T) => void;
 }) {
@@ -479,7 +479,7 @@ export function ProgressBar({ fraction }: { fraction: number }) {
   );
 }
 
-export function EmptyState({ icon, title, body, action }: { icon: IconName; title: string; body: string; action?: ReactNode }) {
+export function EmptyState({ icon, title, body, action }: { icon: IconName | string; title: string; body: string; action?: ReactNode }) {
   return (
     <View style={{ alignItems: 'center', paddingVertical: 40, paddingHorizontal: 24, gap: 10 }}>
       <IconTile icon={icon} size={56} />

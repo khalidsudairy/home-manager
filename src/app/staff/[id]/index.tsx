@@ -400,7 +400,7 @@ function BenefitsTab({ staff, data, i18n, go }: TabProps) {
 function PapersTab({ staff, data, i18n, go }: TabProps) {
   const { t, date, hijri, pagesCount } = { ...i18n, pagesCount: (n: number) => i18n.t('pagesCount', { n }) };
   const today = todayISO();
-  const docs = data.documents.filter((d) => d.staffId === staff.id).sort((a, b) => b.addedOn.localeCompare(a.addedOn));
+  const docs = data.documents.filter((d) => d.ownerType === 'staff' && d.ownerId === staff.id).sort((a, b) => b.addedOn.localeCompare(a.addedOn));
   const end = contractEnd(staff);
 
   const dated = (label: string, icon: 'idCard' | 'passport', value?: { number: string; expiry: string }, showHijri = false) => {

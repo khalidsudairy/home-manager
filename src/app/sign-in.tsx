@@ -13,7 +13,7 @@ export default function SignInScreen() {
   const { t, lang } = useI18n();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const signIn = useStore((s) => s.signIn);
+  const signIn = useStore((s) => s.signInLocal);
   const setLang = useStore((s) => s.setLang);
   const [email, setEmail] = useState('you@example.com');
   const [password, setPassword] = useState('preview');

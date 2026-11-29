@@ -59,6 +59,7 @@ This is the contract shared by the web app (`src/`), the iOS app (`native/ios/`)
 | `projects` | `Project` | read/write | — |
 | `inventory_items` | `InventoryItem` | read/write | read/add at their properties |
 | `shopping_items` | `ShoppingItem` | read/write | read/add at their properties |
+| `stock_checks` | `StockCheck` | read/write | read/add at their properties |
 
 The web app's state keys map to these names in `COLLECTIONS` in `types.ts`. For example, the state key `payments` is the collection `salary_payments`.
 

@@ -2,10 +2,14 @@ import { useMemo } from 'react';
 
 import { useStore } from '@/data/store';
 import { monthKeyOf, parseISODate, type ISODate, type MonthKey } from '@/lib/dates';
-import { ar, en, type StringKey } from './strings';
+import { ar as arBase, en as enBase } from './strings';
+import { arMore, enMore } from './strings-more';
 
 export type Lang = 'en' | 'ar';
-export type { StringKey };
+
+const en = { ...enBase, ...enMore };
+const ar = { ...arBase, ...arMore };
+export type StringKey = keyof typeof en;
 
 type PluralBase<K extends string> = K extends `${infer B}_one` ? B : never;
 export type PluralKey = PluralBase<StringKey>;

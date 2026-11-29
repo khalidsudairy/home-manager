@@ -101,6 +101,8 @@ export type StaffTask = {
   /** For one-off tasks. */
   dueDate?: ISODate;
   active: boolean;
+  /** 'stockCheck' tasks open the quick stock count when ticked. */
+  kind?: 'normal' | 'stockCheck';
 };
 
 export type TaskCompletion = { id: ID; taskId: ID; date: ISODate; doneBy: string };
@@ -325,6 +327,9 @@ export type ShoppingItem = {
   inventoryItemId?: ID;
 };
 
+/** A finished stock count at a property (shown as "Stock checked 2 hours ago by Lakshmi"). */
+export type StockCheck = { id: ID; propertyId: ID; at: string; byName: string; staffId?: ID };
+
 /* ========== Local activity log (the server keeps its own, tamper-proof) ========== */
 
 export type ActivityEntry = { id: ID; at: string; who: string; collection: string; action: 'add' | 'change' | 'delete'; label: string };
@@ -371,6 +376,7 @@ export const COLLECTIONS = {
   projects: 'projects',
   inventory: 'inventory_items',
   shopping: 'shopping_items',
+  stockChecks: 'stock_checks',
 } as const;
 
 export type CollectionKey = keyof typeof COLLECTIONS;
@@ -405,6 +411,7 @@ export type CollectionTypes = {
   projects: Project;
   inventory: InventoryItem;
   shopping: ShoppingItem;
+  stockChecks: StockCheck;
 };
 
 export type AllData = { [K in CollectionKey]: CollectionTypes[K][] };

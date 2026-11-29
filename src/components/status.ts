@@ -40,5 +40,11 @@ export const DOCUMENT_ICON: Record<DocumentType, IconName> = {
   iqama: 'idCard',
   contract: 'doc',
   medical: 'pulse',
+  receipt: 'receipt',
+  warranty: 'shield',
+  manual: 'book',
+  registration: 'car',
+  insurance: 'shield',
+  drawing: 'ruler',
   other: 'doc',
 };

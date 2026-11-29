@@ -9,7 +9,7 @@ import { DOCUMENT_ICON } from '@/components/status';
 import { ChoiceChips, FieldLabel, Note, PrimaryButton, TextField } from '@/components/ui';
 import { useStaffMember } from '@/data/hooks';
 import { useStore } from '@/data/store';
-import { DOCUMENT_TYPES, type DocumentType } from '@/data/types';
+import { STAFF_DOCUMENT_TYPES, type DocumentType } from '@/data/types';
 import { useI18n } from '@/i18n';
 import { isValidISODate } from '@/lib/dates';
 
@@ -30,7 +30,7 @@ export default function DocumentSheet() {
   const save = () => {
     const finalName = name.trim() || t(`doc_${type}`);
     if (expiry && !isValidISODate(expiry)) return setError(t('invalidDate'));
-    addDocument({ staffId: staff.id, name: finalName, type, expiry: expiry || undefined, fileName });
+    addDocument({ ownerType: 'staff', ownerId: staff.id, name: finalName, type, expiry: expiry || undefined, fileName });
     router.back();
   };
 
@@ -38,7 +38,7 @@ export default function DocumentSheet() {
     <Sheet title={t('addDocument')} footer={<PrimaryButton label={t('saveDocument')} onPress={save} />}>
       <View>
         <FieldLabel label={t('documentType')} />
-        <ChoiceChips options={DOCUMENT_TYPES.map((d) => ({ value: d, label: t(`doc_${d}`), icon: DOCUMENT_ICON[d] }))} value={type} onChange={setType} />
+        <ChoiceChips options={STAFF_DOCUMENT_TYPES.map((d) => ({ value: d, label: t(`doc_${d}`), icon: DOCUMENT_ICON[d] }))} value={type} onChange={setType} />
       </View>
       <TextField nativeID="doc-name" label={t('documentName')} hint={t('optional')} value={name} onChangeText={setName} placeholder={t(`doc_${type}`)} />
       <DateField nativeID="doc-expiry" label={t('expiry')} hint={t('optional')} value={expiry} onChange={setExpiry} error={error} />
