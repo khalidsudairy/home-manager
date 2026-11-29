@@ -92,6 +92,10 @@ describe('assets', () => {
   });
   it('schedules the next recurring job', () => {
     expect(nextDueAfter({ id: 'j', propertyId: 'p', title: 't', kind: 'recurring', everyMonths: 6, status: 'open' }, '2026-11-29')).toBe('2027-05-29');
+    // Shorter months use their last day, including leap years.
+    expect(nextDueAfter({ id: 'j', propertyId: 'p', title: 't', kind: 'recurring', everyMonths: 6, status: 'open' }, '2026-08-31')).toBe('2027-02-28');
+    expect(nextDueAfter({ id: 'j', propertyId: 'p', title: 't', kind: 'recurring', everyMonths: 6, status: 'open' }, '2027-08-31')).toBe('2028-02-29');
+    expect(nextDueAfter({ id: 'j', propertyId: 'p', title: 't', kind: 'recurring', everyMonths: 1, status: 'open' }, '2026-03-31')).toBe('2026-04-30');
   });
 });
 

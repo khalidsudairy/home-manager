@@ -70,7 +70,12 @@ export function assetDates(asset: Asset, today: ISODate): AssetDate[] {
 /** Recurring job: the next due date after it is done on `doneOn`. */
 export function nextDueAfter(job: MaintenanceJob, doneOn: ISODate): ISODate | undefined {
   if (job.kind !== 'recurring' || !job.everyMonths) return undefined;
-  return `${addMonths(monthKeyOf(doneOn), job.everyMonths)}-${doneOn.slice(8, 10)}`;
+  const key = addMonths(monthKeyOf(doneOn), job.everyMonths);
+  const [y, m] = key.split('-').map(Number);
+  // Same day of the month, or the last day when that month is shorter (31 Aug + 6 months = 28 Feb).
+  const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const day = Math.min(Number(doneOn.slice(8, 10)), lastDay);
+  return `${key}-${String(day).padStart(2, '0')}`;
 }
 
 export function jobLevel(job: MaintenanceJob, today: ISODate): 'overdue' | 'soon' | 'later' | 'none' {

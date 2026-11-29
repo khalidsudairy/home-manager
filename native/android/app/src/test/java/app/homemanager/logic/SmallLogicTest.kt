@@ -59,7 +59,7 @@ class SmallLogicTest {
     @Test fun recurringJobNextDue() {
         val job = MaintenanceJob("j", title = "AC", kind = JobKind.recurring, everyMonths = 6)
         assertEquals("2027-05-30", MaintenanceLogic.nextDueAfter(job, "2026-11-30"))
-        assertEquals("2027-02-30", MaintenanceLogic.nextDueAfter(job.copy(everyMonths = 3), "2026-11-30")) // same as the web (no clamping)
+        assertEquals("2027-02-28", MaintenanceLogic.nextDueAfter(job.copy(everyMonths = 3), "2026-11-30")) // last day of a shorter month, as on the web
         assertNull(MaintenanceLogic.nextDueAfter(job.copy(everyMonths = null), "2026-11-30"))
     }
 }

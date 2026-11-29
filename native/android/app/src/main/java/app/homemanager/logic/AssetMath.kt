@@ -83,11 +83,13 @@ object AssetMath {
         return out.sortedBy { it.days }
     }
 
-    /** Recurring job: the next due date after it is done on [doneOn] (same day of the month, as on the web). */
+    /** Recurring job: the next due date after it is done on [doneOn]. Same day of the month, or the last day when that month is shorter (as on the web). */
     fun nextDueAfter(job: MaintenanceJob, doneOn: IsoDate): IsoDate? {
         val every = job.everyMonths
         if (job.kind != JobKind.recurring || every == null || every == 0) return null
-        return "${Dates.addMonths(Dates.monthKeyOf(doneOn), every)}-${doneOn.substring(8, 10)}"
+        val key = Dates.addMonths(Dates.monthKeyOf(doneOn), every)
+        val day = minOf(doneOn.substring(8, 10).toInt(), java.time.YearMonth.parse(key).lengthOfMonth())
+        return "$key-${day.toString().padStart(2, '0')}"
     }
 
     fun jobLevel(job: MaintenanceJob, today: IsoDate): JobLevel {
