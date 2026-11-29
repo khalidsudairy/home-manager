@@ -4,6 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Bars, CHART_COLORS, Card, ColorTile, Donut, ShareBar } from '@/components/more-ui';
+import { ExpenseRow } from '@/components/ExpenseRow';
 import { PropertyButton } from '@/components/PropertySwitcher';
 import { AppText, Badge, ChoiceChips, EmptyState, IconTile, ListRow, Note, Pad, PrimaryButton, Row, RoundButton, Screen, SecondaryButton, SectionHeader, Tap, UnderlineTabs } from '@/components/ui';
 import { useAllData, useLabels, useRole } from '@/data/hooks';
@@ -261,29 +262,6 @@ function Overview() {
   );
 }
 
-export function ExpenseRow({ e, divider, onPress, dateLabel }: { e: Expense; divider?: boolean; onPress?: () => void; dateLabel: string }) {
-  const { t, money } = useI18n();
-  const labels = useLabels();
-  const store = labels.store(e.storeId);
-  return (
-    <ListRow
-      divider={divider}
-      onPress={onPress}
-      left={store ? <ColorTile icon={store.icon} color={store.color} /> : <IconTile icon={labels.categoryIcon(e.categoryId)} />}
-      title={store?.name ?? e.note ?? labels.category(e.categoryId)}
-      subtitle={[dateLabel, labels.category(e.categoryId), e.paidByName === 'You' ? null : e.paidByName].filter(Boolean).join(' · ')}
-      right={
-        <View style={{ alignItems: 'flex-end', gap: 4 }}>
-          <AppText variant="bodyStrong" tabular>
-            {money(e.amount)}
-          </AppText>
-          {e.status !== 'approved' ? <Badge label={t(`status_${e.status}`)} tone={e.status === 'pending' ? 'warning' : 'danger'} /> : null}
-        </View>
-      }
-    />
-  );
-}
-
 function BillsSegment() {
   const { t, money, date, month: monthName } = useI18n();
   const router = useRouter();
@@ -452,7 +430,7 @@ function StoresSegment() {
           );
         })}
       </View>
-      <PrimaryButton label={t('newStore')} icon="plus" onPress={() => router.push('/stores/new')} style={{ marginTop: 16 }} />
+      <PrimaryButton label={t('newStore')} icon="plus" onPress={() => router.push('/stores/edit/new')} style={{ marginTop: 16 }} />
     </Pad>
   );
 }

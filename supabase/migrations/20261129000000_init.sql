@@ -14,6 +14,7 @@ create extension if not exists pgcrypto;
 create table public.households (
   id uuid primary key default gen_random_uuid(),
   name text not null default '',
+  name_ar text not null default '',  -- optional Arabic name, used in Arabic text such as the clearance letter
   created_by uuid references auth.users (id) on delete set null default auth.uid(),
   created_at timestamptz not null default now()
 );

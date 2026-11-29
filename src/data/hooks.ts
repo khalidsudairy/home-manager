@@ -1,6 +1,7 @@
+import { useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
-import { useI18n, type I18n } from '@/i18n';
+import { makeI18n, useI18n, type I18n } from '@/i18n';
 import type { Property, StaffData } from './types';
 import { useStore } from './store';
 
@@ -37,8 +38,16 @@ export function usePropertyName() {
 
 export function useHouseholdName() {
   const name = useStore((s) => s.householdName);
-  const { t } = useI18n();
-  return name || t('ourHome');
+  const nameAr = useStore((s) => s.householdNameAr);
+  const { t, lang } = useI18n();
+  return (lang === 'ar' && nameAr) || name || t('ourHome');
+}
+
+/** The household's name for English and for Arabic text (the Arabic name falls back to the English one). */
+export function useHouseholdNames(): { en: string; ar: string } {
+  const name = useStore((s) => s.householdName);
+  const nameAr = useStore((s) => s.householdNameAr);
+  return useMemo(() => ({ en: name || makeI18n('en').t('ourHome'), ar: nameAr || name || makeI18n('ar').t('ourHome') }), [name, nameAr]);
 }
 
 /** Every collection at once, for screens that combine several. */

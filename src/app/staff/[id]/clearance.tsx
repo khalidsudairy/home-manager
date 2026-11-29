@@ -10,25 +10,26 @@ import { Sheet } from '@/components/Sheet';
 import { SIG_H, SIG_W, SignaturePad } from '@/components/SignaturePad';
 import { parseAmount } from '@/components/status';
 import { AppText, ChoiceChips, Divider, Note, PrimaryButton, Row, RoundButton, SecondaryButton, SectionHeader, TextField } from '@/components/ui';
-import { useHouseholdName, useStaffData } from '@/data/hooks';
+import { useHouseholdNames, useStaffData } from '@/data/hooks';
 import { newId, useStore } from '@/data/store';
 import type { Clearance, ClearanceLine, Staff } from '@/data/types';
 import { makeI18n, useI18n } from '@/i18n';
 import { isValidISODate, todayISO } from '@/lib/dates';
 import { isEmbeddedPreview } from '@/lib/env';
+import { nationalityAdjective } from '@/lib/nationalities';
 import { printHTML } from '@/lib/print';
 import { clearanceTotal, defaultClearanceLines } from '@/lib/staffExtras';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
 
-function letterText(staff: Staff, household: string, lastDay: string) {
+function letterText(staff: Staff, household: { en: string; ar: string }, lastDay: string) {
   const en = makeI18n('en');
   const ar = makeI18n('ar');
   const iq = staff.iqama?.number ?? '—';
   const pp = staff.passport?.number ?? '—';
   return {
-    en: `I, ${staff.name}, of ${staff.nationality} nationality, holder of iqama no. ${iq} and passport no. ${pp}, confirm that I worked for ${household} as a ${en.t(`role_${staff.role}`).toLowerCase()} from ${en.date(staff.startDate)} to ${en.date(lastDay)}. I have received in full all my dues listed below, and I have no further claims against my employer.`,
-    ar: `أقر أنا ${staff.name}، الجنسية ${staff.nationality}، حامل الإقامة رقم ${iq} وجواز السفر رقم ${pp}، بأنني عملت لدى ${household} بمهنة ${ar.t(`role_${staff.role}`)} من ${ar.date(staff.startDate)} حتى ${ar.date(lastDay)}، وأنني استلمت كامل مستحقاتي المبينة أدناه، ولا يحق لي المطالبة بأي مستحقات أخرى تجاه صاحب العمل.`,
+    en: `I, ${staff.name}, of ${nationalityAdjective(staff.nationality, 'en')} nationality, holder of iqama no. ${iq} and passport no. ${pp}, confirm that I worked for ${household.en} as a ${en.t(`role_${staff.role}`).toLowerCase()} from ${en.date(staff.startDate)} to ${en.date(lastDay)}. I have received in full all my dues listed below, and I have no further claims against my employer.`,
+    ar: `أقر أنا ${staff.name}، الجنسية ${nationalityAdjective(staff.nationality, 'ar')}، حامل الإقامة رقم ${iq} وجواز السفر رقم ${pp}، بأنني عملت لدى ${household.ar} بمهنة ${ar.t(`role_${staff.role}`)} من ${ar.date(staff.startDate)} حتى ${ar.date(lastDay)}، وأنني استلمت كامل مستحقاتي المبينة أدناه، ولا يحق لي المطالبة بأي مستحقات أخرى تجاه صاحب العمل.`,
   };
 }
 
@@ -37,7 +38,7 @@ export default function ClearanceScreen() {
   const { t, money, date } = useI18n();
   const data = useStaffData();
   const leaves = useStore((s) => s.leaves);
-  const household = useHouseholdName();
+  const household = useHouseholdNames();
   const staff = data.staff.find((s) => s.id === id);
   const existing = useStore((s) => s.clearances.find((c) => c.staffId === id));
   const put = useStore((s) => s.put);

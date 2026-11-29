@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Asset, BillStatement, Expense, Leave, Subscription } from '@/data/types';
 import { assetDates, estimatedValue, nextDueAfter, oilChangeDue } from '@/lib/assets';
+import { nationalityAdjective, nationalityLabel } from '@/lib/nationalities';
 import { budgetStatus, expensesCSV, findDuplicate, isUnusual, monthlyTotals, nextRenewal } from '@/lib/expenses';
 import { bestMatch, normalize, similarity } from '@/lib/match';
 import { daysTakenInYear, leaveDays, leaveOverlaps, tasksForDay } from '@/lib/staffExtras';
@@ -121,5 +122,21 @@ describe('staff extras', () => {
     ];
     expect(tasksForDay(tasks, '2026-11-27').map((t) => t.id)).toEqual(['t1', 't2']); // a Friday
     expect(tasksForDay(tasks, '2026-11-29').map((t) => t.id)).toEqual(['t1']);
+  });
+});
+
+describe('nationalities', () => {
+  it('reads a nationality typed in English or Arabic', () => {
+    expect(nationalityAdjective('Philippines', 'en')).toBe('Filipino');
+    expect(nationalityAdjective('Philippines', 'ar')).toBe('الفلبينية');
+    expect(nationalityAdjective(' filipina ', 'ar')).toBe('الفلبينية');
+    expect(nationalityAdjective('فلبينية', 'en')).toBe('Filipino');
+    expect(nationalityAdjective('اندونيسيا', 'en')).toBe('Indonesian');
+    expect(nationalityLabel('Sri Lankan', 'ar')).toBe('سريلانكا');
+    expect(nationalityLabel('الهند', 'en')).toBe('India');
+  });
+  it('keeps anything it does not know as typed', () => {
+    expect(nationalityAdjective('Atlantis', 'ar')).toBe('Atlantis');
+    expect(nationalityLabel('', 'ar')).toBe('');
   });
 });

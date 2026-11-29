@@ -44,7 +44,7 @@ export async function loadMembership(isNewHousehold = false): Promise<Result> {
     .maybeSingle();
   if (error) return fail(error);
   if (!member) return { ok: false, error: 'household', needsHousehold: true };
-  const { data: household } = await db.from('households').select('name').eq('id', member.household_id).maybeSingle();
+  const { data: household } = await db.from('households').select('name, name_ar').eq('id', member.household_id).maybeSingle();
   const store = useStore.getState();
   store.signInCloud({
     email: user.email ?? '',
@@ -54,6 +54,7 @@ export async function loadMembership(isNewHousehold = false): Promise<Result> {
     staffId: member.staff_id ?? undefined,
     name: member.display_name || (user.user_metadata?.name as string | undefined),
     householdName: household?.name ?? '',
+    householdNameAr: household?.name_ar ?? '',
   });
   if (member.role === 'staff' && member.staff_id) {
     // Staff can't read staff records (they hold salaries), so build a minimal one from the membership.
@@ -122,4 +123,16 @@ export async function staffLogin(body: { action: 'create' | 'reset_pin' | 'remov
   if (error) return { ok: false as const, error: error.message };
   if (data?.error) return { ok: false as const, error: String(data.error) };
   return { ok: true as const, data };
+}
+
+/** Rename the household (English and Arabic). Connected Admins save it on the server; otherwise only on this device. */
+export async function saveHouseholdNames(name: string, nameAr: string): Promise<Result> {
+  const { session, setHouseholdName } = useStore.getState();
+  const db = supabase();
+  if (session.mode === 'cloud' && db && session.householdId) {
+    const { error } = await db.from('households').update({ name: name.trim(), name_ar: nameAr.trim() }).eq('id', session.householdId);
+    if (error) return fail(error);
+  }
+  setHouseholdName(name, nameAr);
+  return { ok: true };
 }

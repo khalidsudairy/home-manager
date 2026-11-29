@@ -35,6 +35,7 @@ import {
 import { usePropertyName, useStaffData, useStaffMember } from '@/data/hooks';
 import type { Staff, StaffData } from '@/data/types';
 import { useI18n, type I18n } from '@/i18n';
+import { nationalityLabel } from '@/lib/nationalities';
 import { currentMonthKey, daysBetween, lengthOfService, monthKeyOf, todayISO, yearOf } from '@/lib/dates';
 import {
   benefitsTotal,
@@ -107,7 +108,7 @@ export default function StaffProfileScreen() {
                 {staff.name}
               </AppText>
               <AppText variant="sub" color="muted" align="center">
-                {`${t(`role_${staff.role}`)} · ${staff.nationality}`}
+                {`${t(`role_${staff.role}`)} · ${nationalityLabel(staff.nationality, i18n.lang)}`}
               </AppText>
               <AppText variant="sub" color="muted" align="center">
                 {t('worksAt', { places })}

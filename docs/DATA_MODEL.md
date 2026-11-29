@@ -19,7 +19,7 @@ This is the contract shared by the web app (`src/`), the iOS app (`native/ios/`)
 
 | Table | What it holds |
 |---|---|
-| `households` | One row per family: `id`, `name` |
+| `households` | One row per family: `id`, `name`, `name_ar` (optional Arabic name) |
 | `household_members` | Who belongs to a household: `role` (`admin` or `staff`), `display_name`, plus `staff_id` (the `staff` record) and `property_ids` for staff. One login belongs to one household (`unique(user_id)`). |
 | `household_invites` | Invite codes for adding another Admin (for example a spouse) |
 | `user_settings` | Per-login appearance: `accent`, `mode` (`system`/`light`/`dark`), `lang` (`en`/`ar`) |

@@ -15,6 +15,8 @@ The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, is
 - **iPhone and iPad:** native SwiftUI app in `native/ios`, designed for Liquid Glass and Apple's current guidelines, adapting to every iPhone size, larger/foldable iPhones and iPad. Talks to Supabase with URLSession (no Supabase SDK), stores data locally with SwiftData, **no iCloud sync**.
 - **Android:** native Kotlin + Jetpack Compose app in `native/android`, Material 3, adaptive for phones, foldables and tablets.
 - **Same features everywhere (owner's decision):** the iPhone, iPad and Android apps get every feature the web app has, including photos and files. The web app is the reference; when a feature is added to the web, it is added to both phone apps too.
+- **Store page (owner's decision):** tapping a store shows total spent, this month, average per visit, the last 6 months, VAT number, other spellings and recent expenses, with Edit. Same on web, iPhone and Android.
+- **Arabic in the clearance letter (owner's decision):** the Arabic text uses the nationality in Arabic (e.g. "الجنسية الفلبينية", the English text says "of Filipino nationality") and the household's Arabic name, set in Settings › Account and sync. Unknown nationalities are shown as typed.
 - **Server:** Supabase (accounts, database with row-level security, file storage, two server functions). Setup: [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Contract shared by all apps: [DATA_MODEL.md](DATA_MODEL.md).
 
 ---

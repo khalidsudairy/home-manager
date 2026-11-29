@@ -33,6 +33,7 @@ const MODALS = [
   'expenses/scan',
   'expenses/budgets',
   'stores/[id]',
+  'stores/edit/[id]',
   'bills/[id]',
   'subscriptions/[id]',
   'cash/[staffId]',

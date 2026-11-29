@@ -75,6 +75,8 @@ type State = AllData & {
   session: Session;
   settings: Settings;
   householdName: string;
+  /** Optional Arabic name, used in Arabic text such as the clearance letter. */
+  householdNameAr: string;
   activeProperty: ID | 'all';
   dirty: Dirty;
   activity: ActivityEntry[];
@@ -93,14 +95,14 @@ type Actions = {
 
   /* session and settings */
   signInLocal: (email: string) => void;
-  signInCloud: (s: { email: string; userId: string; householdId: string; role: Role; staffId?: string; name?: string; householdName?: string }) => void;
+  signInCloud: (s: { email: string; userId: string; householdId: string; role: Role; staffId?: string; name?: string; householdName?: string; householdNameAr?: string }) => void;
   signOut: () => void;
   previewAsStaff: (staffId: string | null) => void;
   setAccent: (accent: AccentKey) => void;
   setMode: (mode: ModePreference) => void;
   setLang: (lang: Lang) => void;
   setActiveProperty: (id: ID | 'all') => void;
-  setHouseholdName: (name: string) => void;
+  setHouseholdName: (name: string, nameAr?: string) => void;
 
   /* staff helpers (kept as named actions because several screens use them) */
   addProperty: (name: string, kind: PropertyKind) => void;
@@ -211,6 +213,7 @@ export const useStore = create<AppState>()(
         session: { signedIn: false, role: 'admin', mode: 'local' },
         settings: { accent: 'coral', mode: 'system', lang: 'en' },
         householdName: '',
+        householdNameAr: '',
         activeProperty: 'all',
         dirty: {},
         activity: [],
@@ -247,6 +250,7 @@ export const useStore = create<AppState>()(
           set({
             session: { signedIn: true, email: s.email, name: s.name, role: s.role, staffId: s.staffId, mode: 'cloud', userId: s.userId, householdId: s.householdId },
             householdName: s.householdName ?? get().householdName,
+            householdNameAr: s.householdNameAr ?? get().householdNameAr,
             // A cloud household starts empty and fills from the server.
             ...(get().session.mode === 'local' || get().session.householdId !== s.householdId ? { ...emptyData(), dirty: {}, sync: { status: 'idle' as const } } : {}),
           }),
@@ -257,7 +261,7 @@ export const useStore = create<AppState>()(
         setMode: (mode) => set((s) => ({ settings: { ...s.settings, mode } })),
         setLang: (lang) => set((s) => ({ settings: { ...s.settings, lang } })),
         setActiveProperty: (id) => set({ activeProperty: id }),
-        setHouseholdName: (name) => set({ householdName: name.trim() }),
+        setHouseholdName: (name, nameAr) => set({ householdName: name.trim(), ...(nameAr !== undefined ? { householdNameAr: nameAr.trim() } : {}) }),
 
         addProperty: (name, kind) => put('properties', { id: newId('prop'), name: name.trim(), kind }, name),
 

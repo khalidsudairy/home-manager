@@ -9,7 +9,7 @@ import { AppText, IconTile, ListRow, Note, PrimaryButton, SecondaryButton, TextF
 import { useHouseholdName } from '@/data/hooks';
 import { useStore } from '@/data/store';
 import { useI18n } from '@/i18n';
-import { createInvite, signOutEverywhere } from '@/sync/auth';
+import { createInvite, saveHouseholdNames, signOutEverywhere } from '@/sync/auth';
 import { isServerConfigured } from '@/sync/config';
 import { syncNow } from '@/sync/sync';
 
@@ -19,9 +19,7 @@ export default function AccountScreen() {
   const session = useStore((s) => s.session);
   const sync = useStore((s) => s.sync);
   const pending = useStore((s) => Object.values(s.dirty).reduce((n, ops) => n + Object.keys(ops ?? {}).length, 0));
-  const setHouseholdName = useStore((s) => s.setHouseholdName);
   const householdName = useHouseholdName();
-  const [name, setName] = useState(householdName);
   const [code, setCode] = useState<string>();
   const [error, setError] = useState<string>();
   const configured = isServerConfigured();
@@ -48,8 +46,7 @@ export default function AccountScreen() {
         ) : (
           <Note tone="warning">{t('serverNotConfigured')}</Note>
         )}
-        <TextField nativeID="hh-name" label={t('householdNameLabel')} value={name} onChangeText={setName} />
-        <SecondaryButton label={t('save')} onPress={() => setHouseholdName(name)} />
+        <HouseholdNamesForm />
       </Sheet>
     );
   }
@@ -73,6 +70,7 @@ export default function AccountScreen() {
       </View>
       {session.role === 'admin' ? (
         <>
+          <HouseholdNamesForm />
           <AppText variant="h3">{t('inviteAdmin')}</AppText>
           <AppText variant="sub" color="muted">
             {t('inviteBody')}
@@ -91,5 +89,29 @@ export default function AccountScreen() {
         </>
       ) : null}
     </Sheet>
+  );
+}
+
+/** The household's name in English and Arabic. The Arabic one is used in Arabic text such as the clearance letter. */
+function HouseholdNamesForm() {
+  const { t } = useI18n();
+  const stored = useStore((s) => s.householdName);
+  const storedAr = useStore((s) => s.householdNameAr);
+  const [name, setName] = useState(stored);
+  const [nameAr, setNameAr] = useState(storedAr);
+  const [message, setMessage] = useState<{ ok: boolean; text: string }>();
+  return (
+    <View style={{ gap: 12 }}>
+      <TextField nativeID="hh-name" label={t('householdNameLabel')} value={name} onChangeText={setName} placeholder={t('ourHome')} />
+      <TextField nativeID="hh-name-ar" label={t('householdNameArLabel')} hint={t('householdNameArHint')} value={nameAr} onChangeText={setNameAr} placeholder="منزلنا" />
+      <SecondaryButton
+        label={t('save')}
+        onPress={async () => {
+          const res = await saveHouseholdNames(name, nameAr);
+          setMessage(res.ok ? { ok: true, text: t('savedLabel') } : { ok: false, text: res.error });
+        }}
+      />
+      {message ? <Note tone={message.ok ? 'neutral' : 'warning'}>{message.text}</Note> : null}
+    </View>
   );
 }
