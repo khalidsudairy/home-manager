@@ -41,8 +41,10 @@ Info.plist (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
 With keys set:
 
 - **Admins** sign in with email and password. A login with no household gets *Set up your
-  household*: create one (`rpc/create_household`, which also adds a Home property and the built-in
-  expense categories) or join with an invite code (`rpc/accept_invite`).
+  household*: create one (`rpc/create_household`; the app then saves the starting property, id
+  `prop-home` with no name and kind home as on the web, and the built-in expense categories, and
+  pushes them at once so other Admins and the other apps get them) or join with an invite code
+  (`rpc/accept_invite`).
 - **Staff** sign in with username + 6-digit PIN; the app uses `<username>@staff.home-manager.invalid`
   as the email. Admins create, reset or remove staff logins from a staff profile (**+** menu ›
   *Staff login*), which calls the `staff-login` edge function.
@@ -237,7 +239,9 @@ budgets, report → repair job, task ticks and stock-check completion), photo/do
 25th-then-1st salary days, weekly overdue reminders on the right weekday, handled items stopping,
 the limit), nationalities (the web's `nationalities` tests), the household
 name fallbacks and the clearance letter's nationality and names, auto-correct (device match, server answer), the shopping list
-add and "I'm going shopping". Expected values were produced by running the web's `src/lib/*.ts`
+add and "I'm going shopping", and a new household's first sync against a pretend Supabase
+(`FakeSupabase`, a `URLProtocol`): sign-in, `create_household`, and `prop-home` plus the categories
+pushed to `records` straight away. Expected values were produced by running the web's `src/lib/*.ts`
 with Node.
 
 ## Not built yet
