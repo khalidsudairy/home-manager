@@ -182,6 +182,15 @@ class HouseholdStore(
         }
     }
 
+    /** Saves the pull cursor; [app.homemanager.sync.SyncService] calls it once a whole pull has finished. */
+    fun setSince(value: String) {
+        synchronized(lock) {
+            if (since == value) return
+            since = value
+            publish()
+        }
+    }
+
     fun setLastSyncAt(at: String) {
         synchronized(lock) {
             lastSyncAt = at

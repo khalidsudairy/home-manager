@@ -30,7 +30,8 @@ sealed interface SyncStatus {
 
 /**
  * Offline-first sync with Supabase `records`, as docs/DATA_MODEL.md describes:
- * 1. pull rows with `updated_at > since` in pages of 1000 and remember the largest `updated_at`,
+ * 1. pull rows newer than the saved cursor in pages of 1000 (see [pull]), and save the largest
+ *    `updated_at` once the pull has finished,
  * 2. apply them (replace, or remove when `deleted`),
  * 3. push every local change as an upsert (`deleted: true` with the last data for deletes),
  * 4. last write wins; the server stamps `updated_at`.
@@ -40,6 +41,7 @@ sealed interface SyncStatus {
 class SyncService(
     private val api: RecordsApi,
     private val store: HouseholdStore,
+    private val pageSize: Int = PAGE_SIZE,
     private val now: () -> Instant = { Instant.now() },
 ) {
     private val mutex = Mutex()
@@ -78,16 +80,34 @@ class SyncService(
         false
     }
 
+    /**
+     * The server stamps `updated_at` with the time of the whole push (Postgres `now()`), so many rows
+     * share one value. With plain `updated_at > last` paging, a full page that ends inside such a group
+     * would skip the rest of it for good. So pages are ordered by (updated_at, collection, id), and after
+     * a full page the next one continues with `updated_at >= last`, past the rows already read at that
+     * time. The cursor is saved only once the pull has finished: an interrupted pull starts again from
+     * the old cursor, and applying a row twice is harmless.
+     */
     internal suspend fun pull(householdId: String) {
-        var since = store.state.value.since
+        var query = PullQuery(store.state.value.since)
         while (true) {
-            val rows = api.pull(householdId, since, PAGE_SIZE)
+            val rows = api.pull(householdId, query, pageSize)
             if (rows.isEmpty()) break
-            // Rows come oldest first, so the last one carries the largest updated_at.
-            since = rows.last().updatedAt.ifEmpty { since }
-            store.applyRemote(rows, since)
-            if (rows.size < PAGE_SIZE) break
+            store.applyRemote(rows, null)
+            val last = rows.last().updatedAt
+            if (last.isEmpty()) return // not from the server (it always sends updated_at); keep the old cursor
+            if (rows.size < pageSize) {
+                query = PullQuery(last)
+                break
+            }
+            // A full page: there may be more rows at `last`.
+            query = if (query.inclusive && last == query.since) {
+                query.copy(offset = query.offset + rows.size) // the whole page was at `since`
+            } else {
+                PullQuery(last, inclusive = true, offset = rows.takeLastWhile { it.updatedAt == last }.size)
+            }
         }
+        query.since?.let(store::setSince)
     }
 
     internal suspend fun push(householdId: String) {

@@ -17,13 +17,20 @@ import java.time.LocalDate
 import java.util.concurrent.Executor
 
 class SyncServiceTest {
-    private class FakeApi(private val server: List<RemoteRecord>) : RecordsApi {
-        val pulls = mutableListOf<String?>()
+    /** Answers pulls the way PostgREST does for the query [RecordsApi.pull] describes. */
+    private class FakeApi(private val server: List<RemoteRecord>, private val failOnPull: Int? = null) : RecordsApi {
+        val pulls = mutableListOf<PullQuery>()
         val upserts = mutableListOf<RecordUpsert>()
 
-        override suspend fun pull(householdId: String, since: String?, limit: Int): List<RemoteRecord> {
-            pulls.add(since)
-            return server.filter { since == null || it.updatedAt > since }.sortedBy { it.updatedAt }.take(limit)
+        override suspend fun pull(householdId: String, query: PullQuery, limit: Int): List<RemoteRecord> {
+            pulls.add(query)
+            if (pulls.size == failOnPull) throw IllegalStateException("offline")
+            val since = query.since
+            return server
+                .filter { since == null || (if (query.inclusive) it.updatedAt >= since else it.updatedAt > since) }
+                .sortedWith(compareBy({ it.updatedAt }, { it.collection }, { it.id }))
+                .drop(query.offset)
+                .take(limit)
         }
 
         override suspend fun upsert(rows: List<RecordUpsert>) {
@@ -78,10 +85,10 @@ class SyncServiceTest {
 
         SyncService(api, store) { Instant.parse("2026-11-29T12:00:00Z") }.syncNow()
 
-        // Three pages: 1000 + 1000 + 500, each starting after the last updated_at seen.
+        // Three pages: 1000 + 1000 + 500, each starting at the last updated_at seen, past the row read there.
         assertEquals(3, api.pulls.size)
-        assertEquals(null, api.pulls[0])
-        assertEquals(server[999].updatedAt, api.pulls[1])
+        assertEquals(PullQuery(null), api.pulls[0])
+        assertEquals(PullQuery(server[999].updatedAt, inclusive = true, offset = 1), api.pulls[1])
         assertEquals(2501, store.data.properties.size)
         assertEquals(server.last().updatedAt, store.state.value.since)
 
@@ -92,6 +99,64 @@ class SyncServiceTest {
         assertEquals(false, pushed.deleted)
         assertEquals(0, store.state.value.pendingCount)
         assertEquals("2026-11-29T12:00:00.000Z", store.state.value.lastSyncAt)
+    }
+
+    private fun at(id: String, time: String, collection: String = "properties") = RemoteRecord(
+        collection = collection,
+        id = id,
+        data = AppJson.parseToJsonElement("""{"id":"$id","name":"$id","kind":"other"}""").jsonObject,
+        updatedAt = time,
+    )
+
+    /** One push stamps all its rows with the same time; a page that ends inside that group must not skip the rest. */
+    @Test fun pageBoundaryInsideRowsWithTheSameTimeSkipsNothing() = runTest {
+        val t1 = "2026-11-29T10:00:00.000001+00:00"
+        val t2 = "2026-11-29T10:00:00.000002+00:00"
+        val t3 = "2026-11-29T10:00:00.000003+00:00"
+        // Page size 2, three rows at t2: the first page ends after b, partway through the group.
+        val api = FakeApi(listOf(at("a", t1), at("b", t2), at("c", t2), at("d", t2), at("e", t3)))
+        val store = store()
+        store.switchToRemote("hh")
+
+        SyncService(api, store, pageSize = 2).pull("hh")
+
+        assertEquals(listOf("a", "b", "c", "d", "e"), store.data.properties.map { it.id }.sorted())
+        assertEquals(
+            listOf(
+                PullQuery(null),
+                PullQuery(t2, inclusive = true, offset = 1), // b already read at t2
+                PullQuery(t2, inclusive = true, offset = 3), // the whole page was at t2
+            ),
+            api.pulls,
+        )
+        assertEquals(t3, store.state.value.since)
+    }
+
+    @Test fun groupLargerThanAPageIsReadWhole() = runTest {
+        val t = "2026-11-29T10:00:00+00:00"
+        // Same time, ordered by collection and then id: categories/z, properties/x, properties/y.
+        val api = FakeApi(listOf(at("y", t), at("x", t), at("z", t, collection = "categories")))
+        val store = store()
+        store.switchToRemote("hh")
+
+        SyncService(api, store, pageSize = 2).pull("hh")
+
+        assertEquals(listOf("x", "y"), store.data.properties.map { it.id }.sorted())
+        assertEquals(listOf(PullQuery(null), PullQuery(t, inclusive = true, offset = 2)), api.pulls)
+        assertEquals(t, store.state.value.since)
+    }
+
+    /** The cursor is saved only when the whole pull has finished, so an interrupted pull starts over. */
+    @Test fun interruptedPullKeepsTheOldCursor() = runTest {
+        val t = "2026-11-29T10:00:00+00:00"
+        val api = FakeApi(listOf(at("a", t), at("b", t), at("c", t)), failOnPull = 2)
+        val store = store()
+        store.switchToRemote("hh")
+
+        val failed = runCatching { SyncService(api, store, pageSize = 2).pull("hh") }
+
+        assertTrue(failed.isFailure)
+        assertEquals(null, store.state.value.since)
     }
 }
 
