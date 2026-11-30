@@ -5,7 +5,7 @@ import Foundation
 enum Fmt {
     private static let lang = AppLanguage.current
 
-    nonisolated(unsafe) private static let numberFormatter: NumberFormatter = {
+    private static let numberFormatter: NumberFormatter = {
         let f = NumberFormatter()
         f.locale = Locale(identifier: "en_US")
         f.numberStyle = .decimal
@@ -25,21 +25,21 @@ enum Fmt {
         return f
     }
 
-    nonisolated(unsafe) private static let dayMonthYear = dateFormatter("dMMMy")
-    nonisolated(unsafe) private static let dayMonthOnly = dateFormatter("dMMM")
-    nonisolated(unsafe) private static let monthYearLong = dateFormatter("MMMMy")
-    nonisolated(unsafe) private static let monthYearShort = dateFormatter("MMMy")
-    nonisolated(unsafe) private static let monthLong = dateFormatter("MMMM")
-    nonisolated(unsafe) private static let monthShort = dateFormatter("MMM")
-    nonisolated(unsafe) private static let hijriFormatter = dateFormatter("dMMMMy", calendar: .islamicUmmAlQura, locale: lang.hijriLocale)
-    nonisolated(unsafe) private static let relativeFormatter: RelativeDateTimeFormatter = {
+    private static let dayMonthYear = dateFormatter("dMMMy")
+    private static let dayMonthOnly = dateFormatter("dMMM")
+    private static let monthYearLong = dateFormatter("MMMMy")
+    private static let monthYearShort = dateFormatter("MMMy")
+    private static let monthLong = dateFormatter("MMMM")
+    private static let monthShort = dateFormatter("MMM")
+    private static let hijriFormatter = dateFormatter("dMMMMy", calendar: .islamicUmmAlQura, locale: lang.hijriLocale)
+    private static let relativeFormatter: RelativeDateTimeFormatter = {
         let f = RelativeDateTimeFormatter()
         f.locale = lang.formattingLocale
         f.unitsStyle = .full
         return f
     }()
 
-    nonisolated(unsafe) private static let symbols: DateFormatter = {
+    private static let symbols: DateFormatter = {
         let f = DateFormatter()
         f.calendar = Calendar(identifier: .gregorian)
         f.locale = lang.formattingLocale
@@ -56,7 +56,7 @@ enum Fmt {
         timeFormatter.string(from: date)
     }
 
-    nonisolated(unsafe) private static let timeFormatter = dateFormatter("jjmm")
+    private static let timeFormatter = dateFormatter("jjmm")
 
     static func number(_ value: Double) -> String {
         numberFormatter.string(from: NSNumber(value: value)) ?? String(value)
@@ -78,8 +78,8 @@ enum Fmt {
         return dayMonthYear.string(from: Dates.date(from: iso))
     }
 
-    nonisolated(unsafe) private static let englishDate = dateFormatter("dMMMy", locale: AppLanguage.en.formattingLocale)
-    nonisolated(unsafe) private static let arabicDate = dateFormatter("dMMMy", locale: AppLanguage.ar.formattingLocale)
+    private static let englishDate = dateFormatter("dMMMy", locale: AppLanguage.en.formattingLocale)
+    private static let arabicDate = dateFormatter("dMMMy", locale: AppLanguage.ar.formattingLocale)
 
     /// A date in a specific language (Gregorian, Latin digits), e.g. for the bilingual letter.
     static func date(_ iso: ISODate, lang: AppLanguage) -> String {

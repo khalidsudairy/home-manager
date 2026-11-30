@@ -330,7 +330,7 @@ private struct ExpensesOverview: View {
         }
         .selectionDisabled()
 
-        Section(L.t("recent")) {
+        Section {
             if recent.isEmpty {
                 Text(L.t("noExpenses")).foregroundStyle(Palette.muted)
             }
@@ -349,6 +349,8 @@ private struct ExpensesOverview: View {
             if let url = csvFile(scoped) {
                 ShareLink(item: url) { Label(L.t("exportCSV"), systemImage: "square.and.arrow.up") }
             }
+        } header: {
+            Text(L.t("recent"))
         } footer: {
             Text(L.t("exportNote"))
         }
