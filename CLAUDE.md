@@ -39,6 +39,16 @@ Every feature in FEATURES.md is built in the web app and works on sample data. S
 - When the owner decides something, update `docs/FEATURES.md` (or `docs/DESIGN.md`) in the same pull request.
 - Ask before adding scope the owner did not ask for; suggestions are welcome but should be offered, not assumed.
 
+## Linear (owner's decision, 30 Nov 2026)
+
+All work is tracked in Linear, in the team **Project O** (issue keys `PRO-…`), project **Home Manager**. The roadmap is the project's milestones: 1 Phone apps run, 2 Go live, 3 Polish, 4 Later ideas.
+
+- **Before a change:** find its issue, or create one. Add a type label (Bug, Feature or Improvement), platform labels (Web, iOS, Android, Server) and a milestone. Group tiny related fixes under one issue.
+- **IDs everywhere:** start the branch name, every commit message and the pull-request title with the issue ID, for example `PRO-62: fix Section header`. GitHub is connected in Linear, so they link automatically and merged work closes its issue.
+- **Status:** move the issue to In Progress when you start. Comment on it with what changed and how it was checked. Move it to Done when the work is merged and verified.
+- **New ideas** from the owner become Backlog issues under "4 · Later ideas". Decisions still go in `docs/FEATURES.md` in the same pull request, and the issue links to them.
+- **Permissions:** Linear tools are allowed without asking (`.claude/settings.json`).
+
 ## Domain rules
 
 - Money is in SAR. Use Saudi terms: iqama (residence permit), istimara (vehicle registration), Fahas (vehicle inspection), ZATCA e-invoice QR codes.
