@@ -13,4 +13,9 @@
 SUPABASE_URL =
 SUPABASE_ANON_KEY =
 
+// App ID and Apple team. Override both in Config.local.xcconfig (Scripts/update.sh saves the team
+// you pick in Xcode there). Change HM_BUNDLE_ID only if Xcode says this ID isn't available.
+HM_BUNDLE_ID = app.homemanager.ios
+DEVELOPMENT_TEAM =
+
 #include? "Config.local.xcconfig"

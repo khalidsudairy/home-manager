@@ -18,8 +18,21 @@ xcodegen            # writes HomeManager.xcodeproj and HomeManager/Info.plist
 open HomeManager.xcodeproj
 ```
 
-Needs Xcode 26 (iOS 26 SDK, Swift 6). Pick your team under *Signing & Capabilities*, then run the
-`HomeManager` scheme on an iPhone or iPad simulator. **⌘U** runs the unit tests (Swift Testing).
+Needs Xcode 26 (iOS 26 SDK, Swift 6). Run the `HomeManager` scheme on an iPhone or iPad simulator.
+**⌘U** runs the unit tests (Swift Testing).
+
+**Getting updates:** run `~/home-manager/native/ios/Scripts/update.sh`. It pulls the latest code,
+regenerates the project and reopens Xcode, keeping your Apple team.
+
+**On a real iPhone:**
+1. In Xcode › Settings › Accounts, add your Apple ID.
+2. Connect the iPhone by cable and tap *Trust*. Turn on Settings › Privacy & Security › Developer Mode.
+3. Pick your team under *Signing & Capabilities*.
+4. Choose the iPhone at the top of Xcode and run.
+5. Run `Scripts/update.sh` once, so the team is saved in `Config.local.xcconfig`.
+
+The app ID comes from `HM_BUNDLE_ID` in `Config.xcconfig`. If Xcode says it isn't available, set your own
+in `Config.local.xcconfig`.
 
 There are no third-party packages. Supabase is reached with `URLSession`, and local data lives in
 SwiftData.
