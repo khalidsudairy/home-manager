@@ -398,10 +398,12 @@ struct CashView: View {
                         Text(L.t("cashNone")).foregroundStyle(Palette.muted)
                     }
                     ForEach(items) { item in
-                        let expense = item.expenseId.flatMap { id in store.data.expenses.first { $0.id == id } }
-                        InfoRow(title: L.t("cash_\(item.kind.rawValue)"),
-                                subtitle: [Fmt.date(item.date), expense?.note ?? expense.flatMap { store.shop($0.storeId)?.name }, item.note]
-                                    .compactMap { $0 }.joined(separator: " · ")) {
+                        let expense: Expense? = item.expenseId.flatMap { id in store.data.expenses.first { $0.id == id } }
+                        // Built in steps: one long expression risks "unable to type-check in reasonable time".
+                        let spentOn: String? = expense?.note ?? expense.flatMap { store.shop($0.storeId)?.name }
+                        let parts: [String?] = [Fmt.date(item.date), spentOn, item.note]
+                        let subtitle: String = parts.compactMap { $0 }.joined(separator: " · ")
+                        InfoRow(title: L.t("cash_\(item.kind.rawValue)"), subtitle: subtitle) {
                             IconTile(systemImage: item.kind == .topup ? "plus" : item.kind == .return ? "arrow.uturn.backward" : "cart",
                                      tone: item.kind == .topup ? .success : .neutral)
                         } trailing: {

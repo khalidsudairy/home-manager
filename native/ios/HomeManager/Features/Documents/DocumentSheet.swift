@@ -92,6 +92,8 @@ struct DocumentSheet: View {
                 guard let item else { return }
                 Task {
                     if let picked = await PhotoLoading.load([item]).first { attach(picked, pages: 1) }
+                    // Cleared so picking the same photo again (after removing it) still attaches it.
+                    photoItem = nil
                 }
             }
             .cameraSheet(isPresented: $showCamera) { image in
