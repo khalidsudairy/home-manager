@@ -35,6 +35,9 @@ struct StaffFormView: View {
     @State private var contractStart: ISODate?
     @State private var contractEnd: ISODate?
     @State private var allowance = "30"
+    /// "Salary paid up to" once the person picks it (nil inside means "Nothing paid yet"); until
+    /// then it follows the start date (StaffForm.tsx `paidPicked`).
+    @State private var paidPicked: PaidPick?
     @State private var errors: [String: String] = [:]
     @State private var loaded = false
 
@@ -148,6 +151,13 @@ struct StaffFormView: View {
                 } footer: {
                     Text(L.t("leaveAllowanceHint"))
                 }
+                Section {
+                    paidUpToStepper
+                } header: {
+                    Text(L.t("paidUpTo"))
+                } footer: {
+                    Text(L.t("paidUpToHint"))
+                }
             }
             .navigationTitle(existing == nil ? L.t("newStaffTitle") : L.t("editStaffTitle"))
             .navigationBarTitleDisplayMode(.inline)
@@ -167,6 +177,78 @@ struct StaffFormView: View {
                 if let picked = FileService.photo(image, name: "photo") {
                     setPick(picked)
                 }
+            }
+        }
+    }
+
+    // MARK: Salary paid up to
+
+    /// The start month, or this month while the start date isn't valid.
+    private var startMonth: MonthKey {
+        Dates.isValidISODate(startDate) ? Dates.monthKey(of: startDate) : Dates.currentMonthKey()
+    }
+
+    /// The picked month, else last month for someone who started before this month.
+    private var paidThrough: MonthKey? {
+        if let paidPicked { return paidPicked.value }
+        let lastMonth = Dates.addMonths(Dates.currentMonthKey(), -1)
+        return startMonth <= lastMonth ? lastMonth : nil
+    }
+
+    /// Saved only when it's at or after the start month.
+    private var paidThroughToSave: MonthKey? {
+        guard let paidThrough, paidThrough >= startMonth else { return nil }
+        return paidThrough
+    }
+
+    private func paidEarlier() {
+        guard let paidThrough else { return }
+        let previous = Dates.addMonths(paidThrough, -1)
+        paidPicked = PaidPick(value: previous < startMonth ? nil : previous)
+    }
+
+    private func paidLater() {
+        let next = paidThrough.map { Dates.addMonths($0, 1) } ?? startMonth
+        if next <= Dates.currentMonthKey() { paidPicked = PaidPick(value: next) }
+    }
+
+    /// Earlier month · the month (or "Nothing paid yet") · Later month. The chevrons point backward
+    /// and forward, so they swap sides in Arabic like the web's.
+    private var paidUpToStepper: some View {
+        let shown = paidThroughToSave.map { Fmt.month($0, .long, withYear: true) } ?? L.t("paidUpToNone")
+        let canGoLater = (paidThrough.map { Dates.addMonths($0, 1) } ?? startMonth) <= Dates.currentMonthKey()
+        return HStack(spacing: 12) {
+            Button(action: paidEarlier) {
+                Image(systemName: "chevron.backward")
+                    .font(.body.weight(.semibold))
+                    .frame(width: 36, height: 36)
+                    .background(Palette.soft, in: Circle())
+            }
+            .disabled(paidThrough == nil)
+            .accessibilityLabel(L.t("earlierMonth"))
+            Text(shown)
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+            Button(action: paidLater) {
+                Image(systemName: "chevron.forward")
+                    .font(.body.weight(.semibold))
+                    .frame(width: 36, height: 36)
+                    .background(Palette.soft, in: Circle())
+            }
+            .disabled(!canGoLater)
+            .accessibilityLabel(L.t("laterMonth"))
+        }
+        // Separate taps inside one Form row.
+        .buttonStyle(.borderless)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L.t("paidUpTo"))
+        .accessibilityValue(shown)
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: paidLater()
+            case .decrement: paidEarlier()
+            @unknown default: break
             }
         }
     }
@@ -228,6 +310,7 @@ struct StaffFormView: View {
         contractStart = existing.contract?.start
         contractEnd = existing.contract?.end
         allowance = existing.leaveAllowanceDays.map(Amounts.editable) ?? ""
+        paidPicked = PaidPick(value: existing.paidThrough)
     }
 
     private func save(levels: [SalaryLevel]) {
@@ -259,7 +342,8 @@ struct StaffFormView: View {
             iqama: !iqama.isEmpty ? iqamaExpiry.map { NumberedPaper(number: iqama, expiry: $0) } : nil,
             passport: !passport.isEmpty ? passportExpiry.map { NumberedPaper(number: passport, expiry: $0) } : nil,
             contract: contract,
-            leaveAllowanceDays: Amounts.positive(allowance)
+            leaveAllowanceDays: Amounts.positive(allowance),
+            paidThrough: paidThroughToSave
         )
         let id: String
         if let existing {
@@ -369,4 +453,9 @@ struct StaffLoginSheet: View {
             }
         }
     }
+}
+
+/// A "Salary paid up to" choice; `value` nil is "Nothing paid yet".
+private struct PaidPick: Equatable {
+    var value: MonthKey?
 }

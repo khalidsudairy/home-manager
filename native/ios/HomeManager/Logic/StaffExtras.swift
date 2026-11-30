@@ -89,7 +89,7 @@ enum StaffExtras {
         var leaving = staff
         leaving.status = .left
         leaving.endDate = lastDay
-        let unpaid = Payroll.employedMonths(leaving).filter { Payroll.paymentFor(data.payments, staffId: staff.id, month: $0) == nil }
+        let unpaid = Payroll.employedMonths(leaving).filter { !Payroll.isMonthPaid(staff, payments: data.payments, month: $0) }
         for month in unpaid {
             let b = Payroll.monthBreakdown(staff, month, data: data)
             lines.append(ClearanceLine(id: newId(), labelEn: "Salary for \(month)", labelAr: "راتب \(month)", amount: b.gross, kind: .owed))

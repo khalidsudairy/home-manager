@@ -67,11 +67,15 @@ struct PayTabView: View {
 
     private func monthRow(_ month: MonthKey, payments: [SalaryPayment]) -> some View {
         let payment = Payroll.paymentFor(payments, staffId: person.id, month: month)
+        let before = payment == nil && Payroll.paidBeforeApp(person, month)
+        let paid = payment != nil || before
         let b = Payroll.monthBreakdown(person, month, data: store.data.staffData)
         let minus = b.deductions + b.loanInstallments
         let subtitle: String
         if let payment {
             subtitle = "\(L.t("paidOn", "date", Fmt.date(payment.paidOn))) · \(L.t("method_\(payment.method.rawValue)"))"
+        } else if before {
+            subtitle = L.t("paidBeforeApp")
         } else if minus > 0 {
             subtitle = L.t("netBreakdown", ["gross": Fmt.money(b.gross), "minus": Fmt.money(minus)])
         } else {
@@ -84,9 +88,10 @@ struct PayTabView: View {
                 VStack(alignment: .trailing, spacing: 4) {
                     Text(Fmt.money(payment?.amount ?? b.net))
                         .font(.body.weight(.semibold).monospacedDigit())
-                    StatusBadge(text: payment == nil ? L.t("unpaid") : L.t("paid"),
-                                tone: payment == nil ? .danger : .success,
-                                systemImage: payment == nil ? nil : "checkmark")
+                    // Paid before the app: a neutral "Paid" with a check (no payment record).
+                    StatusBadge(text: paid ? L.t("paid") : L.t("unpaid"),
+                                tone: payment != nil ? .success : before ? .neutral : .danger,
+                                systemImage: paid ? "checkmark" : nil)
                 }
             }
         }

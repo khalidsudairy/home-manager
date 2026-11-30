@@ -108,6 +108,9 @@ struct Staff: RecordModel {
     var contract: Contract?
     /// Paid annual leave days per year.
     var leaveAllowanceDays: Double?
+    /// "Salary paid up to": salary was paid outside the app up to and including this month, so
+    /// those months count as paid (FEATURES.md › Household staff; DATA_MODEL.md).
+    var paidThrough: MonthKey?
     /// Profile photo (replaces the initials).
     var photo: StoredFile?
     /// Staff login, if one was created (Supabase auth user id).

@@ -166,3 +166,82 @@ struct AlertTests {
         #expect(Payroll.buildAlerts(d, today: "2026-11-29") { $0.id != "s2" }.isEmpty)
     }
 }
+
+@Suite("Salary paid before the app (payroll.test.ts › salary paid before the app)")
+struct PaidBeforeAppTests {
+    /// The web test's worker: started 10 March 2024, 1,800 then 2,000 from January 2025.
+    static let staff = Staff(
+        id: "s1", name: "Test", role: .driver, nationality: "X", startDate: "2024-03-10", status: .active,
+        propertyIds: ["p"], mainPropertyId: "p",
+        salaryLevels: [SalaryLevel(id: "a", effectiveMonth: "2024-03", amount: 1800),
+                       SalaryLevel(id: "b", effectiveMonth: "2025-01", amount: 2000)],
+        hue: 0
+    )
+
+    private func data(_ staff: [Staff], payments: [SalaryPayment] = []) -> StaffData {
+        StaffData(staff: staff, payments: payments, deductions: [], loans: [], benefits: [], documents: [])
+    }
+
+    private func paidThrough(_ month: MonthKey) -> Staff {
+        var s = Self.staff
+        s.paidThrough = month
+        return s
+    }
+
+    @Test func treatsMonthsUpToPaidUpToAsPaid() {
+        let s = paidThrough("2026-09")
+        #expect(Payroll.isMonthPaid(s, payments: [], month: "2026-09"))
+        #expect(!Payroll.isMonthPaid(s, payments: [], month: "2026-10"))
+        #expect(!Payroll.isMonthPaid(Self.staff, payments: [], month: "2024-03"))
+        let payment = SalaryPayment(id: "p", staffId: "s1", month: "2024-03", amount: 1800, paidOn: "2024-03-28", method: .cash)
+        #expect(Payroll.isMonthPaid(Self.staff, payments: [payment], month: "2024-03"))
+        #expect(Payroll.paidBeforeApp(s, "2025-06"))
+        #expect(!Payroll.paidBeforeApp(Self.staff, "2025-06"))
+    }
+
+    @Test func raisesNoAlertsForThoseMonthsAndGroupsTheRestPerPerson() {
+        let all = Payroll.buildAlerts(data([Self.staff]), today: "2026-11-29").filter { $0.kind == .salary }
+        #expect(all.count == 33) // March 2024 to November 2026 (shown from the 25th)
+        let grouped = Payroll.groupSalaryAlerts(all)
+        #expect(grouped.count == 1)
+        #expect(grouped.first?.months.first == "2024-03")
+        #expect(grouped.first?.amount == all.reduce(0) { $0 + ($1.amount ?? 0) })
+        let settled = Payroll.buildAlerts(data([paidThrough("2026-10")]), today: "2026-11-29").filter { $0.kind == .salary }
+        #expect(settled.compactMap(\.month) == ["2026-11"])
+    }
+
+    @Test func groupsKeepPeopleApartAndMonthsInOrder() {
+        var other = Self.staff
+        other.id = "s2"
+        other.startDate = "2026-09-01"
+        let alerts = Payroll.buildAlerts(data([paidThrough("2026-09"), other]), today: "2026-11-29")
+        let grouped = Payroll.groupSalaryAlerts(alerts)
+        #expect(grouped.map(\.staffId).sorted() == ["s1", "s2"])
+        #expect(grouped.first { $0.staffId == "s1" }?.months == ["2026-10", "2026-11"])
+        #expect(grouped.first { $0.staffId == "s2" }?.months == ["2026-09", "2026-10", "2026-11"])
+    }
+
+    @Test func profileClearanceAndRemindersSkipMonthsPaidBeforeTheApp() {
+        let s = paidThrough("2026-10")
+        #expect(Payroll.unpaidMonths(s, payments: [], today: "2026-11-29") == ["2026-11"])
+        var n = 0
+        let lines = StaffExtras.defaultClearanceLines(s, data: data([s]), lastDay: "2026-11-20") { n += 1; return "cl\(n)" }
+        #expect(lines.filter { $0.labelEn.hasPrefix("Salary for") }.map(\.labelEn) == ["Salary for 2026-11"])
+        var appData = AppData()
+        appData.staff = [s]
+        let plan = ReminderPlanner.plan(appData, today: "2026-11-29")
+        #expect(!plan.contains { $0.id.hasPrefix("salary-2026-10") || $0.id.hasPrefix("salary-2024") })
+        #expect(plan.contains { $0.id == "salary-2026-11-1" })
+    }
+
+    @Test @MainActor func staffFormSavesPaidUpTo() throws {
+        let input = StaffInput(name: "Test", role: .driver, nationality: "X", startDate: "2024-03-10", salary: 1800,
+                               propertyIds: ["p"], mainPropertyId: "p", status: .active, paidThrough: "2026-10")
+        #expect(HouseholdStore.apply(input, to: Self.staff).paidThrough == "2026-10")
+        var cleared = input
+        cleared.paidThrough = nil
+        #expect(HouseholdStore.apply(cleared, to: paidThrough("2026-10")).paidThrough == nil)
+        let decoded = try JSONCoding.decode(Staff.self, from: try JSONCoding.object(from: paidThrough("2026-09")))
+        #expect(decoded.paidThrough == "2026-09")
+    }
+}

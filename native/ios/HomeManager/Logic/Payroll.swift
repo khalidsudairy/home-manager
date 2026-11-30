@@ -129,10 +129,22 @@ enum Payroll {
         return latest ?? contract.end
     }
 
-    /// Unpaid months for an active person, oldest first.
+    /// Unpaid months for an active person, oldest first (months paid before the app count as paid).
     static func unpaidMonths(_ staff: Staff, payments: [SalaryPayment], today: ISODate = Dates.todayISO()) -> [MonthKey] {
         guard staff.status == .active else { return [] }
-        return employedMonths(staff, today: today).filter { paymentFor(payments, staffId: staff.id, month: $0) == nil }
+        return employedMonths(staff, today: today).filter { !isMonthPaid(staff, payments: payments, month: $0) }
+    }
+
+    /// `paidBeforeApp`: paid outside the app, before the household started using it ("Salary paid
+    /// up to" on the staff form).
+    static func paidBeforeApp(_ staff: Staff, _ month: MonthKey) -> Bool {
+        guard let through = staff.paidThrough, !through.isEmpty else { return false }
+        return month <= through
+    }
+
+    /// `isMonthPaid`: a month needs no payment: it was paid in the app, or before the app.
+    static func isMonthPaid(_ staff: Staff, payments: [SalaryPayment], month: MonthKey) -> Bool {
+        paidBeforeApp(staff, month) || paymentFor(payments, staffId: staff.id, month: month) != nil
     }
 }
 
@@ -186,7 +198,7 @@ extension Payroll {
         for s in data.staff where s.status == .active && staffFilter(s) {
             for m in employedMonths(s, today: today) {
                 if m == thisMonth && day < 25 { continue }
-                if paymentFor(data.payments, staffId: s.id, month: m) == nil {
+                if !isMonthPaid(s, payments: data.payments, month: m) {
                     let b = monthBreakdown(s, m, data: data)
                     alerts.append(StaffAlert(kind: .salary, staffId: s.id, month: m, amount: b.net, sortKey: m < thisMonth ? -1000 : 0))
                 }
@@ -208,5 +220,34 @@ extension Payroll {
         return alerts.enumerated()
             .sorted { ($0.element.sortKey, $0.offset) < ($1.element.sortKey, $1.offset) }
             .map(\.element)
+    }
+
+    /// Unpaid salary of one person: every unpaid month (oldest first) and the total.
+    struct SalaryGroup: Equatable, Sendable, Identifiable {
+        var staffId: String
+        var months: [MonthKey]
+        var amount: Double
+        var id: String { staffId }
+    }
+
+    /// `groupSalaryAlerts`: salary alerts grouped per person, in the order people first appear
+    /// (one Home card and one staff-list badge per person).
+    static func groupSalaryAlerts(_ alerts: [StaffAlert]) -> [SalaryGroup] {
+        var order: [String] = []
+        var groups: [String: SalaryGroup] = [:]
+        for alert in alerts where alert.kind == .salary {
+            guard let month = alert.month else { continue }
+            if groups[alert.staffId] == nil {
+                order.append(alert.staffId)
+                groups[alert.staffId] = SalaryGroup(staffId: alert.staffId, months: [], amount: 0)
+            }
+            groups[alert.staffId]?.months.append(month)
+            groups[alert.staffId]?.amount += alert.amount ?? 0
+        }
+        return order.compactMap { id in
+            guard var group = groups[id] else { return nil }
+            group.months.sort()
+            return group
+        }
     }
 }

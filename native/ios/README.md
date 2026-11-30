@@ -105,7 +105,8 @@ the iqama expiry also shows the Umm al-Qura Hijri date.
 - `homemanager://assets/<id>` opens that asset (the printed QR stickers).
 
 **Home** — the same *Needs attention* cards and order as the web Home: unpaid salaries (from the
-25th, and earlier months), iqama / passport / contract within 60 days, maintenance due within 14
+25th, and earlier months; **one card per person**: "{month} salary · amount", or "{n} months unpaid ·
+total" with `groupSalaryAlerts`), iqama / passport / contract within 60 days, maintenance due within 14
 days, bills due within a week, subscriptions renewing within 3 days, vehicle papers, oil change and
 warranties within 30 days, staff expenses waiting for approval, new problem reports, low stock, and
 leave overlaps. Horizontal cards on iPhone, a grid on iPad. *This month*: spending (with budgets at
@@ -114,7 +115,18 @@ scan receipt, report a problem, shopping. Staff logins get "Hello, {name}", thei
 their cash and their quick actions.
 
 **Household staff**
-- List with summary strip, alert badges, search, swipe to mark paid, context menu (pay, call).
+- List with summary strip, alert badges (unpaid months collapse into one badge: "3 months unpaid" or
+  "Nov · Unpaid"), search, swipe to mark paid, context menu (pay, call).
+- **Salary paid up to** (`Staff.paidThrough`, "YYYY-MM"): months up to and including it were paid
+  before using the app and count as paid everywhere unpaid months are worked out (`Payroll.isMonthPaid`:
+  alerts, the profile's unpaid months and *Mark paid* bar, Home's "Salaries paid", the staff list,
+  the clearance letter's salary lines and the salary reminders). The pay history shows those months
+  as "Paid before using the app" with a neutral *Paid* badge. The staff form has a month stepper
+  after the leave allowance (*Earlier month* / *Later month*, chevrons that swap sides in Arabic,
+  VoiceOver adjustable) from the start month to this month; earlier than the start month clears it
+  ("Nothing paid yet"). A new worker who started before this month defaults to last month and follows
+  the start date until changed; editing keeps the saved value; it's saved only when at or after the
+  start month (StaffForm.tsx).
 - Profile: gradient hero under a transparent bar (title fades in on scroll), stat strip, a
   scrolling segment bar with **Pay / Raises / Loans / Benefits / Leave / Tasks / Papers**, floating
   Liquid Glass *Mark paid* bar, **+** menu for every sheet.
@@ -237,7 +249,8 @@ paths, deep links, and the store actions (cash deduction on approval, bill payme
 budgets, report → repair job, task ticks and stock-check completion), photo/document JSON and
 `dataUrl` stripping, file names and folders, data URLs, the reminder plan (every row of the schedule, the
 25th-then-1st salary days, weekly overdue reminders on the right weekday, handled items stopping,
-the limit), nationalities (the web's `nationalities` tests), the household
+the limit), nationalities (the web's `nationalities` tests), salary paid before the app (the web's tests, plus
+grouping per person, the profile, clearance lines, reminders and the form), the household
 name fallbacks and the clearance letter's nationality and names, auto-correct (device match, server answer), the shopping list
 add and "I'm going shopping", and a new household's first sync against a pretend Supabase
 (`FakeSupabase`, a `URLProtocol`): sign-in, `create_household`, and `prop-home` plus the categories

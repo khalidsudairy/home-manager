@@ -192,27 +192,29 @@ private struct AttentionSection: View {
         func tier(_ level: Int, _ days: Int) -> Int { level * 2000 + min(max(days, -999), 999) }
         var items: [AttentionItem] = []
 
-        // Staff: unpaid salaries, iqama, passport, contract.
-        for alert in Payroll.buildAlerts(data.staffData, today: today, staffFilter: { store.isVisible($0) }) {
+        // Staff: unpaid salaries (one card per person, however many months), iqama, passport, contract.
+        let staffAlerts = Payroll.buildAlerts(data.staffData, today: today, staffFilter: { store.isVisible($0) })
+        for group in Payroll.groupSalaryAlerts(staffAlerts) {
+            guard let person = store.staff(group.staffId), let first = group.months.first else { continue }
+            let showYear = Dates.year(of: first) != Dates.year(of: thisMonth)
+            let what = group.months.count == 1
+                ? L.t("alertSalary", "month", Fmt.month(first, .long, withYear: showYear))
+                : L.plural("monthsUnpaid", group.months.count)
+            items.append(AttentionItem(
+                id: "sal-\(person.id)", title: person.name, line: "\(what) · \(Fmt.money(group.amount))",
+                badge: L.t("unpaid"), tone: .danger, symbol: Symbols.alert(.salary), hue: 3, route: .staff(person.id),
+                sort: first < thisMonth ? -999 : -500))
+        }
+        for alert in staffAlerts where alert.kind != .salary {
             guard let person = store.staff(alert.staffId) else { continue }
-            if alert.kind == .salary {
-                let month = alert.month ?? thisMonth
-                let showYear = Dates.year(of: month) != Dates.year(of: thisMonth)
-                items.append(AttentionItem(
-                    id: alert.id, title: person.name,
-                    line: "\(L.t("alertSalary", "month", Fmt.month(month, .long, withYear: showYear))) · \(Fmt.money(alert.amount ?? 0))",
-                    badge: L.t("unpaid"), tone: .danger, symbol: Symbols.alert(.salary), hue: 3, route: .staff(person.id),
-                    sort: month < thisMonth ? -999 : -500))
-            } else {
-                let days = alert.days ?? 0
-                let label = alert.kind == .iqama ? L.t("alertIqama") : alert.kind == .passport ? L.t("alertPassport") : L.t("alertContract")
-                let tone = Tone(days: days)
-                items.append(AttentionItem(
-                    id: alert.id, title: person.name, line: label,
-                    badge: ExpiryText.text(days: days, date: alert.date ?? today, kind: alert.kind == .contract ? .contract : .document),
-                    tone: tone == .success ? .neutral : tone, symbol: Symbols.alert(alert.kind), hue: 0, route: .staff(person.id),
-                    sort: tier(0, days)))
-            }
+            let days = alert.days ?? 0
+            let label = alert.kind == .iqama ? L.t("alertIqama") : alert.kind == .passport ? L.t("alertPassport") : L.t("alertContract")
+            let tone = Tone(days: days)
+            items.append(AttentionItem(
+                id: alert.id, title: person.name, line: label,
+                badge: ExpiryText.text(days: days, date: alert.date ?? today, kind: alert.kind == .contract ? .contract : .document),
+                tone: tone == .success ? .neutral : tone, symbol: Symbols.alert(alert.kind), hue: 0, route: .staff(person.id),
+                sort: tier(0, days)))
         }
         // Maintenance due within two weeks or overdue.
         for job in data.jobs where job.status != .done && store.isVisible(propertyId: job.propertyId) {
@@ -340,7 +342,7 @@ private struct ThisMonthSection: View {
         let thisMonth = Dates.monthKey(of: today)
         let visible = store.data.staff.filter { $0.status == .active && store.isVisible($0) }
         let payroll = visible.reduce(0) { $0 + Payroll.salaryForMonth($1, thisMonth) }
-        let paidCount = visible.filter { Payroll.paymentFor(store.data.payments, staffId: $0.id, month: thisMonth) != nil }.count
+        let paidCount = visible.filter { Payroll.isMonthPaid($0, payments: store.data.payments, month: thisMonth) }.count
         let loans = visible.reduce(0) { $0 + Payroll.totalLoanBalance(store.data.loans, payments: store.data.payments, staffId: $1.id) }
         let expenses = store.data.expenses.filter { store.isVisible(propertyId: $0.propertyId) }
         let spent = ExpenseMath.total(expenses, month: thisMonth)

@@ -138,7 +138,7 @@ enum ReminderPlanner {
         var unpaidByMonth: [MonthKey: [Staff]] = [:]
         for person in data.staff where person.status == .active {
             for month in Payroll.employedMonths(person, today: today) + [nextMonth]
-            where Dates.monthKey(of: person.startDate) <= month && Payroll.paymentFor(data.payments, staffId: person.id, month: month) == nil {
+            where Dates.monthKey(of: person.startDate) <= month && !Payroll.isMonthPaid(person, payments: data.payments, month: month) {
                 unpaidByMonth[month, default: []].append(person)
             }
         }

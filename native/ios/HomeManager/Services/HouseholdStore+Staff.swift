@@ -17,6 +17,8 @@ struct StaffInput: Equatable, Sendable {
     var contract: (start: ISODate, end: ISODate)?
     /// Paid annual leave days per year (as agreed in the contract).
     var leaveAllowanceDays: Double?
+    /// "Salary paid up to" (YYYY-MM), only when at or after the start month.
+    var paidThrough: MonthKey?
 
     static func == (a: StaffInput, b: StaffInput) -> Bool {
         a.name == b.name && a.role == b.role && a.nationality == b.nationality && a.phone == b.phone
@@ -24,7 +26,7 @@ struct StaffInput: Equatable, Sendable {
             && a.mainPropertyId == b.mainPropertyId && a.status == b.status && a.endDate == b.endDate
             && a.iqama == b.iqama && a.passport == b.passport
             && a.contract?.start == b.contract?.start && a.contract?.end == b.contract?.end
-            && a.leaveAllowanceDays == b.leaveAllowanceDays
+            && a.leaveAllowanceDays == b.leaveAllowanceDays && a.paidThrough == b.paidThrough
     }
 }
 
@@ -56,6 +58,7 @@ extension HouseholdStore {
         staff.iqama = input.iqama
         staff.passport = input.passport
         staff.leaveAllowanceDays = input.leaveAllowanceDays
+        staff.paidThrough = input.paidThrough
         if let contract = input.contract {
             staff.contract = Contract(start: contract.start, end: contract.end, extensions: base.contract?.extensions ?? [])
         } else {

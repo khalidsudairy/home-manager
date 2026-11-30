@@ -49,7 +49,7 @@ struct StaffListView: View {
         let former = inView.filter { $0.status == .left }.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
         let alerts = Payroll.buildAlerts(store.data.staffData, today: today) { store.isVisible($0) }
         let payroll = working.reduce(0) { $0 + Payroll.salaryForMonth($1, thisMonth) }
-        let unpaid = working.filter { Payroll.paymentFor(store.data.payments, staffId: $0.id, month: thisMonth) == nil }.count
+        let unpaid = working.filter { !Payroll.isMonthPaid($0, payments: store.data.payments, month: thisMonth) }.count
 
         List(selection: $selection) {
             if !working.isEmpty && search.isEmpty {
@@ -181,22 +181,32 @@ struct StaffRow: View {
         person.propertyIds.map { PropertyName.of(id: $0, in: store) }.joined(separator: AppLanguage.current == .ar ? "، " : ", ")
     }
 
+    /// Unpaid months collapse into one badge ("3 months unpaid" or "Nov · Unpaid"); then the nearest
+    /// paper dates, two badges at most (staff.tsx `badgesFor`).
     @ViewBuilder
     private var badges: some View {
-        ForEach(alerts.prefix(2)) { alert in
-            StaffAlertBadge(alert: alert)
+        let salary = Payroll.groupSalaryAlerts(alerts).first
+        let firstSalary = alerts.first { $0.kind == .salary }
+        let shown: [StaffAlert] = (salary == nil ? [] : [firstSalary].compactMap { $0 }) + alerts.filter { $0.kind != .salary }
+        ForEach(Array(shown.prefix(2))) { alert in
+            StaffAlertBadge(alert: alert, unpaidMonths: alert.kind == .salary ? (salary?.months.count ?? 1) : 1)
         }
     }
 }
 
-/// Short badge for a staff alert: "Nov · Unpaid", "Iqama · Expires in 21 days".
+/// Short badge for a staff alert: "Nov · Unpaid" or "3 months unpaid", "Iqama · Expires in 21 days".
 struct StaffAlertBadge: View {
     var alert: StaffAlert
+    /// For salary: how many months this person has unpaid.
+    var unpaidMonths = 1
 
     var body: some View {
         switch alert.kind {
         case .salary:
-            StatusBadge(text: "\(Fmt.month(alert.month ?? "", .short, withYear: false)) · \(L.t("unpaid"))", tone: .danger)
+            StatusBadge(text: unpaidMonths > 1
+                            ? L.plural("monthsUnpaid", unpaidMonths)
+                            : "\(Fmt.month(alert.month ?? "", .short, withYear: false)) · \(L.t("unpaid"))",
+                        tone: .danger)
         case .iqama, .passport, .contract:
             let label = alert.kind == .iqama ? L.t("alertIqama") : alert.kind == .passport ? L.t("alertPassport") : L.t("alertContract")
             let text = ExpiryText.text(days: alert.days ?? 0, date: alert.date ?? "", kind: alert.kind == .contract ? .contract : .document)

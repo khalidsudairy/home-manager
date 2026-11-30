@@ -4336,6 +4336,23 @@
         }
       }
     },
+    "earlierMonth": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر السابق"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier month"
+          }
+        }
+      }
+    },
     "edit": {
       "extractionState": "manual",
       "localizations": {
@@ -6971,6 +6988,23 @@
         }
       }
     },
+    "laterMonth": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر التالي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later month"
+          }
+        }
+      }
+    },
     "leaveAllowance": {
       "extractionState": "manual",
       "localizations": {
@@ -7902,6 +7936,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monthly salary"
+          }
+        }
+      }
+    },
+    "monthsUnpaid_few": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} أشهر غير مدفوعة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} months unpaid"
+          }
+        }
+      }
+    },
+    "monthsUnpaid_many": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} شهرًا غير مدفوع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} months unpaid"
+          }
+        }
+      }
+    },
+    "monthsUnpaid_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهر واحد غير مدفوع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 month unpaid"
+          }
+        }
+      }
+    },
+    "monthsUnpaid_other": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} شهر غير مدفوع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} months unpaid"
+          }
+        }
+      }
+    },
+    "monthsUnpaid_two": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهران غير مدفوعين"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 months unpaid"
           }
         }
       }
@@ -9300,6 +9419,23 @@
         }
       }
     },
+    "paidBeforeApp": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدفوع قبل استخدام التطبيق"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid before using the app"
+          }
+        }
+      }
+    },
     "paidBy": {
       "extractionState": "manual",
       "localizations": {
@@ -9398,6 +9534,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paid since {date}"
+          }
+        }
+      }
+    },
+    "paidUpTo": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الراتب مدفوع حتى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salary paid up to"
+          }
+        }
+      }
+    },
+    "paidUpToHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر شهر دفعت راتبه قبل استخدام التطبيق. تُعدّ الأشهر السابقة مدفوعة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last month you paid before using the app. Earlier months count as paid."
+          }
+        }
+      }
+    },
+    "paidUpToNone": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُدفع شيء بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing paid yet"
           }
         }
       }
