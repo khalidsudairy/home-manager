@@ -2,9 +2,9 @@
 import { COLLECTION_KEYS, useStore, type Dirty } from '@/data/store';
 import { COLLECTIONS, type CollectionKey } from '@/data/types';
 import { supabase } from './client';
+import { pullAll, type PulledRow } from './pull';
 
 const KEY_BY_COLLECTION = Object.fromEntries(Object.entries(COLLECTIONS).map(([k, v]) => [v, k])) as Record<string, CollectionKey>;
-const PAGE = 1000;
 
 let running: Promise<void> | null = null;
 
@@ -48,33 +48,39 @@ async function doSync() {
     }
     useStore.getState().clearDirty(dirty);
 
-    // Pull
-    let since = useStore.getState().sync.lastPulledAt ?? '1970-01-01T00:00:00Z';
-    for (;;) {
-      const { data, error } = await db
-        .from('records')
-        .select('collection,id,data,deleted,updated_at')
-        .eq('household_id', householdId)
-        .gt('updated_at', since)
-        .order('updated_at', { ascending: true })
-        .limit(PAGE);
-      if (error) throw new Error(error.message);
-      const page = data ?? [];
-      const known = page.filter((r) => KEY_BY_COLLECTION[r.collection]);
-      // Don't overwrite local edits that haven't been pushed yet.
-      const pending = useStore.getState().dirty;
-      useStore.getState().applyRemote(
-        known
-          .filter((r) => !pending[KEY_BY_COLLECTION[r.collection]]?.[r.id])
-          .map((r) => ({ key: KEY_BY_COLLECTION[r.collection], id: r.id, data: r.data, deleted: r.deleted })),
-      );
-      if (page.length) since = page[page.length - 1].updated_at;
-      if (page.length < PAGE) break;
-    }
+    // Pull (see pull.ts for why pages continue with `>=` and an offset)
+    const cursor = await pullAll(
+      async ({ since, inclusive, offset, limit }) => {
+        let query = db
+          .from('records')
+          .select('collection,id,data,deleted,updated_at')
+          .eq('household_id', householdId);
+        if (since) query = inclusive ? query.gte('updated_at', since) : query.gt('updated_at', since);
+        const { data, error } = await query
+          .order('updated_at', { ascending: true })
+          .order('collection', { ascending: true })
+          .order('id', { ascending: true })
+          .range(offset, offset + limit - 1);
+        if (error) throw new Error(error.message);
+        return (data ?? []) as PulledRow[];
+      },
+      (page) => {
+        const known = page.filter((r) => KEY_BY_COLLECTION[r.collection]);
+        // Don't overwrite local edits that haven't been pushed yet.
+        const pending = useStore.getState().dirty;
+        useStore.getState().applyRemote(
+          known
+            .filter((r) => !pending[KEY_BY_COLLECTION[r.collection]]?.[r.id])
+            .map((r) => ({ key: KEY_BY_COLLECTION[r.collection], id: r.id, data: r.data, deleted: r.deleted })),
+        );
+      },
+      useStore.getState().sync.lastPulledAt,
+    );
+    // Saved only now that the whole pull has finished.
     useStore.getState().setSync({
       status: rejected ? 'error' : 'idle',
       message: rejected ? `${rejected} change(s) were refused by the server` : undefined,
-      lastPulledAt: since,
+      lastPulledAt: cursor,
       lastSyncedAt: new Date().toISOString(),
     });
   } catch (e) {

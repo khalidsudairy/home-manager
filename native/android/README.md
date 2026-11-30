@@ -69,7 +69,7 @@ rules behind them (`src/data/store.ts`, `src/lib/*.ts`) live in `data/actions` a
 | Reminders | The owner's phone schedule (docs/FEATURES.md › Reminders and notifications, same as iPhone): at 9:00, Admins only, off until turned on in More › "Remind me on this device" (asks for the notification permission). One notification lists what reaches a reminder day (`logic/Reminders.kt`), in the app's language |
 | Activity log | Who changed what and when (last 300, on this device) |
 | Deep links | `homemanager://assets/<id>` (the QR stickers) opens the asset |
-| Sync | `SyncService`: pull `records` with `updated_at > since` in pages of 1000, apply, push local changes as upserts (`deleted: true` for deletes); runs while the app is open |
+| Sync | `SyncService`: pull `records` newer than the saved cursor in pages of 1000 (a page that ends inside a group of rows with the same `updated_at` continues with `>=` and an offset; docs/DATA_MODEL.md › Sync), apply, push local changes as upserts (`deleted: true` for deletes); runs while the app is open |
 
 ## Decisions made while building (owner was asleep)
 
@@ -182,7 +182,7 @@ never shows Arabic-Indic digits. Keys ending in `_one … _other` become `<plura
 Done in the cloud container (no Android SDK):
 
 - `data/`, `logic/` and `sync/` compile on the JVM against the real supabase-kt 3.6.0,
-  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 75 unit tests pass**.
+  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 78 unit tests pass**.
 - **Web parity:** `WebParityTest` compares the Kotlin ports with values produced by running the web
   app's own TypeScript (`src/lib/expenses.ts`, `zatca.ts`, `match.ts`, `assets.ts`, `staffExtras.ts`,
   `nationalities.ts`, `payroll.ts` (including "Salary paid up to" and grouped unpaid months),
