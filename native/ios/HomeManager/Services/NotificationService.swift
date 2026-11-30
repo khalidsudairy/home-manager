@@ -3,8 +3,10 @@ import Observation
 import UserNotifications
 
 /// Reminders as local notifications on this device (no server needed): what `ReminderPlanner`
-/// plans is scheduled at 9:00 local time. Rescheduled whenever the data changes or the app comes
-/// back to the front, so paid salaries and renewed papers stop reminding. Admins only.
+/// plans is scheduled at 9:00 local time, overdue items as one repeating weekly request each.
+/// Rescheduled whenever the data changes or the app comes back to the front, so handled items
+/// (paid salaries, renewed papers) stop reminding. Admins only. At most 60 requests, nearest first
+/// (iOS keeps 64 per app).
 @Observable
 @MainActor
 final class NotificationService: NSObject {
@@ -84,18 +86,26 @@ final class NotificationService: NSObject {
         calendar.timeZone = .current
         for reminder in plan {
             let day = Dates.parse(reminder.day)
-            var components = DateComponents(calendar: calendar, timeZone: .current, year: day.year, month: day.month, day: day.day,
-                                            hour: Self.hour, minute: 0)
-            guard let fire = calendar.date(from: components), fire > now else { continue }
-            components.calendar = nil
-            components.timeZone = nil
+            let dated = DateComponents(calendar: calendar, timeZone: .current, year: day.year, month: day.month, day: day.day,
+                                       hour: Self.hour, minute: 0)
+            guard let fire = calendar.date(from: dated) else { continue }
+            let trigger: UNCalendarNotificationTrigger
+            if reminder.weekly {
+                // Overdue: every week on this weekday at 9:00. `day` is the next one (today or within
+                // 6 days), so the first match is that day, or next week if today's 9:00 has passed.
+                let weekly = DateComponents(hour: Self.hour, minute: 0, weekday: calendar.component(.weekday, from: fire))
+                trigger = UNCalendarNotificationTrigger(dateMatching: weekly, repeats: true)
+            } else {
+                guard fire > now else { continue }
+                let once = DateComponents(year: day.year, month: day.month, day: day.day, hour: Self.hour, minute: 0)
+                trigger = UNCalendarNotificationTrigger(dateMatching: once, repeats: false)
+            }
             let content = UNMutableNotificationContent()
             content.title = reminder.title
             content.body = reminder.body
             content.sound = .default
             content.threadIdentifier = "reminders"
             if let link = reminder.link { content.userInfo = ["link": link] }
-            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
             let request = UNNotificationRequest(identifier: Self.idPrefix + reminder.id, content: content, trigger: trigger)
             do {
                 try await center.add(request)

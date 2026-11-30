@@ -4778,6 +4778,23 @@
         }
       }
     },
+    "endedOn": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهى في {date}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ended on {date}"
+          }
+        }
+      }
+    },
     "endsInDays_few": {
       "extractionState": "manual",
       "localizations": {
@@ -5267,6 +5284,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Expired 2 days ago"
+          }
+        }
+      }
+    },
+    "expiredOn": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت في {date}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired on {date}"
           }
         }
       }
@@ -9147,6 +9181,23 @@
         }
       }
     },
+    "overdueSince": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متأخرة منذ {date}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overdue since {date}"
+          }
+        }
+      }
+    },
     "overlapTitle": {
       "extractionState": "manual",
       "localizations": {
@@ -10887,13 +10938,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إشعار في التاسعة صباحًا لما يظهر في الرئيسية: مواعيد الإقامة والجواز والعقود، والرواتب، والفواتير، والاشتراكات، والصيانة، وأوراق السيارات والضمانات. على هذا الجهاز فقط."
+            "value": "إشعار في التاسعة صباحًا لما يظهر في الرئيسية: مواعيد الإقامة والجواز والعقود، والرواتب، والفواتير، والاشتراكات، والصيانة، وأوراق السيارات والضمانات. وكل ما تأخر يُذكَّر به مرة كل أسبوع حتى تتم معالجته. على هذا الجهاز فقط."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A notification at 9 in the morning for what Home flags: iqama, passport and contract dates, salaries, bills, subscriptions, maintenance, car papers and warranties. Only on this device."
+            "value": "A notification at 9 in the morning for what Home flags: iqama, passport and contract dates, salaries, bills, subscriptions, maintenance, car papers and warranties. Anything overdue is reminded once a week until it's handled. Only on this device."
           }
         }
       }

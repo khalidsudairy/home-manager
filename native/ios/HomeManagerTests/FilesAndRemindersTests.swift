@@ -75,58 +75,112 @@ struct FilesTests {
     }
 }
 
-@Suite("Reminder notifications")
+@Suite("Reminder notifications (FEATURES.md › Reminders and notifications)")
 struct ReminderPlannerTests {
+    /// A Sunday.
     let today: ISODate = "2026-11-29"
 
     private func data() -> AppData {
         var data = AppData()
-        data.staff = [Staff(id: "s1", name: "Test Person", role: .cook, nationality: "Test", startDate: "2024-01-15", status: .active,
+        data.staff = [Staff(id: "s1", name: "Test Person", role: .cook, nationality: "Test", startDate: "2026-10-01", status: .active,
                             propertyIds: ["p"], mainPropertyId: "p",
-                            salaryLevels: [SalaryLevel(id: "l1", effectiveMonth: "2024-01", amount: 2000)],
+                            salaryLevels: [SalaryLevel(id: "l1", effectiveMonth: "2026-10", amount: 2000)],
                             iqama: NumberedPaper(number: "1", expiry: "2027-01-28"),
-                            passport: NumberedPaper(number: "2", expiry: "2026-12-15"), hue: 0)]
+                            passport: NumberedPaper(number: "2", expiry: "2026-12-15"),
+                            contract: Contract(start: "2025-11-15", end: "2026-11-15"), hue: 0)]
         data.jobs = [MaintenanceJob(id: "j1", propertyId: "p", title: "AC service", kind: .recurring, everyMonths: 6,
-                                    nextDue: "2026-12-10", status: .scheduled)]
+                                    nextDue: "2026-12-10", status: .scheduled),
+                     MaintenanceJob(id: "j2", propertyId: "p", title: "Fix the gate", kind: .repair, nextDue: "2026-11-20", status: .open)]
+        data.assets = [Asset(id: "car", propertyId: "p", type: .vehicle, name: "Land Cruiser", warrantyEnd: "2026-11-01", status: .working,
+                             vehicle: VehicleInfo(istimaraExpiry: "2026-11-22", insuranceExpiry: "2026-12-29"), hue: 0)]
         return data
     }
 
-    @Test func remindsOnTheOffsetDaysFromTodayOn() {
-        let plan = ReminderPlanner.plan(data(), today: today)
-        let ids = Set(plan.map(\.id))
-        // Iqama in 60 days: today, 30 and 7 days before.
-        #expect(ids.isSuperset(of: ["iqama-s1-60", "iqama-s1-30", "iqama-s1-7"]))
-        #expect(plan.first { $0.id == "iqama-s1-30" }?.day == "2026-12-29")
-        // Passport in 16 days: its 90/60/30-day reminders have all passed.
-        #expect(!plan.contains { $0.id.hasPrefix("passport-") })
+    private func byID(_ data: AppData) -> [String: PlannedReminder] {
+        Dictionary(ReminderPlanner.plan(data, today: today).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    @Test func remindsOnTheScheduleDays() {
+        let plan = byID(data())
+        // Iqama in 60 days: 60 (today), 30 and 7 days before.
+        #expect(plan["iqama-s1-60"]?.day == today)
+        #expect(plan["iqama-s1-30"]?.day == "2026-12-29")
+        #expect(plan["iqama-s1-7"]?.day == "2027-01-21")
+        #expect(plan["iqama-s1-0"] == nil)
+        // Passport in 16 days: its 90, 60 and 30-day reminders have passed; nothing on the day.
+        #expect(!plan.keys.contains { $0.hasPrefix("passport-") })
+        // Insurance in 30 days: 30 and 7 days before, and on the day.
+        #expect(plan["asset-car-insurance-30"]?.day == today)
+        #expect(plan["asset-car-insurance-7"]?.day == "2026-12-22")
+        #expect(plan["asset-car-insurance-0"]?.day == "2026-12-29")
         // Maintenance: the 14-day reminder has passed, the due day is left.
-        #expect(ids.contains("job-j1-0"))
-        #expect(!ids.contains("job-j1-14"))
-        // Salary: this month's 25th has passed; next month's is planned.
-        #expect(!ids.contains("salary-2026-11"))
-        #expect(plan.first { $0.id == "salary-2026-12" }?.day == "2026-12-25")
-        #expect(plan.allSatisfy { $0.day >= today })
-        #expect(plan.map(\.day) == plan.map(\.day).sorted())
+        #expect(plan["job-j1-0"]?.day == "2026-12-10")
+        #expect(plan["job-j1-14"] == nil)
+        #expect(plan.values.allSatisfy { $0.day >= today })
     }
 
-    @Test func paidSalariesAndLeftStaffAreNotReminded() {
-        var data = data()
-        data.payments = [SalaryPayment(id: "pay", staffId: "s1", month: "2026-12", amount: 2000, paidOn: "2026-12-01", method: .bank)]
-        #expect(!ReminderPlanner.plan(data, today: today).contains { $0.id == "salary-2026-12" })
+    @Test func unpaidSalaryOnThe25thThenThe1st() {
+        let plan = byID(data())
+        #expect(plan["salary-2026-11-25"] == nil) // passed
+        #expect(plan["salary-2026-11-1"]?.day == "2026-12-01")
+        #expect(plan["salary-2026-12-25"]?.day == "2026-12-25")
+        #expect(plan["salary-2026-12-1"]?.day == "2027-01-01")
+        #expect(plan["salary-2026-11-1"]?.weekly == false)
+    }
+
+    @Test func overdueItemsGetAWeeklyReminder() {
+        let plan = byID(data())
+        // Contract ended 14 days ago: weekly on its weekday, so today.
+        #expect(plan["contract-s1-weekly"]?.day == today)
+        #expect(plan["contract-s1-weekly"]?.weekly == true)
+        // Istimara expired 7 days ago: the first weekly one is today.
+        #expect(plan["asset-car-istimara-weekly"]?.day == today)
+        // Repair due 9 days ago (a Friday): next Friday.
+        #expect(plan["job-j2-weekly"]?.day == "2026-12-04")
+        // October's salary has been overdue since 1 November: weekly from 8 November, so today.
+        #expect(plan["salary-2026-10-weekly"]?.day == today)
+        #expect(plan["salary-2026-10-weekly"]?.weekly == true)
+        // An ended warranty is history, not something to handle.
+        #expect(!plan.keys.contains { $0.hasPrefix("asset-car-warranty") })
+        // Nothing that isn't overdue repeats.
+        #expect(plan.values.filter(\.weekly).count == 4)
+    }
+
+    @Test func weeklyRemindersFallOnTheSameWeekday() {
+        #expect(ReminderPlanner.nextWeekly(after: "2026-11-28", today: today) == "2026-12-05") // 1 day overdue
+        #expect(ReminderPlanner.nextWeekly(after: "2026-11-22", today: today) == today)        // 7 days
+        #expect(ReminderPlanner.nextWeekly(after: "2026-11-21", today: today) == "2026-12-05") // 8 days
+        #expect(ReminderPlanner.nextWeekly(after: "2026-11-15", today: today) == today)        // 14 days
+    }
+
+    @Test func handledItemsStopReminding() {
+        var data = self.data()
+        data.payments = [SalaryPayment(id: "pay", staffId: "s1", month: "2026-10", amount: 2000, paidOn: "2026-11-29", method: .bank)]
+        data.jobs[1].status = .done
+        data.staff[0].contract = Contract(start: "2025-11-15", end: "2026-11-15",
+                                          extensions: [ContractExtension(id: "x", newEnd: "2027-11-15", addedOn: "2026-11-29")])
+        let plan = byID(data)
+        #expect(plan["salary-2026-10-weekly"] == nil)
+        #expect(plan["job-j2-weekly"] == nil)
+        #expect(plan["contract-s1-weekly"] == nil)
         data.staff[0].status = .left
-        #expect(!ReminderPlanner.plan(data, today: today).contains { $0.id.hasPrefix("iqama-") })
+        let afterLeaving = byID(data)
+        #expect(!afterLeaving.keys.contains { $0.hasPrefix("iqama-") || $0.hasPrefix("salary-") })
     }
 
-    @Test func keepsToTheLimit() {
-        let plan = ReminderPlanner.plan(data(), today: today, limit: 2)
-        #expect(plan.count == 2)
-        #expect(plan.first?.day == today)
+    @Test func keepsTheNearestWithinTheLimit() {
+        let plan = ReminderPlanner.plan(data(), today: today, limit: 3)
+        #expect(plan.count == 3)
+        #expect(plan.allSatisfy { $0.day == today })
+        #expect(ReminderPlanner.limit < 64)
     }
 
     @Test func sampleDataPlansWithoutDuplicates() {
         let plan = ReminderPlanner.plan(Seed.build(today: today), today: today)
         #expect(plan.count <= ReminderPlanner.limit)
         #expect(Set(plan.map(\.id)).count == plan.count)
+        #expect(plan.map(\.day) == plan.map(\.day).sorted())
+        #expect(plan.filter(\.weekly).allSatisfy { Dates.daysBetween(today, $0.day) < 7 })
     }
 }
 

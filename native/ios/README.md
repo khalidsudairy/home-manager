@@ -198,23 +198,29 @@ in `data/inventory.ts`), *Count stock now*, and adding items through auto-correc
 the existing "Tomatoes" ("Matched …"), an item already open on the list isn't added twice, and a
 close stock item (0.85) is linked. Corrected items show their original text.
 
-**Reminders** (Settings › Reminders, Admins, off by default) — local notifications at 9:00 on this
-device, rescheduled whenever the data changes and when the app comes to the front, at most 60
-pending:
+**Reminders** (Settings › Reminders, Admins, off by default) — the owner's phone reminder schedule
+in FEATURES.md › Reminders and notifications (the same on Android), as local notifications at 9:00:
 
-| What | Reminded (days before) |
+| What | When |
 |---|---|
-| Iqama | 60, 30, 7 (FEATURES.md) |
-| Passport | 90, 60, 30 (FEATURES.md) |
-| Contract end | 60, 30, 7 |
-| Unpaid salaries | the 25th of this month and next month (when Home starts showing them) |
-| Maintenance due | 14 and on the day |
-| Bills due | 7 and on the day |
-| Subscription renewals | 3 and on the day |
-| Istimara, insurance, Fahas, oil change | 30, 7 and on the day |
-| Warranty end | 30 and 7 |
+| Iqama | 60, 30 and 7 days before |
+| Contract end | 60, 30 and 7 days before |
+| Passport | 90, 60 and 30 days before |
+| Car papers (istimara, insurance, Fahas) and oil change | 30 and 7 days before, and on the day |
+| Warranty end | 30 and 7 days before |
+| Maintenance due | 14 days before, and on the day |
+| Bills due | 7 days before, and on the day |
+| Subscription renewals | 3 days before, and on the day |
+| Unpaid salary | the 25th of the month, then the 1st of the next month (one reminder per month for everyone unpaid) |
+| Anything overdue | once a week until it's handled |
 
-A tapped reminder opens the asset it's about, or Home. Approvals, new reports, low stock and leave
+*Overdue* means the date has passed (for a salary, the 1st of the next month). The weekly reminder
+falls on the date's weekday at 9:00, first 7 days after the date, and is one repeating request
+(`UNCalendarNotificationTrigger(dateMatching: weekday + 9:00, repeats: true)`) with fixed text such
+as "Expired on 20 Nov 2026". Everything is planned again when the data changes and whenever the
+app comes to the front, so handled items (paid, renewed, extended, done) stop. The nearest 60 are
+scheduled, within iOS's 64 pending requests. An ended warranty gets no weekly reminder: it can't be
+handled, and Home doesn't show it either. A tapped reminder opens the asset it's about, or Home. Approvals, new reports, low stock and leave
 overlaps depend on what other people do, so they stay on Home until the server sends push
 notifications.
 
@@ -227,8 +233,9 @@ ZATCA (exact same base64 as the web, Arabic seller round trip, URL-safe input, l
 name matching, leave/tasks/clearance, budgets, duplicates, unusual bills, renewals, CSV, signature
 paths, deep links, and the store actions (cash deduction on approval, bill payment, renewal,
 budgets, report → repair job, task ticks and stock-check completion), photo/document JSON and
-`dataUrl` stripping, file names and folders, data URLs, the reminder plan (offset days, passed days
-skipped, paid salaries, the limit), nationalities (the web's `nationalities` tests), the household
+`dataUrl` stripping, file names and folders, data URLs, the reminder plan (every row of the schedule, the
+25th-then-1st salary days, weekly overdue reminders on the right weekday, handled items stopping,
+the limit), nationalities (the web's `nationalities` tests), the household
 name fallbacks and the clearance letter's nationality and names, auto-correct (device match, server answer), the shopping list
 add and "I'm going shopping". Expected values were produced by running the web's `src/lib/*.ts`
 with Node.
@@ -269,8 +276,8 @@ with Node.
   FEATURES.md says staff add a photo to a report; the web has no field for it yet. It's stored under
   `receipts/<userId>/report-<reportId>.jpg` because the storage rules only let staff upload there.
   Other apps keep it as an unknown field. Add it to types.ts and DATA_MODEL.md when the web shows it.
-- Reminders are Admin-only (staff don't see the things they're about) and use FEATURES.md's iqama
-  and passport schedules; the other schedules start the day Home first shows the item.
+- Reminders are Admin-only (staff don't see the things they're about) and follow FEATURES.md's
+  phone reminder schedule exactly; the weekly overdue reminder starts 7 days after the date.
 - Expense notes, report descriptions and shopping items use auto-correct, as on the web. Task notes
   and store names (also listed in FEATURES.md) aren't corrected on the web yet, so not here either.
 - The store page matches the web's store page (`src/app/stores/[id].tsx`).
@@ -323,7 +330,8 @@ Written from memory of the iOS 26 SDK; check these first if the build fails:
 - `TabView(selection:)` with `.tabViewStyle(.page(indexDisplayMode: .never))` for the photo hero,
   forced left-to-right so swiping matches the "1 / N" counter in Arabic too.
 - Notifications: `UNUserNotificationCenter` async APIs (`requestAuthorization`, `notificationSettings`,
-  `pendingNotificationRequests`, `add`) called from the main actor, `UNCalendarNotificationTrigger`,
+  `pendingNotificationRequests`, `add`) called from the main actor, `UNCalendarNotificationTrigger`
+(one-off with a full date, and weekly with `weekday` + `hour` + `minute` and `repeats: true`),
   and the delegate methods written as `nonisolated` with completion handlers (if the SDK marks the
   handlers `@Sendable`, add it). `@Observable` on an `NSObject` subclass.
 - `.onChange(of:initial:)` on the whole `AppData` (Equatable) to reschedule reminders; if that's slow
