@@ -2,9 +2,23 @@
 
 The app works on sample data until you do this. It takes about 10 minutes and you only do it once.
 
+## Status (30 Nov 2026)
+
+Steps 1 and 3 are done:
+- **Project:** `home-manager` on the free plan, in South Asia (Mumbai), the closest region to Saudi Arabia. Supabase has no Middle East region.
+- **Project URL:** `https://epirniouufbmbkgvcent.supabase.co`
+- **Database:** the migration ran. 6 tables, all with row-level security, and the private `household-files` bucket.
+- **Server functions:** `staff-login` and `autocorrect` are deployed.
+- **Checked with no one signed in:** reads come back empty, writes are refused, both functions answer "Not signed in", and storage lists nothing.
+
+Still to do:
+- **Confirm email** is on, the default. With Supabase's built-in email, only 2 emails an hour go out, and the link opens the **Site URL**, which is still `http://localhost:3000`. Set the Site URL once the web app is online, or turn Confirm email off (step 2).
+- Sign-up, households, sync, staff logins and file uploads have not been tried against the live project yet.
+- Step 4: put the keys in each app's git-ignored file. Step 5: put the web app online.
+
 ## 1. Create the database
 
-1. Open your Supabase project, or create one in the Middle East region.
+1. Open your Supabase project, or create one in the region closest to you (Supabase has no Middle East region; Mumbai or Frankfurt are closest).
 2. Go to **SQL Editor › New query**.
 3. Paste all of [`supabase/migrations/20261129000000_init.sql`](../supabase/migrations/20261129000000_init.sql) and press **Run**. This creates:
    - the tables: households, members, invites, settings, records and activity

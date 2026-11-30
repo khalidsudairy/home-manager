@@ -10,7 +10,7 @@ An app to run a household in Saudi Arabia: household staff, expenses, assets, ma
 
 ## Status
 
-Every feature in FEATURES.md is built in the web app and works on sample data. Supabase sync, sign-in and server functions are written and switch on once the project keys are set (docs/SUPABASE_SETUP.md); they have not been run against a live project yet. Native apps live in `native/ios` (SwiftUI) and `native/android` (Compose) and could not be compiled in the cloud container.
+Every feature in FEATURES.md is built in the web app and works on sample data. Supabase sync, sign-in and server functions are written and switch on once the project keys are set. The live project exists (docs/SUPABASE_SETUP.md › Status): database, storage and both functions are deployed, and signed-out access is refused, but sign-up, sync and staff logins have not been tried live yet. Native apps live in `native/ios` (SwiftUI) and `native/android` (Compose) and could not be compiled in the cloud container.
 
 ## Code map
 
