@@ -24,6 +24,14 @@ The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, is
     - Because Apple keeps tabs for places, not actions, the staff Camera is an ordinary tab, not a raised middle button.
     - iPhone stays in portrait; the iPhone Duo inner screen and iPad rotate.
     - The iPhone Duo point sizes are estimates from Apple's pixel counts and are checked in Xcode before building.
+  - **iOS 27 style for tabs and icons (owner's decision, 30 Nov 2026, Linear PRO-83):**
+    - **Tab bar:** a floating Liquid Glass capsule, as in iOS 27. Labels are one word and icons are filled. The selected tab is rose text on a soft grey capsule.
+    - **Icons:** outline everywhere else, as Apple's guidelines say. The iOS app uses SF Symbols; the web and Android use our own matching set.
+    - **Staff Camera:** iOS 27's "prominent" tab, so it stays visible when the bar shrinks.
+    - **iPhone Duo outer screen:** the tabs and status bar sit in a rail at the side, as Apple's "Designing for iPhone Duo" page describes.
+    - **iPhone Duo inner screen:** two equal columns, so the fold falls between them. On the Inbox, the decision card and This week sit on the left and the Up next list on the right.
+    - **Narrow columns:** a row's button moves under its text.
+  - **Staff Today (owner's pick, 30 Nov 2026):** option A, Checklist. Every task is a big tick circle with a progress bar, then Use soon, then the cash the worker holds.
 - **Pantry expiry (owner's request, 30 Nov 2026, PRO-82):** best-before dates when restocking, a "Use soon" list (7 days), "Thrown away" to track waste, and an already-in-stock warning on the shopping list. Assumptions A1–A4 in `requirements.md`.
 - **Work tracking (owner's decision):** every change, commit and roadmap item is tracked in Linear (Project O › Home Manager). See CLAUDE.md › Linear.
 - **Same features everywhere (owner's decision):** the iPhone, iPad and Android apps get every feature the web app has, including photos and files. The web app is the reference; when a feature is added to the web, it is added to both phone apps too.
