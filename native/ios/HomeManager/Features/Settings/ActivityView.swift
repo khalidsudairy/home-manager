@@ -18,9 +18,12 @@ struct ActivityView: View {
                 Text(L.t("activityEmpty")).foregroundStyle(Palette.muted)
             }
             ForEach(items) { item in
-                InfoRow(title: "\(item.who) \(L.t("act_\(item.action)")) · \(collectionLabel(item.collection))",
-                        subtitle: [recordLabel(item), item.at.map { "\(Fmt.date(Dates.toISODate($0))) · \(Fmt.time($0))" }]
-                            .compactMap { $0 }.joined(separator: " · ")) {
+                // Built in steps: one long expression risks "unable to type-check in reasonable time".
+                let title: String = "\(item.who) \(L.t("act_\(item.action)")) · \(collectionLabel(item.collection))"
+                let when: String? = item.at.map { "\(Fmt.date(Dates.toISODate($0))) · \(Fmt.time($0))" }
+                let parts: [String?] = [recordLabel(item), when]
+                let subtitle: String = parts.compactMap { $0 }.joined(separator: " · ")
+                InfoRow(title: title, subtitle: subtitle) {
                     IconTile(systemImage: item.action == "delete" ? "trash" : item.action == "add" ? "plus" : "pencil",
                              tone: item.action == "delete" ? .danger : .neutral)
                 }

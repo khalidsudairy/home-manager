@@ -138,12 +138,20 @@ enum UnknownFields {
     }
 
     /// Encodes `model`, keeping any unknown fields from `previousRaw`.
+    ///
+    /// A field the edit didn't change keeps its stored JSON exactly. That keeps what this version
+    /// can't represent: an enum value from a newer app ("drone", read here as `other`) and unknown
+    /// keys inside arrays of objects (salary levels, photos, quotes).
     static func encode<T: Codable>(_ model: T, over previousRaw: JSONObject?) throws -> JSONObject {
         let encoded = try JSONCoding.object(from: model)
         guard let previousRaw else { return encoded }
         guard let previous = try? JSONCoding.decode(T.self, from: previousRaw) else { return encoded }
         let roundTrip = try JSONCoding.object(from: previous)
-        return merge(encoded: encoded, extras: extras(raw: previousRaw, roundTrip: roundTrip))
+        var out = merge(encoded: encoded, extras: extras(raw: previousRaw, roundTrip: roundTrip))
+        for (key, known) in roundTrip where encoded[key] == known {
+            if let raw = previousRaw[key] { out[key] = raw }
+        }
+        return out
     }
 }
 

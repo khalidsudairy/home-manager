@@ -70,7 +70,8 @@ enum Reminders {
     /// Km at which the next oil change is due, and the latest odometer reading.
     static func oilChangeKm(_ vehicle: VehicleInfo) -> (dueAt: Double, current: Double?)? {
         guard let last = vehicle.lastOil, let every = vehicle.oilEveryKm, every > 0 else { return nil }
-        let current = vehicle.mileage.max { $0.date < $1.date }?.km
+        // Latest date; on the same date the reading entered last, like `latestKm` in assets.ts.
+        let current = vehicle.mileage.enumerated().max { ($0.element.date, $0.offset) < ($1.element.date, $1.offset) }?.element.km
         return (last.km + every, current)
     }
 

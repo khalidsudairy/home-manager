@@ -348,13 +348,17 @@ private struct ThisMonthSection: View {
         let spent = ExpenseMath.total(expenses, month: thisMonth)
         let atRisk = ExpenseMath.budgetStatus(store.data.budgets, expenses: expenses, month: thisMonth).filter { $0.level != .ok }
         let offToday = visible.filter { StaffExtras.onLeave(store.data.leaves, staffId: $0.id, date: today) != nil }
+        let riskParts: [String] = atRisk.map { risk in
+            let name: String = CategoryName.of(store.category(risk.budget.categoryId))
+            let percent: Int = Int((risk.fraction * 100).rounded())
+            return "\(name) \(percent)%"
+        }
+        let spendingSubtitle: String = atRisk.isEmpty ? Fmt.month(thisMonth) : riskParts.joined(separator: " · ")
 
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: L.t("thisMonth"))
             Button { selection = .expenses } label: {
-                InfoRow(title: L.t("spendingThisMonth"),
-                        subtitle: atRisk.isEmpty ? Fmt.month(thisMonth)
-                            : atRisk.map { "\(CategoryName.of(store.category($0.budget.categoryId))) \(Int(($0.fraction * 100).rounded()))%" }.joined(separator: " · ")) {
+                InfoRow(title: L.t("spendingThisMonth"), subtitle: spendingSubtitle) {
                     IconTile(systemImage: "creditcard", tone: atRisk.contains { $0.level == .over } ? .danger : atRisk.isEmpty ? .neutral : .warning)
                 } trailing: {
                     AmountLabel(amount: Fmt.money(spent))

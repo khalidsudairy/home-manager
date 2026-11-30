@@ -29,7 +29,9 @@ enum Amounts {
             cleaned.append(arabicIndic[ch] ?? ch)
         }
         guard cleaned.range(of: #"^[0-9]+(\.[0-9]+)?$"#, options: .regularExpression) != nil else { return nil }
-        return Double(cleaned)
+        // A very long run of digits would be huge or infinite and crash `editable`.
+        guard let amount = Double(cleaned), amount.isFinite, amount < 1e12 else { return nil }
+        return amount
     }
 
     /// Like `parse`, but only for values above zero.
@@ -40,7 +42,8 @@ enum Amounts {
 
     /// Text for an amount field: "2300" or "87.5".
     static func editable(_ value: Double) -> String {
-        value.rounded() == value ? String(Int64(value)) : String(value)
+        // Int64(_:) traps on huge or infinite values (stored data isn't limited like typed text).
+        value.rounded() == value && abs(value) < 1e15 ? String(Int64(value)) : String(value)
     }
 }
 

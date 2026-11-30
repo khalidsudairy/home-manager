@@ -528,11 +528,13 @@ private struct StoresSegment: View {
         let sorted = store.data.stores.sorted { (stats[$0.id]?.amount ?? 0) > (stats[$1.id]?.amount ?? 0) }
         Section {
             ForEach(sorted) { shop in
+                // Built in steps: one long expression risks "unable to type-check in reasonable time".
+                let categoryName: String? = shop.defaultCategoryId.map { CategoryName.of(store.category($0)) }
+                let visits: String? = stats[shop.id].map { L.t("storeStats", ["amount": Fmt.money($0.amount), "count": "\($0.count)"]) }
+                let parts: [String?] = [categoryName, visits]
+                let subtitle: String = parts.compactMap { $0 }.joined(separator: " · ")
                 NavigationLink(value: AppRoute.store(shop.id)) {
-                    InfoRow(title: shop.name,
-                            subtitle: [shop.defaultCategoryId.map { CategoryName.of(store.category($0)) },
-                                       stats[shop.id].map { L.t("storeStats", ["amount": Fmt.money($0.amount), "count": "\($0.count)"]) }]
-                                .compactMap { $0 }.joined(separator: " · ")) {
+                    InfoRow(title: shop.name, subtitle: subtitle) {
                         ShopTile(shop: shop)
                     }
                 }

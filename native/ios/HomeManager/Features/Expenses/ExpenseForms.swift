@@ -44,9 +44,10 @@ struct ExpenseFormView: View {
         NavigationStack {
             Form {
                 if let qr {
+                    let vatPart: String = qr.vatNumber.isEmpty ? "" : " · \(L.t("vatNumber")) \(qr.vatNumber)"
+                    let receiptTitle: String = L.t("fromReceipt") + ": " + qr.seller + vatPart
                     Section {
-                        Label(L.t("fromReceipt") + ": " + qr.seller + (qr.vatNumber.isEmpty ? "" : " · \(L.t("vatNumber")) \(qr.vatNumber)"),
-                              systemImage: "qrcode")
+                        Label(receiptTitle, systemImage: "qrcode")
                             .font(.footnote)
                     }
                 }

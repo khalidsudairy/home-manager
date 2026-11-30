@@ -79,6 +79,17 @@ struct CodableTests {
         #expect(asset.status == .working)
     }
 
+    @Test func unknownEnumValueSurvivesAnUnrelatedEdit() throws {
+        let raw = try object("""
+        {"id":"a1","propertyId":"p","type":"drone","name":"Drone","status":"working","hue":2}
+        """)
+        var asset = try JSONCoding.decode(Asset.self, from: raw)
+        asset.name = "Big drone"
+        let saved = try UnknownFields.encode(asset, over: raw)
+        #expect(saved["name"] == .string("Big drone"))
+        #expect(saved["type"] == .string("drone"))
+    }
+
     @Test func legacyStaffDocumentsUseStaffId() throws {
         let raw = try object("""
         {"id":"doc-1","staffId":"staff-cook","name":"Passport","type":"passport","addedOn":"2021-02-15","pages":2}

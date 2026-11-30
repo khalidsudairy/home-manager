@@ -117,20 +117,20 @@ final class NotificationService: NSObject {
     }
 }
 
+// The async forms of the delegate methods: the completion-handler forms must match the SDK's
+// `@Sendable` annotations exactly under Swift 6, and these don't depend on them.
 extension NotificationService: UNUserNotificationCenterDelegate {
     /// Shows reminders as banners while the app is open too.
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
-                                            withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        completionHandler([.banner, .list, .sound])
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                            willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        [.banner, .list, .sound]
     }
 
     /// A tapped reminder opens what it's about (an asset), or Home.
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
-                                            withCompletionHandler completionHandler: @escaping () -> Void) {
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let link = response.notification.request.content.userInfo["link"] as? String
-        Task { @MainActor in
+        await MainActor.run {
             self.openedLink = link.flatMap { URL(string: $0) } ?? URL(string: "homemanager://home")
         }
-        completionHandler()
     }
 }

@@ -5,8 +5,12 @@ import SwiftData
 @MainActor
 final class RecordRepository {
     let context: ModelContext
+    /// Kept so the container lives as long as its context: a context doesn't keep its container
+    /// alive, and using one after the container is freed crashes (e.g. a store made in a test).
+    private let container: ModelContainer
 
     init(container: ModelContainer) {
+        self.container = container
         context = container.mainContext
         context.autosaveEnabled = false
     }
