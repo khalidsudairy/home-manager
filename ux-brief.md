@@ -1,6 +1,6 @@
 # Home Manager — UX brief
 
-> Phase 2 of `/uxui-workflow` (Linear PRO-81), 30 Nov 2026. It builds on `requirements.md`. **Status: draft, waiting for the owner's approval of the flows and screen inventory.**
+> Phase 2 of `/uxui-workflow` (Linear PRO-81), 30 Nov 2026. It builds on `requirements.md`. **Status: the owner approved the flows and screen inventory on 30 Nov 2026.**
 
 ## Chosen concept: Action Inbox, with a week strip and a camera button
 
