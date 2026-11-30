@@ -3,7 +3,7 @@
 - **Canvas:** https://claude.ai/artifact/K1WsG7658LXoLBgZejRMuo (Claude Design, "Home Manager")
 - **Design system:** https://claude.ai/artifact/4DhLbtyaE8pNhUz4KbChuX ("Home Manager design system"), installed on the canvas as `homemanager`; tokens copy in `design/system/tokens.json`
 - **Brief:** `design-brief.md`; Linear PRO-81
-- **Current round:** Round 5 · Roll out. Pay sheet: 3 options on the canvas, waiting for the owner's pick. Then: Approve purchase sheet, Camera (log purchase), Pantry, Shopping list.
+- **Current round:** Round 5 · Roll out. Approve purchase sheet: 3 options on the canvas, waiting for the owner's pick. Then: Camera (log purchase), Pantry, Shopping list. New patterns from the picked sheets (sheet frame, segmented control, payslip lines) go into the design system.
 
 ## Rounds
 
@@ -17,7 +17,8 @@
 | 4 · Lock the system | Home Manager design system: 39 colour tokens (light + dark), 17 text styles (English + Arabic), spacing, radii, sizes, shadows, 19 icons, 15 components + cover | **Done** | Owner: "Do it" (30 Nov 2026) |
 | 5 · Staff Today (key) | A · Checklist (hierarchy: every task as a big tick row, progress bar), B · Next up (signature: one task at a time on a card, like the Inbox), C · Day plan (craft: times down the side, a Now line) | **A · Checklist** | Owner: "A" (30 Nov 2026) |
 | 5 · Size check | Inbox and Today A on iPhone SE, 17 Pro Max, iPhone Duo outer (side rail) and inner (two columns) | **Done** | Main action on the first screen at every size; nothing spills sideways |
-| 5 · Pay sheet (key) | A · Payslip (hierarchy: big net amount, salary − loan lines, segmented Cash/Bank), B · Slide to pay (signature: big method cards, slide to confirm), C · iOS list (craft: grouped rows like iOS Settings, loan details open in place) | — | — |
+| 5 · Pay sheet (key) | A · Payslip (hierarchy: big net amount, salary − loan lines, segmented Cash/Bank), B · Slide to pay (signature: big method cards, slide to confirm), C · iOS list (craft: grouped rows like iOS Settings, loan details open in place) | **A · Payslip** | Owner: "A" (30 Nov 2026) |
+| 5 · Approve purchase sheet (key) | A · Receipt first (the photo leads, tap to enlarge), B · Facts first (big amount, receipt thumbnail, payslip-style facts incl. QR check and category), C · Compare (duplicate check side by side with Saturday's receipt) | — | — |
 
 ### Round 3 fixes applied
 1. Top card fits its content; the stack behind it shows clearly.
