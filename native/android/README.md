@@ -50,8 +50,8 @@ rules behind them (`src/data/store.ts`, `src/lib/*.ts`) live in `data/actions` a
 | Sign-in | Admin email + password, create account, password reset email, Staff username + PIN, set up or join a household, sample mode |
 | Shell | `NavigationSuiteScaffold`: bottom bar on phones, navigation rail on medium widths, permanent drawer on expanded widths. Tabs: Home, Staff, Expenses, Assets, More; staff logins get Shopping instead of Staff. "Previewing as …" banner while an Admin previews as staff |
 | Property switcher | Top-app-bar icon button with a dropdown (All + each property, check on the current one, "Add property" for Admins); hidden with one property |
-| Home | "Needs attention" cards in the web's order (`logic/Attention.kt`: people and pay, then cars, bills and maintenance, then the rest; soonest first): unpaid salaries, iqama/passport/contract, maintenance, bills due within a week, subscriptions renewing, car papers/oil/warranties, pending expenses, problem reports, low stock, leave overlaps. This month (spending with budgets at risk, payroll, salaries paid, loans, on leave today) and quick actions. Staff home: today's tasks, my cash, quick actions, upcoming leave |
-| Household staff | List and profile side by side on tablets (`ListDetailPaneScaffold`). Profile photo (hero and list); the nationality shows as the country in the app's language ("Philippines" / "الفلبين"). Tabs Pay / Raises / Loans / Benefits / **Leave** (allowance left, days taken by type) / **Tasks** / Papers (expiry badges, Hijri date under the iqama, clearance letter, staff login, documents that open in the viewer). Add/edit staff with photo (pick or take) and leave allowance |
+| Home | "Needs attention" cards in the web's order (`logic/Attention.kt`: people and pay, then cars, bills and maintenance, then the rest; soonest first): unpaid salaries (one card per person: "November salary · amount", or "3 months unpaid · total"), iqama/passport/contract, maintenance, bills due within a week, subscriptions renewing, car papers/oil/warranties, pending expenses, problem reports, low stock, leave overlaps. This month (spending with budgets at risk, payroll, salaries paid, loans, on leave today) and quick actions. Staff home: today's tasks, my cash, quick actions, upcoming leave |
+| Household staff | List and profile side by side on tablets (`ListDetailPaneScaffold`). Profile photo (hero and list); the nationality shows as the country in the app's language ("Philippines" / "الفلبين"). Tabs Pay / Raises / Loans / Benefits / **Leave** (allowance left, days taken by type) / **Tasks** / Papers (expiry badges, Hijri date under the iqama, clearance letter, staff login, documents that open in the viewer). Add/edit staff with photo (pick or take), leave allowance and "Salary paid up to" (a month stepper; months up to it count as paid and show "Paid before using the app" in the pay history). The staff list shows one unpaid badge per person ("3 months unpaid" or "Nov · Unpaid") |
 | Leave and calendar | Add leave with the number of days and a warning when it overlaps someone else's; month calendar (Sunday first) with who is off, clashes highlighted, upcoming leave |
 | Staff tasks | Daily, on certain weekdays, or once; all staff's tasks today; a stock-check task opens the count and ticks itself when the count is finished |
 | Clearance letter | English and Arabic side by side (the web's wording; "of Filipino nationality" / "الجنسية الفلبينية" from `logic/Nationalities.kt`; the Arabic text uses the household's Arabic name), editable owed/deducted lines (suggested: unpaid salary and loans left only; legal amounts are for the Admin to add, with the legal note), two signature pads stored as the web's SVG path data, print or save as PDF through the system print dialog |
@@ -128,6 +128,12 @@ rules behind them (`src/data/store.ts`, `src/lib/*.ts`) live in `data/actions` a
 - **New household:** after `create_household`, the default property (`prop-home`, name "", kind home,
   as on the web) and the built-in categories are saved as local changes and pushed at once, so other
   Admins and devices get them (staff point at `prop-home` as their main property).
+- **Salary paid up to** (`Staff.paidThrough`, "YYYY-MM"): ported from `src/lib/payroll.ts`
+  (`paidBeforeApp`, `isMonthPaid`, `groupSalaryAlerts`). Every unpaid-month check uses `isMonthPaid`:
+  Home alerts and the "Salaries paid" count, the staff list, the profile's "Mark paid" bar, the
+  clearance letter's suggested lines and the salary reminders. On the form it defaults to last month
+  for a worker who started before this month, follows the start date until changed, keeps the saved
+  value when editing, and is saved only if at or after the start month.
 - **Built-in categories** use the same fixed ids as the web app (`cat-groceries` …), so two devices
   adding them write the same records.
 
@@ -176,10 +182,11 @@ never shows Arabic-Indic digits. Keys ending in `_one … _other` become `<plura
 Done in the cloud container (no Android SDK):
 
 - `data/`, `logic/` and `sync/` compile on the JVM against the real supabase-kt 3.6.0,
-  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 73 unit tests pass**.
+  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 75 unit tests pass**.
 - **Web parity:** `WebParityTest` compares the Kotlin ports with values produced by running the web
   app's own TypeScript (`src/lib/expenses.ts`, `zatca.ts`, `match.ts`, `assets.ts`, `staffExtras.ts`,
-  `nationalities.ts`, `payroll.ts`, `dates.ts`, the sample data and the Home card order) under Node:
+  `nationalities.ts`, `payroll.ts` (including "Salary paid up to" and grouped unpaid months),
+  `dates.ts`, the sample data and the Home card order) under Node:
   `TZ=UTC node tools/web-expected/generate.mjs` writes `app/src/test/resources/web-expected.json`.
 - Everything under `ui/`, including `AppNavHost.kt` (against small Navigation stubs, so every screen is
   called with the right argument types) and the scaffold part of `AppShell.kt`, **type-checks** against
