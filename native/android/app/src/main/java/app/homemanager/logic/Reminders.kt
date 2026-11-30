@@ -18,8 +18,10 @@ import java.time.LocalDateTime
  * - maintenance due 14 days before, and on the day; bills due 7 days before, and on the day;
  *   subscription renewals 3 days before, and on the day;
  * - unpaid salary on the 25th of the month, then on the 1st of the next month;
- * - anything overdue: once a week until it is handled, on the same weekday as its date, starting
- *   7 days after it (an expired warranty is information, not a task, so it is not repeated).
+ * - anything overdue: once a week at 9:00 until it is handled, on the same weekday as the missed
+ *   date, starting 7 days after it. An unpaid salary counts from the 1st of the next month, so
+ *   October's is reminded weekly from 8 November. An ended warranty gets no weekly reminder (there
+ *   is nothing to do). Same days as native/ios ReminderPlanner.
  *
  * Pure so it can be tested; app.homemanager.platform.ReminderWorker posts them.
  */
@@ -48,9 +50,6 @@ object Reminders {
         val BILL = setOf(7, 0)
         val SUBSCRIPTION = setOf(3, 0)
     }
-
-    /** Unpaid salaries: on the 25th of the month, then on the 1st of the next month. */
-    val SALARY_DAYS = setOf(Payroll.SALARY_ALERT_DAY, 1)
 
     /** Local time of day the notification is posted. */
     const val HOUR = 9
@@ -83,11 +82,16 @@ object Reminders {
                 if (isReminderDay(d, Offsets.CONTRACT)) out.add(Reminder("contract-${s.id}-$end", Kind.contract, s.name, end, d))
             }
         }
-        val day = today.substring(8, 10).toIntOrNull() ?: 1
-        if (day in SALARY_DAYS) {
-            for (a in Payroll.buildAlerts(data.staffData, today).filterIsInstance<Alert.Salary>()) {
-                val name = data.staff.firstOrNull { it.id == a.staffId }?.name.orEmpty()
-                out.add(Reminder("salary-${a.staffId}-${a.month}-$today", Kind.salary, name, "${a.month}-01", 0))
+        // Unpaid salary for month M: on M-25, on the 1st of the next month, then weekly from 7 days
+        // after that 1st (October's: 25 Oct, 1 Nov, then 8, 15, 22 Nov …), one line per person.
+        for (s in data.staff.filter { it.status == StaffStatus.active }) {
+            for (m in Payroll.employedMonths(s, today)) {
+                if (Payroll.paymentFor(data.payments, s.id, m) != null) continue
+                val missed = "${Dates.addMonths(m, 1)}-01"
+                val late = Dates.daysBetween(missed, today)
+                if (today == "$m-${Payroll.SALARY_ALERT_DAY}" || late == 0 || (late > 0 && late % 7 == 0)) {
+                    out.add(Reminder("salary-${s.id}-$m-$today", Kind.salary, s.name, "$m-01", -late))
+                }
             }
         }
         for (b in data.bills) {

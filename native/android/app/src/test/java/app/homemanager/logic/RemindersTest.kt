@@ -98,13 +98,17 @@ class RemindersTest {
         assertTrue(days.all { Dates.parseIsoDate(it).dayOfWeek == weekday })
     }
 
-    @Test fun unpaidSalaryOnThe25thThenThe1st() {
-        val data = AppData(staff = listOf(person()))
-        val days = (1..31).map { "2026-12-${it.toString().padStart(2, '0')}" } + "2027-01-01" + "2027-01-02"
-        val salaryDays = days.filter { d -> Reminders.due(data, d).any { it.kind == Reminders.Kind.salary } }
-        assertEquals(listOf("2026-12-01", "2026-12-25", "2027-01-01"), salaryDays)
-        // On the 1st it is last month's salary that is still unpaid.
-        assertTrue(Reminders.due(data, "2027-01-01").any { it.kind == Reminders.Kind.salary && it.date == "2026-12-01" })
+    @Test fun unpaidSalaryOnThe25thThe1stThenWeekly() {
+        val data = AppData(staff = listOf(person().copy(startDate = "2026-10-01", salaryLevels = listOf(SalaryLevel("l1", "2026-10", 2000.0)))))
+        val days = (0..51).map { Dates.addDays("2026-10-20", it) }
+        fun salaryDays(month: String) = days.filter { d -> Reminders.due(data, d).any { it.kind == Reminders.Kind.salary && it.date == "$month-01" } }
+        // October unpaid: 25 Oct, 1 Nov, then weekly on the 1st's weekday from 8 November.
+        assertEquals(listOf("2026-10-25", "2026-11-01", "2026-11-08", "2026-11-15", "2026-11-22", "2026-11-29", "2026-12-06"), salaryDays("2026-10"))
+        // November unpaid: 25 Nov, 1 Dec, 8 Dec.
+        assertEquals(listOf("2026-11-25", "2026-12-01", "2026-12-08"), salaryDays("2026-11"))
+        // Paid: no more reminders for that month.
+        val paid = data.copy(payments = listOf(app.homemanager.data.model.SalaryPayment("p", "s1", "2026-10", 2000.0, "2026-11-03")))
+        assertTrue(Reminders.due(paid, "2026-11-08").none { it.kind == Reminders.Kind.salary })
     }
 
     @Test fun nextRunIsAtNine() {

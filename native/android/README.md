@@ -66,7 +66,7 @@ rules behind them (`src/data/store.ts`, `src/lib/*.ts`) live in `data/actions` a
 | Problem reports | Staff and Admins, with an optional photo and auto-corrected text |
 | Shopping and stock | Stock-check line ("Stock checked 2 hours ago by Lakshmi", or stale), "I'm going shopping" (asks the right person for a stock check today), Count stock, add with auto-correct ("already on the list", "matched …"), tick/clear bought, stock −/+, low items go on the list, add/edit stock items. Staff see only their properties |
 | Files | `household-files/<householdId>/<folder>/<name>` with 1-hour signed URLs (cached); in sample mode files up to 2 MB stay on the phone as a `data:` URL and are never pushed |
-| Reminders | A daily WorkManager job posts one notification with today's reminder days (`logic/Reminders.kt`), in the app's language. Asks for the notification permission once (Android 13+) |
+| Reminders | The owner's phone schedule (docs/FEATURES.md › Reminders and notifications, same as iPhone): at 9:00, Admins only, off until turned on in More › "Remind me on this device" (asks for the notification permission). One notification lists what reaches a reminder day (`logic/Reminders.kt`), in the app's language |
 | Activity log | Who changed what and when (last 300, on this device) |
 | Deep links | `homemanager://assets/<id>` (the QR stickers) opens the asset |
 | Sync | `SyncService`: pull `records` with `updated_at > since` in pages of 1000, apply, push local changes as upserts (`deleted: true` for deletes); runs while the app is open |
@@ -99,10 +99,14 @@ rules behind them (`src/data/store.ts`, `src/lib/*.ts`) live in `data/actions` a
   the full photo.
 - **Receipt store match:** a receipt's store is picked by VAT number, then by the closest name (the web
   only suggests the name match; here it is pre-selected and can be changed).
-- **Reminder days** (`logic/Reminders.kt`): iqama 60/30/7, passport 90/60/30, contract 60/30/7 days
-  before (FEATURES.md); car papers, warranties and maintenance 30/7/1; bills 3/1; subscriptions 3/1;
-  unpaid salaries on the 25th and the 1st; everything also on the day itself and weekly once overdue.
-  FEATURES.md gives only the iqama, passport and contract defaults; the others are my choice.
+- **Reminder days** (`logic/Reminders.kt`) follow the owner's schedule in FEATURES.md exactly, the
+  same days as the iOS planner: iqama and contract end 60/30/7 days before; passport 90/60/30; car
+  papers and oil change 30/7 and on the day; warranty end 30/7; maintenance 14 and on the day; bills 7
+  and on the day; subscriptions 3 and on the day; unpaid salary on the 25th, then the 1st of the next
+  month. Anything overdue is reminded weekly at 9:00 on the missed date's weekday, from 7 days after it,
+  until handled; an unpaid salary counts from the 1st of the next month (October's: 8, 15, 22 Nov …);
+  an ended warranty gets no weekly reminder. Staff logins get no phone reminders. The setting is
+  `remindersEnabled` (off by default), like `Preferences.remindersEnabled` on iOS.
 - **Nationalities** (`logic/Nationalities.kt`, a port of `src/lib/nationalities.ts`): the same 46
   countries and matching rules (English or Arabic, other spellings, with or without "ال", any alef,
   no diacritics). Anything not in the list stays as typed.
@@ -118,7 +122,7 @@ rules behind them (`src/data/store.ts`, `src/lib/*.ts`) live in `data/actions` a
   set the `FontFamily` in `ui/theme/Theme.kt` (`AppTypography`).
 - **Staff logins** see Home, Shopping, Expenses, Assets and More, never salaries, loans or papers, and only
   the properties they work at.
-- **Sync runs only while the app is open.** The only background work is the daily reminder check, which
+- **Sync runs only while the app is open.** The only background work is the 9:00 reminder check, which
   reads the data on the phone and sends nothing anywhere.
 - **Leave** can be added but not edited or deleted, as on the web.
 - **Built-in categories** use the same fixed ids as the web app (`cat-groceries` …), so two devices
@@ -169,7 +173,7 @@ never shows Arabic-Indic digits. Keys ending in `_one … _other` become `<plura
 Done in the cloud container (no Android SDK):
 
 - `data/`, `logic/` and `sync/` compile on the JVM against the real supabase-kt 3.6.0,
-  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 66 unit tests pass**.
+  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 72 unit tests pass**.
 - **Web parity:** `WebParityTest` compares the Kotlin ports with values produced by running the web
   app's own TypeScript (`src/lib/expenses.ts`, `zatca.ts`, `match.ts`, `assets.ts`, `staffExtras.ts`,
   `nationalities.ts`, `payroll.ts`, `dates.ts`, the sample data and the Home card order) under Node:
@@ -218,7 +222,9 @@ Could not be compiled against the real Android artifacts here. Most likely to ne
    (`InputImage.fromFilePath`, `BarcodeScanning.getClient(options).process`). Need Google Play services.
 7. **Printing**: an off-screen `WebView` + `PrintManager.print(createPrintDocumentAdapter(...))` for the
    clearance letter and QR stickers. The SVG signatures and QR codes should print; check on a device.
-8. **Reminders**: `PeriodicWorkRequestBuilder<ReminderWorker>(1, DAYS)`, `enqueueUniquePeriodicWork(KEEP)`,
+8. **Reminders**: a one-time `OneTimeWorkRequestBuilder<ReminderWorker>` with `setInitialDelay` to the
+   next 9:00, each run queueing the next (`enqueueUniqueWork`, `KEEP` / `APPEND_OR_REPLACE`); Doze
+   can delay a run a little. `Settings.ACTION_APP_NOTIFICATION_SETTINGS`,
    `NotificationCompat` with a channel, `POST_NOTIFICATIONS`; the small icon is the launcher
    foreground for now.
 9. **Coil 3** (`ui/components/Images.kt`): `AsyncImage` with a `ByteArray` (sample-mode data URL) or a
@@ -234,8 +240,3 @@ Could not be compiled against the real Android artifacts here. Most likely to ne
    `rpc(...).decodeAs<String>()`, `upsert { onConflict = … }`, RLS for staff logins.
 13. **Release build**: R8 rules in `app/proguard-rules.pro` for kotlinx.serialization and Ktor are
     a starting point; try a release build before shipping.
-
-## Notes for the web app
-
-- `nextDueAfter` in `src/lib/assets.ts` does not clamp the day: a job done on 31 August every 6 months
-  gets "2027-02-31". The Android port does the same so both apps agree; worth fixing in both.
