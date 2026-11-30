@@ -89,7 +89,14 @@ export async function createHousehold(householdName: string, adminName: string):
   if (!db) return { ok: false, error: 'Server not configured' };
   const { error } = await db.rpc('create_household', { household_name: householdName, admin_name: adminName });
   if (error) return fail(error);
-  return loadMembership(true);
+  const res = await loadMembership(true);
+  if (res.ok) {
+    // A new household starts with one default property on this device. Save it so it reaches the server,
+    // other Admins and the phone apps (staff point at it as their main property).
+    const s = useStore.getState();
+    for (const p of s.properties) s.put('properties', p, p.name);
+  }
+  return res;
 }
 
 export async function acceptInvite(code: string, name: string): Promise<Result> {

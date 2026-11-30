@@ -27,6 +27,7 @@ The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, is
 - **One login belongs to one household.** A worker employed by two families gets a separate login from each family.
 - **Rollout:** the owner uses it alone first. Later, extended family and friends can sign up. Free, no billing for now.
 - **Admins** sign in with email and password, with password reset by email.
+- **No email confirmation (owner's decision):** new Admins can sign in straight after signing up.
 - **Staff** sign in with a username and PIN that an Admin creates and can reset or remove.
 - No text-message codes for now (cost per message and sender-name registration in Saudi Arabia).
 

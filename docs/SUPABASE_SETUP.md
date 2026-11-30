@@ -11,10 +11,17 @@ Steps 1 and 3 are done:
 - **Server functions:** `staff-login` and `autocorrect` are deployed.
 - **Checked with no one signed in:** reads come back empty, writes are refused, both functions answer "Not signed in", and storage lists nothing.
 
+- **Confirm email is off** (owner's decision, 30 Nov 2026), so family can sign in straight away.
+- **Tested live with the web app** (30 Nov 2026), then all test data was deleted:
+  - sign-up, creating a household, adding a property and a staff member, syncing
+  - an Admin creating a staff login, and that staff member signing in with username and PIN. They see the staff screens only, with no salaries.
+  - a staff member sending a problem report with a photo. The record synced and the photo was stored at `<household>/receipts/<user>/`.
+  - This found and fixed one bug: a new household's default property was never sent to the server.
+
 Still to do:
-- **Confirm email** is on, the default. With Supabase's built-in email, only 2 emails an hour go out, and the link opens the **Site URL**, which is still `http://localhost:3000`. Set the Site URL once the web app is online, or turn Confirm email off (step 2).
-- Sign-up, households, sync, staff logins and file uploads have not been tried against the live project yet.
-- Step 4: put the keys in each app's git-ignored file. Step 5: put the web app online.
+- **Site URL** is still `http://localhost:3000`. It is only used in password-reset emails. Set it once the web app is online.
+- Step 4 for the phone apps: put the keys in their git-ignored files (`native/ios/Config.local.xcconfig`, `native/android/local.properties`).
+- Step 5: put the web app online.
 
 ## 1. Create the database
 
