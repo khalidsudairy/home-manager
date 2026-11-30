@@ -3,7 +3,7 @@
 - **Canvas:** https://claude.ai/artifact/K1WsG7658LXoLBgZejRMuo (Claude Design, "Home Manager")
 - **Design system:** not created yet (round 4)
 - **Brief:** `design-brief.md`; Linear PRO-81
-- **Current round:** Round 3 · Critique and fix, on the picked board "B · Deck + toss". Waiting for the owner to approve fixes.
+- **Current round:** Round 4 · Lock the design system (next). Round 3 fixes are applied on the canvas.
 
 ## Rounds
 
@@ -12,6 +12,24 @@
 | 1 · Directions (Inbox) | A · Ledger, B · Deck, C · Command | **B · Deck** | One decision at a time. Owner added: cards can be tossed away (Tinder-style) to decide later, showing what's next |
 | 2 · Variations of B | B1 · Focus (hierarchy), B2 · Toss (signature: swipe right does it, with Undo), B3 · Calm (craft: progress bar, Up next list) | **None** | Owner: "I like the original B, none of your 3 suggestions" |
 | 2b · Original B + toss | B · Deck + toss (the Round 1 B exactly, made interactive: swipe the top card either way to keep it for later, the next card comes up; "For later" list with Bring back) | **B · Deck + toss** | Owner: "Yes" (30 Nov 2026) |
+
+| 3 · Critique and fix | 14 issues found (5 must, 7 should, 2 small) | **Apply all, keep the colour** | Owner, 30 Nov 2026. Applied on "B · Deck + toss", plus new boards "B · Arabic · offline" and "B · Dark · done by Sara" |
+
+### Round 3 fixes applied
+1. Top card fits its content; the stack behind it shows clearly.
+2. "Pay all due" only with 2+ people due; a full 44 pt button.
+3. Toss = back tomorrow, with a 5-second Undo; "For later" folds into one line.
+4. "+" in the header (Expense, Staff member, Asset, Task, Problem report).
+5. Arabic (right-to-left, IBM Plex Sans Arabic, Latin digits) and dark boards.
+6. Swipe hint under the card until the first toss.
+7. Groups with more than 3 rows fold ("Renew · 4 papers"); tap Open to expand.
+8. Same action words on the card and in the list.
+9. Quiet "All clear": one line, This week moves up.
+10. "Offline · 1 change waiting to sync" line; "Done by Sara" row state.
+11. This week scrolls sideways, with "See all".
+12. Visible keyboard focus outline.
+13. Short row titles ("Panda · 186 SAR").
+14. Accent kept (#C8324F, text #B8304A). All text pairs pass WCAG AA in light and dark (lowest 4.6:1).
 
 ## Notes
 - No design system is set for this account, so each direction uses its own look. The existing tokens (Coral accent, Figtree / IBM Plex Sans Arabic, radius 14) are in `docs/DESIGN.md`.
