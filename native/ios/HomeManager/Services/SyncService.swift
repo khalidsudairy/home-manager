@@ -115,18 +115,29 @@ final class SyncService {
 
     // MARK: - Pull
 
+    /// The server stamps `updated_at` with the time of the whole push (Postgres `now()`), so many
+    /// rows share one value. With plain `updated_at > last` paging, a full page that ends inside
+    /// such a group would skip the rest of it for good. So pages are ordered by
+    /// (updated_at, collection, id), the next page continues with `updated_at >= last` and skips the
+    /// rows already read at that time, and the cursor is saved only once the pull has finished
+    /// (an interrupted pull starts again from the old cursor; applying a row twice is harmless).
     private func pull(client: SupabaseClient, householdId: String) async throws {
         let cursorKey = Defaults.Keys.syncCursor(householdId)
         var since = Defaults.string(cursorKey)
+        var inclusive = false
+        var skip = 0
         while true {
             var query: [SupabaseClient.QueryItem] = [
                 .init(name: "select", value: "collection,id,data,deleted,updated_at"),
                 .init(name: "household_id", value: "eq.\(householdId)"),
-                .init(name: "order", value: "updated_at.asc"),
+                .init(name: "order", value: "updated_at.asc,collection.asc,id.asc"),
                 .init(name: "limit", value: String(Self.pageSize)),
             ]
             if let since {
-                query.insert(.init(name: "updated_at", value: "gt.\(since)"), at: 2)
+                query.insert(.init(name: "updated_at", value: "\(inclusive ? "gte" : "gt").\(since)"), at: 2)
+            }
+            if skip > 0 {
+                query.append(.init(name: "offset", value: String(skip)))
             }
             let rows: [PulledRow] = try await client.select("records", query: query)
             for row in rows {
@@ -134,11 +145,24 @@ final class SyncService {
                                   deleted: row.deleted, updatedAt: row.updatedAt)
             }
             store.finishRemoteBatch()
-            if let last = rows.last {
-                since = last.updatedAt
-                Defaults.set(last.updatedAt, key: cursorKey)
+            guard let last = rows.last?.updatedAt else { break }
+            if rows.count < Self.pageSize {
+                since = last
+                break
             }
-            if rows.count < Self.pageSize { break }
+            // A full page: there may be more rows at `last`. Continue from `last` inclusive, past
+            // the ones already read at that time.
+            let readAtLast = rows.reversed().prefix { $0.updatedAt == last }.count
+            if inclusive && last == since {
+                skip += rows.count // the whole page was at `since`
+            } else {
+                since = last
+                skip = readAtLast
+            }
+            inclusive = true
+        }
+        if let since {
+            Defaults.set(since, key: cursorKey)
         }
     }
 }

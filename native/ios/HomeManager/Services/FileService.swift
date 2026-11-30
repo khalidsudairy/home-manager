@@ -224,9 +224,11 @@ final class FileService {
     /// Joins scanned pages into one PDF.
     static func pdf(from images: [UIImage]) -> Data? {
         let document = PDFDocument()
-        for (index, image) in images.enumerated() {
+        for image in images {
+            // Insert at the end: after a page that couldn't be made, `index` would point past the
+            // last page and PDFKit throws an out-of-range exception.
             if let page = PDFPage(image: image) {
-                document.insert(page, at: index)
+                document.insert(page, at: document.pageCount)
             }
         }
         return document.pageCount > 0 ? document.dataRepresentation() : nil
