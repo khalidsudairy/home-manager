@@ -53,6 +53,8 @@ data class StaffInput(
     val contractStart: IsoDate?,
     val contractEnd: IsoDate?,
     val leaveAllowanceDays: Int? = null,
+    /** "Salary paid up to": the last month paid before using the app; saved only if at or after the start month. */
+    val paidThrough: MonthKey? = null,
 )
 
 /** Household staff changes (port of the actions in src/data/store.ts). */
@@ -278,6 +280,7 @@ class StaffActions(
                 },
                 salaryLevels = levels,
                 leaveAllowanceDays = input.leaveAllowanceDays,
+                paidThrough = input.paidThrough?.takeIf { it >= Dates.monthKeyOf(input.startDate) },
                 iqama = input.iqama,
                 passport = input.passport,
                 contract = contract,

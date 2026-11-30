@@ -243,6 +243,7 @@
     <string name="duplicateWarning">يبدو أنك حفظت هذا الإيصال من قبل: %1$s، %2$s بتاريخ %3$s.</string>
     <string name="durationJoin">%1$s و%2$s</string>
     <string name="dynamicColorHint">ألوان من خلفية جهازك. أندرويد 12 وما بعده، ويُحفظ على هذا الجوال فقط.</string>
+    <string name="earlierMonth">الشهر السابق</string>
     <string name="edit">تعديل</string>
     <string name="editAsset">تعديل الأصل</string>
     <string name="editBudgets">تعديل الميزانيات</string>
@@ -349,6 +350,7 @@
     <string name="lastOilChange">آخر تغيير زيت</string>
     <string name="lastSynced">آخر مزامنة %1$s</string>
     <string name="lastWorkingDay">آخر يوم عمل</string>
+    <string name="laterMonth">الشهر التالي</string>
     <string name="leaveAllowance">أيام الإجازة السنوية</string>
     <string name="leaveAllowanceHint">كما في العقد</string>
     <string name="leaveType">النوع</string>
@@ -473,12 +475,16 @@
     <string name="pagesCount">%1$s صفحات</string>
     <string name="paid">مدفوع</string>
     <string name="paidBackOf">سُدد %1$s من %2$s</string>
+    <string name="paidBeforeApp">مدفوع قبل استخدام التطبيق</string>
     <string name="paidBy">دفعها</string>
     <string name="paidInYear">المدفوع في %1$s</string>
     <string name="paidOfTotal">%1$s من %2$s</string>
     <string name="paidOn">دُفع %1$s</string>
     <string name="paidOnDate">تاريخ الدفع</string>
     <string name="paidSince">المدفوع منذ %1$s</string>
+    <string name="paidUpTo">الراتب مدفوع حتى</string>
+    <string name="paidUpToHint">آخر شهر دفعت راتبه قبل استخدام التطبيق. تُعدّ الأشهر السابقة مدفوعة.</string>
+    <string name="paidUpToNone">لم يُدفع شيء بعد</string>
     <string name="partName">القطعة</string>
     <string name="partSpec">المقاس أو الطراز</string>
     <string name="passport">جواز السفر</string>
@@ -861,6 +867,13 @@
         <item quantity="few">%1$s أشهر</item>
         <item quantity="many">%1$s شهرًا</item>
         <item quantity="other">%1$s شهر</item>
+    </plurals>
+    <plurals name="monthsUnpaid">
+        <item quantity="one">شهر واحد غير مدفوع</item>
+        <item quantity="two">شهران غير مدفوعين</item>
+        <item quantity="few">%1$s أشهر غير مدفوعة</item>
+        <item quantity="many">%1$s شهرًا غير مدفوع</item>
+        <item quantity="other">%1$s شهر غير مدفوع</item>
     </plurals>
     <plurals name="overdueDays">
         <item quantity="one">متأخرة يومًا واحدًا</item>

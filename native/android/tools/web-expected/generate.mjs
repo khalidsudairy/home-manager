@@ -28,9 +28,11 @@ const data = buildSeed(now);
 // ---- Home "Needs attention" (same rules and order as src/app/(tabs)/index.tsx, property = all) ----
 const tier = (level, days) => level * 2000 + Math.max(-999, Math.min(999, days));
 const cards = [];
-for (const a of payroll.buildAlerts(data, today)) {
-  if (a.kind === 'salary') cards.push({ key: `sal-${a.staffId}-${a.month}`, sort: a.month < thisMonth ? -999 : -500 });
-  else cards.push({ key: `${a.kind}-${a.staffId}`, sort: tier(0, a.days) });
+const staffAlerts = payroll.buildAlerts(data, today);
+// One card per person, however many months are unpaid.
+for (const g of payroll.groupSalaryAlerts(staffAlerts)) cards.push({ key: `sal-${g.staffId}`, sort: g.months[0] < thisMonth ? -999 : -500 });
+for (const a of staffAlerts) {
+  if (a.kind !== 'salary') cards.push({ key: `${a.kind}-${a.staffId}`, sort: tier(0, a.days) });
 }
 for (const j of data.jobs) {
   const level = A.jobLevel(j, today);
@@ -120,6 +122,29 @@ const clearance = data.staff.map((s) => {
   return { staffId: s.id, lines: lines.map(({ id, ...rest }) => rest), total: S.clearanceTotal({ lines }), dailyRate: S.dailyRate(s, today) };
 });
 
+// ---- "Salary paid up to" (Staff.paidThrough) and one unpaid card per person ----
+const paidThroughOf = { 'staff-cook': '2026-09', 'staff-farm': '2026-11', 'staff-driver': '2020-01' };
+const withPaid = { ...data, staff: data.staff.map((s) => (paidThroughOf[s.id] ? { ...s, paidThrough: paidThroughOf[s.id] } : s)) };
+// Nobody paid in the app since August, so several months are unpaid for some people.
+const sparse = { ...withPaid, payments: withPaid.payments.filter((p) => p.month < '2026-09') };
+const salaryOnly = (alerts) => alerts.filter((a) => a.kind === 'salary').map((a) => ({ staffId: a.staffId, month: a.month, amount: a.amount }));
+let m = 0;
+const paidThrough = {
+  paidThroughOf,
+  alerts: salaryOnly(payroll.buildAlerts(sparse, today)),
+  groups: payroll.groupSalaryAlerts(payroll.buildAlerts(sparse, today)),
+  seedGroups: payroll.groupSalaryAlerts(staffAlerts),
+  months: sparse.staff.flatMap((s) =>
+    ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'].map((mo) => ({
+      staffId: s.id, month: mo, paid: payroll.isMonthPaid(s, sparse.payments, mo), before: payroll.paidBeforeApp(s, mo),
+    })),
+  ),
+  clearance: sparse.staff.map((s) => {
+    const lines = S.defaultClearanceLines(s, sparse, today, () => `cp-${++m}`);
+    return { staffId: s.id, lines: lines.map(({ id, ...rest }) => rest), total: S.clearanceTotal({ lines }) };
+  }),
+};
+
 // ---- ZATCA and matching ----
 const sample = { seller: 'Panda Retail Co.', vatNumber: '300000000000003', timestamp: '2026-11-29T10:15:00Z', total: 128.75, vat: 16.79 };
 const arabic = { seller: 'بنده للتجزئة', vatNumber: '300000000000003', timestamp: '2026-11-28T18:42:10Z', total: 115, vat: 15 };
@@ -181,6 +206,7 @@ const result = {
   zatca,
   match,
   nationalities,
+  paidThrough,
 };
 const target = path.resolve(here, '../../app/src/test/resources/web-expected.json');
 fs.mkdirSync(path.dirname(target), { recursive: true });

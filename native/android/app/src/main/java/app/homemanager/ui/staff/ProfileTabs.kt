@@ -65,10 +65,13 @@ fun PayTab(staff: Staff, onMonth: (String) -> Unit) {
         ChoiceChips(null, years.map { Choice(it, it.toString()) }, year) { year = it }
         shown.forEachIndexed { i, m ->
             val payment = Payroll.paymentFor(data.payments, staff.id, m)
+            // Paid outside the app ("Salary paid up to" on the staff form).
+            val before = payment == null && Payroll.paidBeforeApp(staff, m)
             val b = Payroll.monthBreakdown(staff, m, data.staffData)
             val minus = b.deductions + b.loanInstallments
             val subtitle = when {
                 payment != null -> "${stringResource(R.string.paidOn, fmt.date(payment.paidOn))} · ${stringResource(payMethodLabel(payment.method))}"
+                before -> stringResource(R.string.paidBeforeApp)
                 minus > 0 -> stringResource(R.string.netBreakdown, fmt.money(b.gross), fmt.money(minus))
                 else -> stringResource(R.string.unpaid)
             }
@@ -80,8 +83,8 @@ fun PayTab(staff: Staff, onMonth: (String) -> Unit) {
                 trailing = {
                     Column(horizontalAlignment = androidx.compose.ui.Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         AmountColumn(fmt.money(payment?.amount ?: b.net))
-                        if (payment != null) {
-                            StatusBadge(stringResource(R.string.paid), Tone.success, Icons.Outlined.Check)
+                        if (payment != null || before) {
+                            StatusBadge(stringResource(R.string.paid), if (payment != null) Tone.success else Tone.neutral, Icons.Outlined.Check)
                         } else {
                             StatusBadge(stringResource(R.string.unpaid), Tone.danger)
                         }

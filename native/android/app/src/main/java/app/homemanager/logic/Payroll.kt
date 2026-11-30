@@ -109,6 +109,30 @@ object Payroll {
     fun paymentFor(payments: List<SalaryPayment>, staffId: Id, month: MonthKey): SalaryPayment? =
         payments.firstOrNull { it.staffId == staffId && it.month == month }
 
+    /** Paid outside the app, before the household started using it ("Salary paid up to" on the staff form). */
+    fun paidBeforeApp(staff: Staff, month: MonthKey): Boolean {
+        val through = staff.paidThrough
+        return !through.isNullOrEmpty() && month <= through
+    }
+
+    /** A month needs no payment: it was paid in the app, or before the app. */
+    fun isMonthPaid(staff: Staff, payments: List<SalaryPayment>, month: MonthKey): Boolean =
+        paidBeforeApp(staff, month) || paymentFor(payments, staff.id, month) != null
+
+    /** Unpaid salary alerts for one person: every unpaid month (oldest first) and the total. */
+    data class SalaryGroup(val staffId: Id, val months: List<MonthKey>, val amount: Double)
+
+    /** Unpaid salary alerts grouped per person, in the order people first appear (web groupSalaryAlerts). */
+    fun groupSalaryAlerts(alerts: List<Alert>): List<SalaryGroup> {
+        val out = LinkedHashMap<Id, SalaryGroup>()
+        for (a in alerts) {
+            if (a !is Alert.Salary) continue
+            val g = out[a.staffId] ?: SalaryGroup(a.staffId, emptyList(), 0.0)
+            out[a.staffId] = g.copy(months = g.months + a.month, amount = g.amount + a.amount)
+        }
+        return out.values.map { it.copy(months = it.months.sorted()) }
+    }
+
     fun paidInYear(payments: List<SalaryPayment>, staffId: Id, year: Int): Double =
         payments.filter { it.staffId == staffId && Dates.yearOf(it.month) == year }.sumOf { it.amount }
 
@@ -164,7 +188,7 @@ object Payroll {
             if (s.status != StaffStatus.active || !staffFilter(s)) continue
             for (m in employedMonths(s, today)) {
                 if (m == thisMonth && day < SALARY_ALERT_DAY) continue
-                if (paymentFor(data.payments, s.id, m) == null) {
+                if (!isMonthPaid(s, data.payments, m)) {
                     val b = monthBreakdown(s, m, data)
                     alerts.add(Alert.Salary(s.id, m, b.net, sortKey = if (m < thisMonth) -1000 else 0))
                 }
@@ -189,6 +213,6 @@ object Payroll {
         if (staff.status != StaffStatus.active) {
             emptyList()
         } else {
-            employedMonths(staff, today).filter { paymentFor(payments, staff.id, it) == null }
+            employedMonths(staff, today).filter { !isMonthPaid(staff, payments, it) }
         }
 }

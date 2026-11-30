@@ -4850,9 +4850,9 @@
   ]
  },
  "cards": [
-  "sal-staff-driver-2026-11",
-  "sal-staff-cook-2026-11",
-  "sal-staff-farm-2026-11",
+  "sal-staff-driver",
+  "sal-staff-cook",
+  "sal-staff-farm",
   "iqama-staff-cook",
   "reports",
   "iqama-staff-driver",
@@ -7271,5 +7271,403 @@
    "labelEn": "Iran",
    "labelAr": "إيران"
   }
- ]
+ ],
+ "paidThrough": {
+  "paidThroughOf": {
+   "staff-cook": "2026-09",
+   "staff-farm": "2026-11",
+   "staff-driver": "2020-01"
+  },
+  "alerts": [
+   {
+    "staffId": "staff-driver",
+    "month": "2026-09",
+    "amount": 1800
+   },
+   {
+    "staffId": "staff-driver",
+    "month": "2026-10",
+    "amount": 1800
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-09",
+    "amount": 2500
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-10",
+    "amount": 2340
+   },
+   {
+    "staffId": "staff-cook",
+    "month": "2026-10",
+    "amount": 2700
+   },
+   {
+    "staffId": "staff-driver",
+    "month": "2026-11",
+    "amount": 1800
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-11",
+    "amount": 2500
+   },
+   {
+    "staffId": "staff-cook",
+    "month": "2026-11",
+    "amount": 2700
+   }
+  ],
+  "groups": [
+   {
+    "staffId": "staff-driver",
+    "months": [
+     "2026-09",
+     "2026-10",
+     "2026-11"
+    ],
+    "amount": 5400
+   },
+   {
+    "staffId": "staff-nanny",
+    "months": [
+     "2026-09",
+     "2026-10",
+     "2026-11"
+    ],
+    "amount": 7340
+   },
+   {
+    "staffId": "staff-cook",
+    "months": [
+     "2026-10",
+     "2026-11"
+    ],
+    "amount": 5400
+   }
+  ],
+  "seedGroups": [
+   {
+    "staffId": "staff-driver",
+    "months": [
+     "2026-11"
+    ],
+    "amount": 1800
+   },
+   {
+    "staffId": "staff-cook",
+    "months": [
+     "2026-11"
+    ],
+    "amount": 2700
+   },
+   {
+    "staffId": "staff-farm",
+    "months": [
+     "2026-11"
+    ],
+    "amount": 1650
+   }
+  ],
+  "months": [
+   {
+    "staffId": "staff-driver",
+    "month": "2026-07",
+    "paid": true,
+    "before": false
+   },
+   {
+    "staffId": "staff-driver",
+    "month": "2026-08",
+    "paid": true,
+    "before": false
+   },
+   {
+    "staffId": "staff-driver",
+    "month": "2026-09",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-driver",
+    "month": "2026-10",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-driver",
+    "month": "2026-11",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-driver",
+    "month": "2026-12",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-07",
+    "paid": true,
+    "before": false
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-08",
+    "paid": true,
+    "before": false
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-09",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-10",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-11",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-nanny",
+    "month": "2026-12",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-cook",
+    "month": "2026-07",
+    "paid": true,
+    "before": true
+   },
+   {
+    "staffId": "staff-cook",
+    "month": "2026-08",
+    "paid": true,
+    "before": true
+   },
+   {
+    "staffId": "staff-cook",
+    "month": "2026-09",
+    "paid": true,
+    "before": true
+   },
+   {
+    "staffId": "staff-cook",
+    "month": "2026-10",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-cook",
+    "month": "2026-11",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-cook",
+    "month": "2026-12",
+    "paid": false,
+    "before": false
+   },
+   {
+    "staffId": "staff-farm",
+    "month": "2026-07",
+    "paid": true,
+    "before": true
+   },
+   {
+    "staffId": "staff-farm",
+    "month": "2026-08",
+    "paid": true,
+    "before": true
+   },
+   {
+    "staffId": "staff-farm",
+    "month": "2026-09",
+    "paid": true,
+    "before": true
+   },
+   {
+    "staffId": "staff-farm",
+    "month": "2026-10",
+    "paid": true,
+    "before": true
+   },
+   {
+    "staffId": "staff-farm",
+    "month": "2026-11",
+    "paid": true,
+    "before": true
+   },
+   {
+    "staffId": "staff-farm",
+    "month": "2026-12",
+    "paid": false,
+    "before": false
+   }
+  ],
+  "clearance": [
+   {
+    "staffId": "staff-driver",
+    "lines": [
+     {
+      "labelEn": "Salary for 2026-09",
+      "labelAr": "راتب 2026-09",
+      "amount": 2300,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Salary for 2026-10",
+      "labelAr": "راتب 2026-10",
+      "amount": 2300,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Salary for 2026-11",
+      "labelAr": "راتب 2026-11",
+      "amount": 2300,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "End-of-service award",
+      "labelAr": "مكافأة نهاية الخدمة",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Unused annual leave",
+      "labelAr": "رصيد الإجازة السنوية",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Return ticket",
+      "labelAr": "تذكرة العودة",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Outstanding loan balance",
+      "labelAr": "المتبقي من السلف",
+      "amount": 2000,
+      "kind": "deducted"
+     }
+    ],
+    "total": 4900
+   },
+   {
+    "staffId": "staff-nanny",
+    "lines": [
+     {
+      "labelEn": "Salary for 2026-09",
+      "labelAr": "راتب 2026-09",
+      "amount": 2500,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Salary for 2026-10",
+      "labelAr": "راتب 2026-10",
+      "amount": 2500,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Salary for 2026-11",
+      "labelAr": "راتب 2026-11",
+      "amount": 2500,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "End-of-service award",
+      "labelAr": "مكافأة نهاية الخدمة",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Unused annual leave",
+      "labelAr": "رصيد الإجازة السنوية",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Return ticket",
+      "labelAr": "تذكرة العودة",
+      "amount": 0,
+      "kind": "owed"
+     }
+    ],
+    "total": 7500
+   },
+   {
+    "staffId": "staff-cook",
+    "lines": [
+     {
+      "labelEn": "Salary for 2026-10",
+      "labelAr": "راتب 2026-10",
+      "amount": 2700,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Salary for 2026-11",
+      "labelAr": "راتب 2026-11",
+      "amount": 2700,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "End-of-service award",
+      "labelAr": "مكافأة نهاية الخدمة",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Unused annual leave",
+      "labelAr": "رصيد الإجازة السنوية",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Return ticket",
+      "labelAr": "تذكرة العودة",
+      "amount": 0,
+      "kind": "owed"
+     }
+    ],
+    "total": 5400
+   },
+   {
+    "staffId": "staff-farm",
+    "lines": [
+     {
+      "labelEn": "End-of-service award",
+      "labelAr": "مكافأة نهاية الخدمة",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Unused annual leave",
+      "labelAr": "رصيد الإجازة السنوية",
+      "amount": 0,
+      "kind": "owed"
+     },
+     {
+      "labelEn": "Return ticket",
+      "labelAr": "تذكرة العودة",
+      "amount": 0,
+      "kind": "owed"
+     }
+    ],
+    "total": 0
+   }
+  ]
+ }
 }

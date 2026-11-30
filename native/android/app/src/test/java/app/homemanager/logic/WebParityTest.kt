@@ -13,6 +13,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.int
@@ -182,6 +183,43 @@ class WebParityTest {
             )
             assertEquals(c.getValue("total").num() ?: 0.0, StaffExtras.clearanceTotal(lines), 1e-9)
             assertEquals(c.getValue("dailyRate").num() ?: 0.0, StaffExtras.dailyRate(staff, today), 1e-9)
+        }
+    }
+
+    /** "Salary paid up to" (Staff.paidThrough) and one unpaid entry per person, against the web's payroll.ts. */
+    @Test fun paidThroughMatchesTheWeb() {
+        val p = web.getValue("paidThrough").jsonObject
+        val paidThroughOf = p.getValue("paidThroughOf").jsonObject.mapValues { it.value.jsonPrimitive.content }
+        val base = Seed.build(LocalDate.parse(today), Instant.parse(web.str("now")))
+        val data = base.copy(
+            staff = base.staff.map { s -> paidThroughOf[s.id]?.let { s.copy(paidThrough = it) } ?: s },
+            payments = base.payments.filter { it.month < "2026-09" },
+        )
+        val alerts = Payroll.buildAlerts(data.staffData, today).filterIsInstance<Alert.Salary>()
+        assertEquals(
+            p.arr("alerts").map { it.jsonObject.let { a -> Triple(a.str("staffId"), a.str("month"), a.getValue("amount").num()) } },
+            alerts.map { Triple(it.staffId, it.month, it.amount) },
+        )
+        fun groups(list: List<Payroll.SalaryGroup>) = list.map { Triple(it.staffId, it.months, it.amount) }
+        fun webGroups(k: String) = p.arr(k).map { g ->
+            g.jsonObject.let { Triple(it.str("staffId"), it.arr("months").map { m -> m.jsonPrimitive.content }, it.getValue("amount").num()) }
+        }
+        assertEquals(webGroups("groups"), groups(Payroll.groupSalaryAlerts(Payroll.buildAlerts(data.staffData, today))))
+        assertEquals(webGroups("seedGroups"), groups(Payroll.groupSalaryAlerts(Payroll.buildAlerts(base.staffData, today))))
+        for (m in p.arr("months").map { it.jsonObject }) {
+            val s = data.staff.first { it.id == m.str("staffId") }
+            val month = m.str("month")
+            assertEquals("${s.id} $month", m.getValue("paid").jsonPrimitive.boolean, Payroll.isMonthPaid(s, data.payments, month))
+            assertEquals("${s.id} $month", m.getValue("before").jsonPrimitive.boolean, Payroll.paidBeforeApp(s, month))
+        }
+        for (c in p.arr("clearance").map { it.jsonObject }) {
+            val s = data.staff.first { it.id == c.str("staffId") }
+            val lines = StaffExtras.defaultClearanceLines(s, data.staffData, today) { "x" }
+            assertEquals(
+                c.arr("lines").map { it.jsonObject.let { x -> listOf(x.str("labelEn"), x.str("labelAr"), x.getValue("amount").num(), x.str("kind")) } },
+                lines.map { listOf(it.labelEn, it.labelAr, it.amount, it.kind.name) },
+            )
+            assertEquals(c.getValue("total").num() ?: 0.0, StaffExtras.clearanceTotal(lines), 1e-9)
         }
     }
 

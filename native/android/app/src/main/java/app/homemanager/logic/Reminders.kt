@@ -86,7 +86,7 @@ object Reminders {
         // after that 1st (October's: 25 Oct, 1 Nov, then 8, 15, 22 Nov …), one line per person.
         for (s in data.staff.filter { it.status == StaffStatus.active }) {
             for (m in Payroll.employedMonths(s, today)) {
-                if (Payroll.paymentFor(data.payments, s.id, m) != null) continue
+                if (Payroll.isMonthPaid(s, data.payments, m)) continue
                 val missed = "${Dates.addMonths(m, 1)}-01"
                 val late = Dates.daysBetween(missed, today)
                 if (today == "$m-${Payroll.SALARY_ALERT_DAY}" || late == 0 || (late > 0 && late % 7 == 0)) {

@@ -159,16 +159,21 @@ private fun cardFor(item: AttentionItem): AttentionCard {
     val nameOf = { id: String -> data.staff.firstOrNull { it.id == id }?.name.orEmpty() }
     return when (item) {
         is AttentionItem.Salary -> {
-            val a = item.alert
+            val g = item.group
+            val first = g.months.first()
             AttentionCard(
                 item.key,
-                nameOf(a.staffId),
-                "${stringResource(R.string.alertSalary, fmt.month(a.month, withYear = a.month.take(4) != thisMonth.take(4)))} · ${fmt.money(a.amount)}",
+                nameOf(g.staffId),
+                if (g.months.size == 1) {
+                    "${stringResource(R.string.alertSalary, fmt.month(first, withYear = first.take(4) != thisMonth.take(4)))} · ${fmt.money(g.amount)}"
+                } else {
+                    "${plural(R.plurals.monthsUnpaid, g.months.size)} · ${fmt.money(g.amount)}"
+                },
                 stringResource(R.string.unpaid),
                 Tone.danger,
                 Icons.Outlined.AccountBalanceWallet,
                 3,
-            ) { nav.openStaff(a.staffId) }
+            ) { nav.openStaff(g.staffId) }
         }
         is AttentionItem.StaffDate -> {
             val a = item.alert
@@ -279,7 +284,7 @@ private fun AdminHome() {
 
     val staffHere = data.staff.filter { it.status == StaffStatus.active && staffInProperty(it, active) }
     val payroll = staffHere.sumOf { Payroll.salaryForMonth(it, thisMonth) }
-    val paidCount = staffHere.count { Payroll.paymentFor(data.payments, it.id, thisMonth) != null }
+    val paidCount = staffHere.count { Payroll.isMonthPaid(it, data.payments, thisMonth) }
     val loans = staffHere.sumOf { Payroll.totalLoanBalance(data.loans, data.payments, it.id) }
     val scoped = data.expenses.filter { inProperty(it.propertyId, active) }
     val spent = Spending.total(Spending.counted(Spending.inMonth(scoped, thisMonth)))

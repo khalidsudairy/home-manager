@@ -111,6 +111,17 @@ class RemindersTest {
         assertTrue(Reminders.due(paid, "2026-11-08").none { it.kind == Reminders.Kind.salary })
     }
 
+    @Test fun monthsPaidBeforeTheAppGetNoSalaryReminders() {
+        val worker = person().copy(startDate = "2026-10-01", salaryLevels = listOf(SalaryLevel("l1", "2026-10", 2000.0)), paidThrough = "2026-10")
+        val data = AppData(staff = listOf(worker))
+        val days = (0..51).map { Dates.addDays("2026-10-20", it) }
+        assertTrue(days.none { d -> Reminders.due(data, d).any { it.kind == Reminders.Kind.salary && it.date == "2026-10-01" } })
+        assertEquals(
+            listOf("2026-11-25", "2026-12-01", "2026-12-08"),
+            days.filter { d -> Reminders.due(data, d).any { it.kind == Reminders.Kind.salary && it.date == "2026-11-01" } },
+        )
+    }
+
     @Test fun nextRunIsAtNine() {
         assertEquals(60 * 60 * 1000L, Reminders.delayToNextRun(LocalDateTime.of(2026, 11, 30, 8, 0)))
         assertEquals(23 * 60 * 60 * 1000L, Reminders.delayToNextRun(LocalDateTime.of(2026, 11, 30, 10, 0)))

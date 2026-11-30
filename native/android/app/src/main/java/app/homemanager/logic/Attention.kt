@@ -17,7 +17,8 @@ sealed interface AttentionItem {
     val key: String
     val sort: Int
 
-    data class Salary(val alert: Alert.Salary, override val key: String, override val sort: Int) : AttentionItem
+    /** One card per person, however many months are unpaid. */
+    data class Salary(val group: Payroll.SalaryGroup, override val key: String, override val sort: Int) : AttentionItem
     data class StaffDate(val alert: Alert.Dated, override val key: String, override val sort: Int) : AttentionItem
     data class Job(val job: MaintenanceJob, val days: Int, val overdue: Boolean, override val key: String, override val sort: Int) : AttentionItem
     data class BillDue(val statement: BillStatement, val bill: Bill?, val days: Int, override val key: String, override val sort: Int) : AttentionItem
@@ -41,12 +42,11 @@ object Attention {
         val thisMonth = Dates.monthKeyOf(today)
         val cards = ArrayList<AttentionItem>()
 
-        for (a in Payroll.buildAlerts(data.staffData, today) { all || active in it.propertyIds }) {
-            when (a) {
-                is Alert.Salary -> cards.add(AttentionItem.Salary(a, "sal-${a.staffId}-${a.month}", if (a.month < thisMonth) -999 else -500))
-                is Alert.Dated -> cards.add(AttentionItem.StaffDate(a, "${a.kind}-${a.staffId}", tier(0, a.days)))
-            }
+        val staffAlerts = Payroll.buildAlerts(data.staffData, today) { all || active in it.propertyIds }
+        for (g in Payroll.groupSalaryAlerts(staffAlerts)) {
+            cards.add(AttentionItem.Salary(g, "sal-${g.staffId}", if (g.months.first() < thisMonth) -999 else -500))
         }
+        for (a in staffAlerts.filterIsInstance<Alert.Dated>()) cards.add(AttentionItem.StaffDate(a, "${a.kind}-${a.staffId}", tier(0, a.days)))
         for (j in data.jobs.filter { at(it.propertyId) }) {
             val level = AssetMath.jobLevel(j, today)
             val due = j.nextDue

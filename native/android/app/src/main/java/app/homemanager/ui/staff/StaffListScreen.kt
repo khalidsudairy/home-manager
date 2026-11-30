@@ -21,6 +21,7 @@ import app.homemanager.logic.Payroll
 import app.homemanager.ui.common.staffInProperty
 import app.homemanager.ui.components.*
 import app.homemanager.ui.format.LocalFmt
+import app.homemanager.ui.format.plural
 import app.homemanager.ui.format.alertKindLabel
 import app.homemanager.ui.format.expiryText
 import app.homemanager.ui.format.propertyNameById
@@ -48,7 +49,7 @@ fun StaffListScreen(selectedId: String?, onOpen: (String) -> Unit) {
     val former = inView.filter { it.status == StaffStatus.left }
     val alerts = Payroll.buildAlerts(data.staffData, today) { staffInProperty(it, active) }
     val payroll = working.sumOf { Payroll.salaryForMonth(it, thisMonth) }
-    val unpaid = working.count { Payroll.paymentFor(data.payments, it.id, thisMonth) == null }
+    val unpaid = working.count { !Payroll.isMonthPaid(it, data.payments, thisMonth) }
 
     ListScreen(
         title = stringResource(R.string.staffTitle),
@@ -110,9 +111,19 @@ private fun StaffRow(s: Staff, divider: Boolean, alerts: List<Alert>, selected: 
         below = if (alerts.isEmpty()) null else {
             {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
-                    for (a in alerts.take(2)) {
+                    // Unpaid months collapse into one badge, then the nearest paper date (web badgesFor).
+                    val salary = Payroll.groupSalaryAlerts(alerts).firstOrNull()
+                    val shown = (listOfNotNull(alerts.firstOrNull { it is Alert.Salary }) + alerts.filter { it !is Alert.Salary }).take(2)
+                    for (a in shown) {
                         when (a) {
-                            is Alert.Salary -> StatusBadge("${fmt.month(a.month, short = true)} · ${stringResource(R.string.unpaid)}", Tone.danger)
+                            is Alert.Salary -> StatusBadge(
+                                if (salary != null && salary.months.size > 1) {
+                                    plural(R.plurals.monthsUnpaid, salary.months.size)
+                                } else {
+                                    "${fmt.month(a.month, short = true)} · ${stringResource(R.string.unpaid)}"
+                                },
+                                Tone.danger,
+                            )
                             is Alert.Dated -> StatusBadge(
                                 "${stringResource(alertKindLabel(a.kind))} · ${expiryText(a.days, a.date, a.kind == DateAlertKind.contract)}",
                                 toneForDays(a.days),

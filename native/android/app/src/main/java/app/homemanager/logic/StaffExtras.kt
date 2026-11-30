@@ -83,7 +83,7 @@ object StaffExtras {
     fun defaultClearanceLines(staff: Staff, data: StaffData, lastDay: IsoDate, newId: () -> String): List<ClearanceLine> {
         val lines = ArrayList<ClearanceLine>()
         val months = Payroll.employedMonths(staff.copy(status = StaffStatus.left, endDate = lastDay), lastDay)
-        val unpaid = months.filter { Payroll.paymentFor(data.payments, staff.id, it) == null }
+        val unpaid = months.filter { !Payroll.isMonthPaid(staff, data.payments, it) }
         for (m in unpaid) {
             val b = Payroll.monthBreakdown(staff, m, data)
             lines.add(ClearanceLine(newId(), "Salary for $m", "راتب $m", b.gross, ClearanceLineKind.owed))

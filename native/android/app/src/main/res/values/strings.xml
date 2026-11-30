@@ -243,6 +243,7 @@
     <string name="duplicateWarning">This looks like a receipt you already saved: %1$s, %2$s on %3$s.</string>
     <string name="durationJoin">%1$s, %2$s</string>
     <string name="dynamicColorHint">Colors from your wallpaper. Android 12 and later; kept on this phone only.</string>
+    <string name="earlierMonth">Earlier month</string>
     <string name="edit">Edit</string>
     <string name="editAsset">Edit asset</string>
     <string name="editBudgets">Edit budgets</string>
@@ -349,6 +350,7 @@
     <string name="lastOilChange">Last oil change</string>
     <string name="lastSynced">Last synced %1$s</string>
     <string name="lastWorkingDay">Last working day</string>
+    <string name="laterMonth">Later month</string>
     <string name="leaveAllowance">Annual leave days per year</string>
     <string name="leaveAllowanceHint">As agreed in the contract</string>
     <string name="leaveType">Type</string>
@@ -473,12 +475,16 @@
     <string name="pagesCount">%1$s pages</string>
     <string name="paid">Paid</string>
     <string name="paidBackOf">%1$s of %2$s paid back</string>
+    <string name="paidBeforeApp">Paid before using the app</string>
     <string name="paidBy">Paid by</string>
     <string name="paidInYear">Paid in %1$s</string>
     <string name="paidOfTotal">%1$s of %2$s</string>
     <string name="paidOn">Paid %1$s</string>
     <string name="paidOnDate">Paid on</string>
     <string name="paidSince">Paid since %1$s</string>
+    <string name="paidUpTo">Salary paid up to</string>
+    <string name="paidUpToHint">The last month you paid before using the app. Earlier months count as paid.</string>
+    <string name="paidUpToNone">Nothing paid yet</string>
     <string name="partName">Part</string>
     <string name="partSpec">Size or model</string>
     <string name="passport">Passport</string>
@@ -825,6 +831,10 @@
     <plurals name="months">
         <item quantity="one">1 month</item>
         <item quantity="other">%1$s months</item>
+    </plurals>
+    <plurals name="monthsUnpaid">
+        <item quantity="one">1 month unpaid</item>
+        <item quantity="other">%1$s months unpaid</item>
     </plurals>
     <plurals name="overdueDays">
         <item quantity="one">Overdue by 1 day</item>

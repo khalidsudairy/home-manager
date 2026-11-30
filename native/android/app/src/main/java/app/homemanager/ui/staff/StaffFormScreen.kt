@@ -5,10 +5,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.Upload
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -76,6 +79,27 @@ fun StaffFormScreen(staffId: String?) {
             photoError = null
         }
     }
+    // "Salary paid up to": for a new worker who started before this month, last month by default, so
+    // months paid before the app don't all show as unpaid. Follows the start date until changed.
+    var paidPicked by rememberSaveable { mutableStateOf(existing != null) }
+    var paidValue by rememberSaveable { mutableStateOf(existing?.paidThrough) }
+    val thisMonthKey = Dates.monthKeyOf(today)
+    val startMonth = startDate?.takeIf { Dates.isValidIsoDate(it) }?.let { Dates.monthKeyOf(it) } ?: thisMonthKey
+    val lastMonth = Dates.addMonths(thisMonthKey, -1)
+    val paidThrough = if (paidPicked) paidValue else if (startMonth <= lastMonth) lastMonth else null
+    fun paidEarlier() {
+        val current = paidThrough ?: return
+        val prev = Dates.addMonths(current, -1)
+        paidPicked = true
+        paidValue = if (prev < startMonth) null else prev
+    }
+    fun paidLater() {
+        val next = paidThrough?.let { Dates.addMonths(it, 1) } ?: startMonth
+        if (next <= thisMonthKey) {
+            paidPicked = true
+            paidValue = next
+        }
+    }
     var errors by remember { mutableStateOf(setOf<String>()) }
 
     val required = stringResource(R.string.required)
@@ -115,6 +139,7 @@ fun StaffFormScreen(staffId: String?) {
             contractStart = contractStart,
             contractEnd = contractEnd,
             leaveAllowanceDays = allowance.trim().toIntOrNull()?.takeIf { it > 0 },
+            paidThrough = paidThrough?.takeIf { it >= startMonth },
         )
         val id = existing?.id ?: env.staffActions.addStaff(input)
         if (existing != null) env.staffActions.updateStaff(existing.id, input)
@@ -182,6 +207,25 @@ fun StaffFormScreen(staffId: String?) {
                     AmountInput(stringResource(R.string.startingMonthlySalary), salary, { salary = it }, error = if ("salary" in errors) invalidAmount else null)
                 }
                 TextInput(stringResource(R.string.leaveAllowance), allowance, { allowance = it.filter(Char::isDigit) }, hint = stringResource(R.string.leaveAllowanceHint), keyboardType = KeyboardType.Number)
+                Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                    Text(stringResource(R.string.paidUpTo), style = MaterialTheme.typography.labelLarge, color = HomeTheme.colors.muted)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.md)) {
+                        // Auto-mirrored arrows: "earlier" points to the start side in both directions.
+                        OutlinedIconButton(onClick = ::paidEarlier) {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.earlierMonth))
+                        }
+                        Text(
+                            paidThrough?.takeIf { it >= startMonth }?.let { fmt.month(it) } ?: stringResource(R.string.paidUpToNone),
+                            style = MaterialTheme.typography.titleMedium,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.weight(1f),
+                        )
+                        OutlinedIconButton(onClick = ::paidLater) {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.laterMonth))
+                        }
+                    }
+                    Text(stringResource(R.string.paidUpToHint), style = MaterialTheme.typography.bodySmall, color = HomeTheme.colors.muted)
+                }
                 MultiChoiceChips(
                     stringResource(R.string.worksAtLabel),
                     properties.map { Choice(it.id, propertyName(it)) },
