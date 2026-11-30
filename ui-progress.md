@@ -3,7 +3,7 @@
 - **Canvas:** https://claude.ai/artifact/K1WsG7658LXoLBgZejRMuo (Claude Design, "Home Manager")
 - **Design system:** https://claude.ai/artifact/4DhLbtyaE8pNhUz4KbChuX ("Home Manager design system"), installed on the canvas as `homemanager`; tokens copy in `design/system/tokens.json`
 - **Brief:** `design-brief.md`; Linear PRO-81
-- **Current round:** Round 5 · Roll out (next): staff Today first, then the rest of the screen list in journey order.
+- **Current round:** Round 5 · Roll out. Staff Today: 3 options on the canvas, waiting for the owner's pick. After the pick: a size-check row (iPhone SE, Pro Max, iPhone Duo outer and inner) for Inbox and Today.
 
 ## Rounds
 
@@ -15,6 +15,7 @@
 
 | 3 · Critique and fix | 14 issues found (5 must, 7 should, 2 small) | **Apply all, keep the colour** | Owner, 30 Nov 2026. Applied on "B · Deck + toss", plus new boards "B · Arabic · offline" and "B · Dark · done by Sara" |
 | 4 · Lock the system | Home Manager design system: 39 colour tokens (light + dark), 17 text styles (English + Arabic), spacing, radii, sizes, shadows, 19 icons, 15 components + cover | **Done** | Owner: "Do it" (30 Nov 2026) |
+| 5 · Staff Today (key) | A · Checklist (hierarchy: every task as a big tick row, progress bar), B · Next up (signature: one task at a time on a card, like the Inbox), C · Day plan (craft: times down the side, a Now line) | — | — |
 
 ### Round 3 fixes applied
 1. Top card fits its content; the stack behind it shows clearly.
@@ -33,5 +34,6 @@
 14. Accent kept (#C8324F, text #B8304A). All text pairs pass WCAG AA in light and dark (lowest 4.6:1).
 
 ## Notes
+- Owner (30 Nov 2026): the app must fit every iOS size, including iPhone Duo, following Apple's guidelines (Linear PRO-83). The rules are in the design system's README. From Round 5, staff Camera is an ordinary tab.
 - No design system is set for this account, so each direction uses its own look. The existing tokens (Coral accent, Figtree / IBM Plex Sans Arabic, radius 14) are in `docs/DESIGN.md`.
 - Sample content is invented (Maria Santos, Rahim Uddin, Lakshmi Perera, Abdul Kareem; Home and Farm). "Today" is Monday 30 Nov 2026.
