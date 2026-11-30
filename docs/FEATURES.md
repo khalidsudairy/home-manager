@@ -92,6 +92,23 @@ Built once and reused by every feature that needs documents. Each feature keeps 
 ### Reminders and notifications
 Expiry dates, due bills, due maintenance, contract ends and custom reminders, by push notification (and email where useful).
 
+**Phone reminder schedule (owner's decision, same on iPhone and Android):** at 9:00 on the phone, for Admins only, turned on in Settings.
+
+| What | When |
+|---|---|
+| Iqama | 60, 30 and 7 days before expiry |
+| Contract end | 60, 30 and 7 days before |
+| Passport | 90, 60 and 30 days before expiry |
+| Car papers (istimara, insurance, Fahas) and oil change | 30 and 7 days before, and on the day |
+| Warranty end | 30 and 7 days before |
+| Maintenance due | 14 days before, and on the day |
+| Bills due | 7 days before, and on the day |
+| Subscription renewals | 3 days before, and on the day |
+| Unpaid salary | on the 25th of the month, then on the 1st |
+| Anything overdue | once a week until it is handled |
+
+Things that depend on someone else acting (new problem reports, approvals, low stock, leave overlaps) need server push notifications, which come later.
+
 ### Activity log
 Who added, changed or deleted what, and when. Admins only.
 
