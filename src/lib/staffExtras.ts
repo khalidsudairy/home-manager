@@ -2,7 +2,7 @@
 
 import type { Clearance, ClearanceLine, Leave, LeaveType, Loan, SalaryPayment, Staff, StaffData, StaffTask, TaskCompletion } from '@/data/types';
 import { addDays, daysBetween, parseISODate, type ISODate } from './dates';
-import { loanBalance, monthBreakdown, employedMonths, paymentFor, salaryForMonth } from './payroll';
+import { isMonthPaid, loanBalance, monthBreakdown, employedMonths, salaryForMonth } from './payroll';
 
 /** Days in a leave, both ends included. */
 export function leaveDays(l: Pick<Leave, 'start' | 'end'>): number {
@@ -71,7 +71,7 @@ export function isDone(completions: TaskCompletion[], taskId: string, date: ISOD
 export function defaultClearanceLines(staff: Staff, data: StaffData & { leaves: Leave[] }, lastDay: ISODate, newId: () => string): ClearanceLine[] {
   const lines: ClearanceLine[] = [];
   const months = employedMonths({ ...staff, status: 'left', endDate: lastDay });
-  const unpaid = months.filter((m) => !paymentFor(data.payments, staff.id, m));
+  const unpaid = months.filter((m) => !isMonthPaid(staff, data.payments, m));
   for (const m of unpaid) {
     const b = monthBreakdown(staff, m, data);
     lines.push({ id: newId(), labelEn: `Salary for ${m}`, labelAr: `راتب ${m}`, amount: b.gross, kind: 'owed' });

@@ -48,6 +48,8 @@ import {
   monthBreakdown,
   paidAllTime,
   paidInYear,
+  isMonthPaid,
+  paidBeforeApp,
   paymentFor,
   salaryForMonth,
   sortedLevels,
@@ -75,7 +77,7 @@ export default function StaffProfileScreen() {
   const today = todayISO();
   const thisMonth = currentMonthKey();
   const months = employedMonths(staff);
-  const unpaidMonths = staff.status === 'active' ? months.filter((m) => !paymentFor(data.payments, staff.id, m)) : [];
+  const unpaidMonths = staff.status === 'active' ? months.filter((m) => !isMonthPaid(staff, data.payments, m)) : [];
   const firstUnpaid = unpaidMonths[0];
   const serviceEnd = staff.status === 'left' && staff.endDate ? staff.endDate : today;
   const places = staff.propertyIds
@@ -227,13 +229,16 @@ function PayTab({ staff, data, i18n, go }: TabProps) {
       <View style={{ marginTop: 8 }}>
         {shown.map((m, i) => {
           const payment = paymentFor(data.payments, staff.id, m);
+          const before = !payment && paidBeforeApp(staff, m);
           const b = monthBreakdown(staff, m, data);
           const minus = b.deductions + b.loanInstallments;
           const subtitle = payment
             ? `${t('paidOn', { date: date(payment.paidOn) })} · ${t(`method_${payment.method}`)}`
-            : minus > 0
-              ? t('netBreakdown', { gross: money(b.gross), minus: money(minus) })
-              : t('unpaid');
+            : before
+              ? t('paidBeforeApp')
+              : minus > 0
+                ? t('netBreakdown', { gross: money(b.gross), minus: money(minus) })
+                : t('unpaid');
           return (
             <ListRow
               key={m}
@@ -246,7 +251,7 @@ function PayTab({ staff, data, i18n, go }: TabProps) {
                   <AppText variant="bodyStrong" tabular>
                     {money(payment ? payment.amount : b.net)}
                   </AppText>
-                  <Badge label={payment ? t('paid') : t('unpaid')} tone={payment ? 'success' : 'danger'} icon={payment ? 'check' : undefined} />
+                  <Badge label={payment || before ? t('paid') : t('unpaid')} tone={payment ? 'success' : before ? 'neutral' : 'danger'} icon={payment || before ? 'check' : undefined} />
                 </View>
               }
             />

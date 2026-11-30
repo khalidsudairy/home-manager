@@ -14,7 +14,7 @@ import { useI18n } from '@/i18n';
 import { assetDates, jobLevel } from '@/lib/assets';
 import { currentMonthKey, daysBetween, todayISO } from '@/lib/dates';
 import { budgetStatus, cashBalance, counted, inMonth, total, unpaidStatements } from '@/lib/expenses';
-import { buildAlerts, paymentFor, salaryForMonth, totalLoanBalance } from '@/lib/payroll';
+import { buildAlerts, groupSalaryAlerts, isMonthPaid, salaryForMonth, totalLoanBalance } from '@/lib/payroll';
 import { leaveOverlaps, onLeave, tasksForDay } from '@/lib/staffExtras';
 import { useTheme } from '@/theme/ThemeProvider';
 import { PHOTO_GRADIENTS, RADIUS, SCREEN_PADDING } from '@/theme/tokens';
@@ -53,9 +53,19 @@ function AdminHome() {
 
   const cards: AlertCard[] = [];
   // Staff: unpaid salaries, iqama, passport, contract.
-  for (const a of buildAlerts(data, today, (s) => inProperty(s, active))) {
+  const staffAlerts = buildAlerts(data, today, (s) => inProperty(s, active));
+  // One card per person, however many months are unpaid.
+  for (const g of groupSalaryAlerts(staffAlerts)) {
+    const first = g.months[0];
+    const line =
+      g.months.length === 1
+        ? `${t('alertSalary', { month: month(first, 'long', first.slice(0, 4) !== thisMonth.slice(0, 4)) })} · ${money(g.amount)}`
+        : `${plural('monthsUnpaid', g.months.length)} · ${money(g.amount)}`;
+    cards.push({ key: `sal-${g.staffId}`, title: nameOf(g.staffId), line, badge: t('unpaid'), tone: 'danger', icon: 'wallet', hue: 3, sort: first < thisMonth ? -999 : -500, go: `/staff/${g.staffId}` });
+  }
+  for (const a of staffAlerts) {
     if (a.kind === 'salary') {
-      cards.push({ key: `sal-${a.staffId}-${a.month}`, title: nameOf(a.staffId), line: `${t('alertSalary', { month: month(a.month, 'long', a.month.slice(0, 4) !== thisMonth.slice(0, 4)) })} · ${money(a.amount)}`, badge: t('unpaid'), tone: 'danger', icon: 'wallet', hue: 3, sort: a.month < thisMonth ? -999 : -500, go: `/staff/${a.staffId}` });
+      continue;
     } else {
       const label = a.kind === 'iqama' ? t('alertIqama') : a.kind === 'passport' ? t('alertPassport') : t('alertContract');
       cards.push({ key: `${a.kind}-${a.staffId}`, title: nameOf(a.staffId), line: label, badge: expiryText(i18n, a.days, a.date, a.kind === 'contract' ? 'contract' : 'document'), tone: toneForDays(a.days) === 'success' ? 'neutral' : (toneForDays(a.days) as Tone), icon: a.kind === 'iqama' ? 'idCard' : a.kind === 'passport' ? 'passport' : 'doc', hue: 0, sort: tier(0, a.days), go: `/staff/${a.staffId}` });
@@ -103,7 +113,7 @@ function AdminHome() {
 
   const staffHere = data.staff.filter((s) => s.status === 'active' && inProperty(s, active));
   const payroll = staffHere.reduce((sum, s) => sum + salaryForMonth(s, thisMonth), 0);
-  const paidCount = staffHere.filter((s) => paymentFor(data.payments, s.id, thisMonth)).length;
+  const paidCount = staffHere.filter((s) => isMonthPaid(s, data.payments, thisMonth)).length;
   const loans = staffHere.reduce((sum, s) => sum + totalLoanBalance(data.loans, data.payments, s.id), 0);
   const scopedExpenses = data.expenses.filter((e) => atProperty(e, active));
   const spent = total(counted(inMonth(scopedExpenses, thisMonth)));

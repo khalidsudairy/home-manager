@@ -122,6 +122,8 @@ People who work for the household: driver, cook, nanny, housekeeper, gardener, s
 - **Profiles:** name, photo, job type, nationality, phone, start date, status (working / left), properties they work at, main property.
 - **Length of service:** years and months employed, from start date to today or to their last day. Used by the clearance letter.
 - **Salary:** monthly salary in SAR; each month marked paid or unpaid, with payment date and method.
+- **Salary paid up to (owner's decision):** when adding a worker, pick the last month already paid before using the app. Those months count as paid ("Paid before using the app" in the pay history) and never show as unpaid. For a worker who started before this month it defaults to last month; it can be changed or cleared ("Nothing paid yet"). Stored as `Staff.paidThrough` ("YYYY-MM").
+- **Unpaid salaries on Home (owner's decision):** one card per person, not one per month, for example "Maria · 3 months unpaid · 7,500 SAR". The staff list shows one badge per person the same way.
 - **Raises:** each raise with effective date and amount; chart of salary over the years.
 - **Deductions:** one-off deductions with a reason.
 - **Advances and loans:** amount, monthly installment taken from salary, remaining balance.

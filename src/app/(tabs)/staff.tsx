@@ -10,11 +10,11 @@ import { inProperty, useStore } from '@/data/store';
 import type { Staff } from '@/data/types';
 import { useI18n } from '@/i18n';
 import { currentMonthKey, todayISO } from '@/lib/dates';
-import { buildAlerts, paymentFor, salaryForMonth } from '@/lib/payroll';
+import { buildAlerts, groupSalaryAlerts, isMonthPaid, salaryForMonth } from '@/lib/payroll';
 
 export default function StaffListScreen() {
   const i18n = useI18n();
-  const { t, money, month } = i18n;
+  const { t, money, month, plural } = i18n;
   const router = useRouter();
   const data = useStaffData();
   const active = useStore((s) => s.activeProperty);
@@ -27,18 +27,25 @@ export default function StaffListScreen() {
   const former = inView.filter((s) => s.status === 'left');
   const alerts = buildAlerts(data, today, (s) => inProperty(s, active));
   const payroll = working.reduce((sum, s) => sum + salaryForMonth(s, thisMonth), 0);
-  const unpaid = working.filter((s) => !paymentFor(data.payments, s.id, thisMonth)).length;
+  const unpaid = working.filter((s) => !isMonthPaid(s, data.payments, thisMonth)).length;
 
   const placesOf = (s: Staff) => s.propertyIds.map((id) => propertyName(id)).join(i18n.lang === 'ar' ? '، ' : ', ');
 
   const badgesFor = (s: Staff) => {
-    const mine = alerts.filter((a) => a.staffId === s.id).slice(0, 2);
+    const mineAll = alerts.filter((a) => a.staffId === s.id);
+    const salary = groupSalaryAlerts(mineAll)[0];
+    // Unpaid months collapse into one badge; then the nearest document date.
+    const mine = [...(salary ? [mineAll.find((a) => a.kind === 'salary')!] : []), ...mineAll.filter((a) => a.kind !== 'salary')].slice(0, 2);
     if (mine.length === 0) return null;
     return (
       <Row gap={6} style={{ flexWrap: 'wrap', marginTop: 6 }}>
         {mine.map((a) =>
           a.kind === 'salary' ? (
-            <Badge key={`${a.kind}${a.month}`} tone="danger" label={`${month(a.month, 'short', false)} · ${t('unpaid')}`} />
+            <Badge
+              key="salary"
+              tone="danger"
+              label={salary && salary.months.length > 1 ? plural('monthsUnpaid', salary.months.length) : `${month(a.month, 'short', false)} · ${t('unpaid')}`}
+            />
           ) : (
             <Badge
               key={a.kind}

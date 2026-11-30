@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { buildSeed } from '@/data/seed';
 import type { Loan, Staff } from '@/data/types';
 import { lengthOfService, monthRange, addMonths, daysBetween } from '@/lib/dates';
-import { buildAlerts, loanBalance, loanInstallmentForMonth, monthBreakdown, salaryForMonth } from '@/lib/payroll';
+import { buildAlerts, groupSalaryAlerts, isMonthPaid, loanBalance, loanInstallmentForMonth, monthBreakdown, salaryForMonth } from '@/lib/payroll';
 
 const staff: Staff = {
   id: 's1', name: 'Test', role: 'driver', nationality: 'X', startDate: '2024-03-10', status: 'active',
@@ -64,5 +64,26 @@ describe('payroll', () => {
     expect(kinds).toContain('iqama:staff-cook');
     expect(kinds).toContain('salary:staff-driver');
     expect(kinds).not.toContain('salary:staff-nanny');
+  });
+});
+
+describe('salary paid before the app', () => {
+  const empty = { staff: [] as Staff[], payments: [], deductions: [], loans: [], benefits: [], documents: [] };
+  it('treats months up to "paid up to" as paid', () => {
+    const s = { ...staff, paidThrough: '2026-09' };
+    expect(isMonthPaid(s, [], '2026-09')).toBe(true);
+    expect(isMonthPaid(s, [], '2026-10')).toBe(false);
+    expect(isMonthPaid(staff, [], '2024-03')).toBe(false);
+    expect(isMonthPaid(staff, [{ id: 'p', staffId: 's1', month: '2024-03', amount: 1800, paidOn: '2024-03-28', method: 'cash' }], '2024-03')).toBe(true);
+  });
+  it('raises no alerts for those months, and groups the rest per person', () => {
+    const all = buildAlerts({ ...empty, staff: [staff] }, '2026-11-29').filter((a) => a.kind === 'salary');
+    expect(all.length).toBe(33); // March 2024 to November 2026 (shown from the 25th)
+    const grouped = groupSalaryAlerts(all);
+    expect(grouped).toHaveLength(1);
+    expect(grouped[0].months[0]).toBe('2024-03');
+    expect(grouped[0].amount).toBe(all.reduce((n, a) => n + (a.kind === 'salary' ? a.amount : 0), 0));
+    const settled = buildAlerts({ ...empty, staff: [{ ...staff, paidThrough: '2026-10' }] }, '2026-11-29').filter((a) => a.kind === 'salary');
+    expect(settled.map((a) => (a.kind === 'salary' ? a.month : ''))).toEqual(['2026-11']);
   });
 });

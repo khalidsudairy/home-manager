@@ -7,7 +7,7 @@ import { KIND_ICON } from '@/components/PropertySwitcher';
 import { Sheet } from '@/components/Sheet';
 import { StaffAvatar } from '@/components/StoredImage';
 import { parseAmount } from '@/components/status';
-import { AppText, ChoiceChips, FieldError, FieldLabel, Note, PrimaryButton, Row, SecondaryButton, TextField, TextLink } from '@/components/ui';
+import { AppText, ChoiceChips, FieldError, FieldLabel, Note, PrimaryButton, RoundButton, Row, SecondaryButton, TextField, TextLink } from '@/components/ui';
 import type { PickedFile } from '@/lib/pickFiles';
 import { pickFiles } from '@/lib/pickFiles';
 import { deleteFile, saveFile } from '@/sync/files';
@@ -15,13 +15,13 @@ import { propertyLabel } from '@/data/hooks';
 import { useStore, type StaffInput } from '@/data/store';
 import { STAFF_ROLES, type Staff, type StaffRole } from '@/data/types';
 import { useI18n } from '@/i18n';
-import { isValidISODate, todayISO } from '@/lib/dates';
+import { addMonths, currentMonthKey, isValidISODate, monthKeyOf, todayISO } from '@/lib/dates';
 import { sortedLevels } from '@/lib/payroll';
 
 type Errors = Partial<Record<'name' | 'nationality' | 'startDate' | 'salary' | 'properties' | 'endDate', string>>;
 
 export function StaffForm({ existing }: { existing?: Staff }) {
-  const { t, money } = useI18n();
+  const { t, money, month, isRTL } = useI18n();
   const router = useRouter();
   const properties = useStore((s) => s.properties);
   const activeProperty = useStore((s) => s.activeProperty);
@@ -55,6 +55,21 @@ export function StaffForm({ existing }: { existing?: Staff }) {
   const [photoRemoved, setPhotoRemoved] = useState(false);
   const [photoError, setPhotoError] = useState<string>();
   const [saving, setSaving] = useState(false);
+  // "Salary paid up to": for a new worker who started before this month, last month by default,
+  // so months paid before the app don't all show as unpaid. Follows the start date until changed.
+  const [paidPicked, setPaidPicked] = useState<{ value: string | undefined } | null>(existing ? { value: existing.paidThrough } : null);
+  const startMonth = isValidISODate(startDate) ? monthKeyOf(startDate) : currentMonthKey();
+  const lastMonth = addMonths(currentMonthKey(), -1);
+  const paidThrough = paidPicked ? paidPicked.value : startMonth <= lastMonth ? lastMonth : undefined;
+  const paidEarlier = () => {
+    if (!paidThrough) return;
+    const prev = addMonths(paidThrough, -1);
+    setPaidPicked({ value: prev < startMonth ? undefined : prev });
+  };
+  const paidLater = () => {
+    const next = paidThrough ? addMonths(paidThrough, 1) : startMonth;
+    if (next <= currentMonthKey()) setPaidPicked({ value: next });
+  };
 
   const toggleProperty = (id: string) => {
     setPropertyIds((cur) => {
@@ -88,6 +103,7 @@ export function StaffForm({ existing }: { existing?: Staff }) {
       status,
       endDate: status === 'left' ? endDate : undefined,
       leaveAllowanceDays: Number(allowance) > 0 ? Number(allowance) : undefined,
+      paidThrough: paidThrough && paidThrough >= startMonth ? paidThrough : undefined,
       iqama: iqamaNumber.trim() && isValidISODate(iqamaExpiry) ? { number: iqamaNumber.trim(), expiry: iqamaExpiry } : undefined,
       passport: passportNumber.trim() && isValidISODate(passportExpiry) ? { number: passportNumber.trim(), expiry: passportExpiry } : undefined,
       contract: isValidISODate(contractStart) && isValidISODate(contractEnd) ? { start: contractStart, end: contractEnd } : undefined,
@@ -163,6 +179,16 @@ export function StaffForm({ existing }: { existing?: Staff }) {
         <TextField nativeID="staff-salary" label={t('startingMonthlySalary')} value={salary} onChangeText={setSalary} keyboardType="numeric" suffix={t('sar')} error={errors.salary} />
       )}
       <TextField nativeID="staff-allowance" label={t('leaveAllowance')} hint={t('leaveAllowanceHint')} value={allowance} onChangeText={setAllowance} keyboardType="numeric" />
+      <View>
+        <FieldLabel label={t('paidUpTo')} hint={t('paidUpToHint')} />
+        <Row gap={12}>
+          <RoundButton icon={isRTL ? 'chevronRight' : 'chevronLeft'} label={t('earlierMonth')} onPress={paidEarlier} variant="outline" />
+          <AppText variant="bodyStrong" align="center" style={{ flex: 1 }}>
+            {paidThrough && paidThrough >= startMonth ? month(paidThrough, 'long', true) : t('paidUpToNone')}
+          </AppText>
+          <RoundButton icon={isRTL ? 'chevronLeft' : 'chevronRight'} label={t('laterMonth')} onPress={paidLater} variant="outline" />
+        </Row>
+      </View>
       <View>
         <FieldLabel label={t('worksAtLabel')} />
         <ChoiceChips

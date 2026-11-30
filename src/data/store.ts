@@ -44,6 +44,7 @@ export type StaffInput = {
   status: 'active' | 'left';
   endDate?: ISODate;
   leaveAllowanceDays?: number;
+  paidThrough?: string;
   iqama?: { number: string; expiry: ISODate };
   passport?: { number: string; expiry: ISODate };
   contract?: { start: ISODate; end: ISODate };
@@ -168,6 +169,7 @@ function applyInput(base: Staff, input: StaffInput): Staff {
     mainPropertyId: input.propertyIds.includes(input.mainPropertyId) ? input.mainPropertyId : input.propertyIds[0],
     salaryLevels: levels,
     leaveAllowanceDays: input.leaveAllowanceDays,
+    paidThrough: input.paidThrough,
     iqama: input.iqama,
     passport: input.passport,
     contract: input.contract ? { start: input.contract.start, end: input.contract.end, extensions: base.contract?.extensions ?? [] } : undefined,

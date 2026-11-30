@@ -31,7 +31,7 @@ This is the contract shared by the web app (`src/`), the iOS app (`native/ios/`)
 | `collection` | Type in `types.ts` | Admin | Staff |
 |---|---|---|---|
 | `properties` | `Property` | read/write | read |
-| `staff` | `Staff` | read/write | — |
+| `staff` | `Staff` | read/write | — (`paidThrough?: "YYYY-MM"`: salary paid outside the app up to and including that month; those months count as paid) |
 | `salary_payments` | `SalaryPayment` | read/write | — |
 | `deductions` | `Deduction` | read/write | — |
 | `loans` | `Loan` | read/write | — |

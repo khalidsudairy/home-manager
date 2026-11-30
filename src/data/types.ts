@@ -53,6 +53,8 @@ export type Staff = {
   contract?: { start: ISODate; end: ISODate; extensions: ContractExtension[] };
   /** Paid annual leave days per year. */
   leaveAllowanceDays?: number;
+  /** Salary was already paid, outside the app, up to and including this month ("YYYY-MM"). Those months never show as unpaid. */
+  paidThrough?: MonthKey;
   /** Profile photo (replaces the initials). */
   photo?: StoredFile;
   /** Staff login, if one was created (Supabase auth user id). */

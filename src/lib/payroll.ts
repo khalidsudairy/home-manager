@@ -79,6 +79,29 @@ export function paymentFor(payments: SalaryPayment[], staffId: string, month: Mo
   return payments.find((p) => p.staffId === staffId && p.month === month);
 }
 
+/** Paid outside the app, before the household started using it ("Salary paid up to" on the staff form). */
+export function paidBeforeApp(staff: Pick<Staff, 'paidThrough'>, month: MonthKey): boolean {
+  return !!staff.paidThrough && month <= staff.paidThrough;
+}
+
+/** A month needs no payment: it was paid in the app, or before the app. */
+export function isMonthPaid(staff: Pick<Staff, 'id' | 'paidThrough'>, payments: SalaryPayment[], month: MonthKey): boolean {
+  return paidBeforeApp(staff, month) || !!paymentFor(payments, staff.id, month);
+}
+
+/** Unpaid salary alerts grouped per person: one entry with every unpaid month and the total, oldest month first. */
+export function groupSalaryAlerts(alerts: Alert[]): { staffId: string; months: MonthKey[]; amount: number }[] {
+  const out = new Map<string, { staffId: string; months: MonthKey[]; amount: number }>();
+  for (const a of alerts) {
+    if (a.kind !== 'salary') continue;
+    const g = out.get(a.staffId) ?? { staffId: a.staffId, months: [], amount: 0 };
+    g.months.push(a.month);
+    g.amount += a.amount;
+    out.set(a.staffId, g);
+  }
+  return [...out.values()].map((g) => ({ ...g, months: g.months.sort() }));
+}
+
 export function paidInYear(payments: SalaryPayment[], staffId: string, year: number): number {
   return payments
     .filter((p) => p.staffId === staffId && yearOf(p.month) === year)
@@ -148,7 +171,7 @@ export function buildAlerts(data: StaffData, today: ISODate, staffFilter: (s: St
     const months = employedMonths(s, new Date(today + 'T12:00:00'));
     for (const m of months) {
       if (m === thisMonth && day < 25) continue;
-      if (!paymentFor(data.payments, s.id, m)) {
+      if (!isMonthPaid(s, data.payments, m)) {
         const b = monthBreakdown(s, m, data);
         alerts.push({ kind: 'salary', staffId: s.id, month: m, amount: b.net, sortKey: m < thisMonth ? -1000 : 0 });
       }
