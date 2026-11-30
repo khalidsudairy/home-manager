@@ -159,8 +159,8 @@ final class AuthService {
 
     // MARK: - Household setup (first Admin sign-in)
 
-    /// `rpc('create_household', {household_name, admin_name})`, then adds the first property
-    /// and the built-in expense categories.
+    /// `rpc('create_household', {household_name, admin_name})`, then adds the starting property
+    /// (`prop-home`, as on the web) and the built-in expense categories and pushes them right away.
     func createHousehold(name: String, adminName: String) async throws {
         guard let client, case .needsHousehold(let email) = phase, let tokens = await client.currentTokens else {
             throw SupabaseError.notSignedIn
@@ -171,10 +171,13 @@ final class AuthService {
         store.preferences.householdNameAr = ""
         finish(AccountSession(email: tokens.email ?? email, userId: tokens.userId, role: .admin, displayName: adminName,
                               householdId: householdId, propertyIds: [], isPreview: false))
+        // Saved (not just shown) so the first sync pushes them: staff point at the starting property
+        // as their main property, so other Admins and the other apps need it on the server.
         store.batch {
-            store.save(Property(id: IDs.new("prop"), name: "", kind: .home))
+            store.save(Property.startingHome)
             for category in BuiltInCategories.all() { store.save(category) }
         }
+        await sync.syncNow()
     }
 
     /// `rpc('accept_invite', {invite_code, member_name})` to join a household as an Admin.

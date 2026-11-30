@@ -33,6 +33,10 @@ struct Property: RecordModel {
 
     static let collection = CollectionKey.properties
     static var keyPath: WritableKeyPath<AppData, [Property]> { \.properties }
+
+    /// The property a new household starts with, the same on every app (`emptyData` in
+    /// src/data/seed.ts): id `prop-home`, no name, kind home.
+    static let startingHome = Property(id: "prop-home", name: "", kind: .home)
 }
 
 /* ========== Household staff ========== */
