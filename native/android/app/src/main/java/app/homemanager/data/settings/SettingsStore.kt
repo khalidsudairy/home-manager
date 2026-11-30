@@ -57,8 +57,8 @@ data class LocalSession(
 
 @Serializable
 data class AppSettings(
-    /** Ask for notification permission only once. */
-    val askedNotifications: Boolean = false,
+    /** The 9:00 phone reminders (More › Reminders), off by default; Admins only. Same setting as iOS. */
+    val remindersEnabled: Boolean = false,
     val accent: Accent = Accent.coral,
     val mode: ModePref = ModePref.system,
     /** Mirrors the per-app language (AppCompat keeps the real value). */

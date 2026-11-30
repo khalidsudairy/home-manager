@@ -2,6 +2,15 @@
 # key: (English, Arabic). Same {placeholder} rules as the web files; plural keys end in _one … _other.
 
 EXTRA = {
+    # Phone reminders (same wording as the iOS app, native/ios/Scripts/ios_strings.json).
+    "remindersTitle": ("Reminders", "التذكيرات"),
+    "remindersToggle": ("Remind me on this device", "ذكّرني على هذا الجهاز"),
+    "remindersNote": (
+        "A notification at 9 in the morning for what Home flags: iqama, passport and contract dates, salaries, bills, subscriptions, maintenance, car papers and warranties. Only on this device.",
+        "إشعار في التاسعة صباحًا لما يظهر في الرئيسية: مواعيد الإقامة والجواز والعقود، والرواتب، والفواتير، والاشتراكات، والصيانة، وأوراق السيارات والضمانات. على هذا الجهاز فقط.",
+    ),
+    "remindersDenied": ("Notifications are turned off for Home Manager. Turn them on in Settings.", "الإشعارات متوقفة لتطبيق مدير المنزل. فعّلها من الإعدادات."),
+    "openSettings": ("Open Settings", "افتح الإعدادات"),
     "accent_dynamic": ("Dynamic", "ديناميكي"),
     "dynamicColorHint": ("Colors from your wallpaper. Android 12 and later; kept on this phone only.", "ألوان من خلفية جهازك. أندرويد 12 وما بعده، ويُحفظ على هذا الجوال فقط."),
     "languageEnglish": ("English", "English"),

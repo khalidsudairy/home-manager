@@ -13,8 +13,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
-import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import app.homemanager.HomeManagerApp
@@ -25,13 +25,14 @@ import app.homemanager.logic.AssetDateKind
 import app.homemanager.logic.Dates
 import app.homemanager.logic.Reminders
 import app.homemanager.ui.format.Fmt
-import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
- * Once a day: posts one notification listing what reaches a reminder day today (logic/Reminders.kt).
- * Works offline from the data on the phone; nothing is sent anywhere.
+ * At 9:00 each day: posts one notification listing what reaches a reminder day today
+ * (logic/Reminders.kt). Only for Admins who turned reminders on in More › Reminders. Works offline
+ * from the data on the phone; nothing is sent anywhere.
  */
 class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
@@ -39,9 +40,18 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val app = applicationContext as? HomeManagerApp ?: return Result.success()
         val container = app.container
         val settings = container.settings.value
-        val session = settings.session ?: return Result.success()
-        val today = Dates.todayIso(LocalDate.now())
-        val reminders = Reminders.due(container.store.data, today, includeAdminOnly = session.isAdmin)
+        val session = settings.session
+        if (!settings.remindersEnabled || session == null || !session.isAdmin) return Result.success()
+        // The next one: tomorrow at 9:00 (a late run still keeps the 9:00 rhythm).
+        schedule(applicationContext, ExistingWorkPolicy.APPEND_OR_REPLACE)
+        val now = LocalDateTime.now()
+        if (now.hour < Reminders.HOUR) return Result.success()
+        val today = Dates.todayIso(now.toLocalDate())
+        // Once a day, even if the work runs twice (rescheduled after a restart or a settings change).
+        val prefs = applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (prefs.getString(LAST_DAY, null) == today) return Result.success()
+        prefs.edit().putString(LAST_DAY, today).apply()
+        val reminders = Reminders.due(container.store.data, today)
         if (reminders.isEmpty()) return Result.success()
         // Notifications follow the app's language even below Android 13.
         val ctx = localized(applicationContext, settings.lang)
@@ -128,11 +138,25 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
     companion object {
         private const val CHANNEL = "reminders"
         private const val NOTIFICATION_ID = 1001
-        private const val WORK = "daily-reminders"
+        private const val WORK = "reminders-9am"
+        private const val PREFS = "reminders"
+        private const val LAST_DAY = "lastPostedDay"
 
-        fun schedule(context: Context) {
-            val request = PeriodicWorkRequestBuilder<ReminderWorker>(1, TimeUnit.DAYS).build()
-            WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, request)
+        /**
+         * One run at the next 9:00; each run queues the next one. [policy] KEEP when the app starts or
+         * reminders are turned on (a run already queued stays), APPEND_OR_REPLACE from the run itself.
+         */
+        fun schedule(context: Context, policy: ExistingWorkPolicy = ExistingWorkPolicy.KEEP) {
+            val request = OneTimeWorkRequestBuilder<ReminderWorker>()
+                .setInitialDelay(Reminders.delayToNextRun(LocalDateTime.now()), TimeUnit.MILLISECONDS)
+                .build()
+            WorkManager.getInstance(context).enqueueUniqueWork(WORK, policy, request)
+        }
+
+        /** Reminders turned off, a staff login, or signed out: nothing more is posted. */
+        fun cancel(context: Context) {
+            WorkManager.getInstance(context).cancelUniqueWork(WORK)
+            context.getSystemService(NotificationManager::class.java)?.cancel(NOTIFICATION_ID)
         }
 
         fun ensureChannel(context: Context) {

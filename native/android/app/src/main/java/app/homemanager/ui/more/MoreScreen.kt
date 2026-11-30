@@ -117,6 +117,7 @@ fun MoreScreen() {
                 onClick = { nav.go(LanguageRoute) },
             )
         }
+        if (isAdmin) item { RemindersRow() }
         if (isAdmin) {
             item {
                 ListRow(
@@ -202,6 +203,41 @@ fun MoreScreen() {
             },
             dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.cancel)) } },
         )
+    }
+}
+
+/**
+ * More › Reminders (same setting as the iOS app): a notification at 9:00 for what Home flags, for
+ * Admins, off until turned on here. Turning it on asks for the notification permission first.
+ */
+@Composable
+private fun RemindersRow() {
+    val env = LocalAppEnv.current
+    val settings = rememberSettings()
+    var denied by remember { mutableStateOf(false) }
+    val allowed = env.platform.notificationsAllowed()
+    val ask = env.platform.rememberNotificationPermission { granted ->
+        denied = !granted
+        env.settings.update { it.copy(remindersEnabled = granted) }
+    }
+    val on = settings.remindersEnabled && allowed
+    Column {
+        ListRow(
+            title = stringResource(R.string.remindersToggle),
+            subtitle = stringResource(R.string.remindersTitle),
+            leading = { IconTile(Icons.Outlined.NotificationsActive) },
+            trailing = {
+                Switch(checked = on, onCheckedChange = { want ->
+                    if (want) ask() else env.settings.update { it.copy(remindersEnabled = false) }
+                })
+            },
+            divider = true,
+        )
+        Text(stringResource(R.string.remindersNote), style = MaterialTheme.typography.bodySmall, color = HomeTheme.colors.muted)
+        if (denied || (settings.remindersEnabled && !allowed)) {
+            Text(stringResource(R.string.remindersDenied), style = MaterialTheme.typography.bodySmall, color = HomeTheme.colors.warning, modifier = Modifier.padding(top = Space.sm))
+            TextButton(onClick = { env.platform.openNotificationSettings() }) { Text(stringResource(R.string.openSettings)) }
+        }
     }
 }
 

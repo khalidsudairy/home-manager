@@ -461,6 +461,7 @@
     <string name="onLeaveToday">On leave today</string>
     <string name="openCount">Start count</string>
     <string name="openFile">Open file</string>
+    <string name="openSettings">Open Settings</string>
     <string name="optional">Optional</string>
     <string name="or">or</string>
     <string name="otherNames">Other spellings</string>
@@ -552,6 +553,10 @@
     <string name="receiptTitle">Scan a receipt</string>
     <string name="recent">Recent</string>
     <string name="reject">Reject</string>
+    <string name="remindersDenied">Notifications are turned off for Home Manager. Turn them on in Settings.</string>
+    <string name="remindersNote">A notification at 9 in the morning for what Home flags: iqama, passport and contract dates, salaries, bills, subscriptions, maintenance, car papers and warranties. Only on this device.</string>
+    <string name="remindersTitle">Reminders</string>
+    <string name="remindersToggle">Remind me on this device</string>
     <string name="removeLogin">Remove login</string>
     <string name="removePhoto">Remove photo</string>
     <string name="renewsOn">Renews %1$s</string>

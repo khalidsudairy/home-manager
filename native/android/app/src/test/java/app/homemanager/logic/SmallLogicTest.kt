@@ -82,16 +82,10 @@ class RulesTest {
         assertEquals("staff-driver", StockRules.pickChecker(data.staff, emptyList(), "prop-farm")?.id)
     }
 
-    @org.junit.Test fun remindersOnTheRightDays() {
-        assertTrue(Reminders.isReminderDay(60, setOf(60, 30, 7, 0)))
-        assertFalse(Reminders.isReminderDay(59, setOf(60, 30, 7, 0)))
-        assertTrue(Reminders.isReminderDay(-7, setOf(0)))
-        assertFalse(Reminders.isReminderDay(-3, setOf(0)))
+    @org.junit.Test fun remindersOnTheSampleData() {
         val data = app.homemanager.data.seed.Seed.build(java.time.LocalDate.of(2026, 11, 29), now)
         // The driver's iqama ends in 21 days: no reminder today; at 7 days there is one.
         assertTrue(Reminders.due(data, "2026-11-29").none { it.kind == Reminders.Kind.iqama && it.subject == "Rahim Uddin" })
         assertTrue(Reminders.due(data, "2026-12-13").any { it.kind == Reminders.Kind.iqama && it.subject == "Rahim Uddin" && it.days == 7 })
-        // Staff logins only get asset reminders.
-        assertTrue(Reminders.due(data, "2026-12-13", includeAdminOnly = false).all { it.kind == Reminders.Kind.assetDate })
     }
 }

@@ -108,14 +108,11 @@ fun AppShell(session: LocalSession) {
         if (state.data.assets.any { it.id == id }) nav.go(AssetDetailRoute(id))
     }
 
-    // Reminders: ask once for the notification permission, then check every day.
+    // The 9:00 reminders run only for an Admin who turned them on (More › Reminders).
     val settings = rememberSettings()
-    val askNotifications = env.platform.rememberNotificationPermission { granted ->
-        env.settings.update { it.copy(askedNotifications = true) }
-        if (granted) env.platform.scheduleReminders()
-    }
-    LaunchedEffect(Unit) {
-        if (settings.askedNotifications) env.platform.scheduleReminders() else askNotifications()
+    val remind = settings.remindersEnabled && session.isAdmin
+    LaunchedEffect(remind) {
+        if (remind) env.platform.scheduleReminders() else env.platform.cancelReminders()
     }
 
     CompositionLocalProvider(LocalAppNav provides nav) {

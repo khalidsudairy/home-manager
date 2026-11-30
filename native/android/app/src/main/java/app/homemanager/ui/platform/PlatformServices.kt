@@ -41,8 +41,14 @@ interface PlatformServices {
     fun shareText(fileName: String, mime: String, text: String)
     /** Opens a file in another app (PDFs). Returns false when no app can open it. */
     fun openBytes(bytes: ByteArray, mime: String, fileName: String): Boolean
-    /** Schedules the daily reminder check (notifications). */
+    /** Queues the 9:00 reminder check (notifications). */
     fun scheduleReminders()
+    /** Stops the reminders and clears the last one. */
+    fun cancelReminders()
+    /** The system page for this app's notifications (after the permission was refused). */
+    fun openNotificationSettings()
+    /** False when notifications for this app are turned off in system settings. */
+    fun notificationsAllowed(): Boolean
 
     @Composable
     fun rememberMediaPicker(multiple: Boolean = false, onPicked: (List<PickedBytes>) -> Unit): MediaPicker
@@ -54,7 +60,7 @@ interface PlatformServices {
     @Composable
     fun rememberPrinter(): (jobName: String, html: String) -> Unit
 
-    /** Asks for the notification permission (Android 13+), once. */
+    /** Asks for the notification permission (Android 13+); below 13 it is granted. */
     @Composable
     fun rememberNotificationPermission(onResult: (Boolean) -> Unit): () -> Unit
 }

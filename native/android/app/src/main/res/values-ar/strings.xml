@@ -461,6 +461,7 @@
     <string name="onLeaveToday">في إجازة اليوم</string>
     <string name="openCount">ابدأ الجرد</string>
     <string name="openFile">فتح الملف</string>
+    <string name="openSettings">افتح الإعدادات</string>
     <string name="optional">اختياري</string>
     <string name="or">أو</string>
     <string name="otherNames">أسماء أخرى</string>
@@ -552,6 +553,10 @@
     <string name="receiptTitle">مسح إيصال</string>
     <string name="recent">الأحدث</string>
     <string name="reject">رفض</string>
+    <string name="remindersDenied">الإشعارات متوقفة لتطبيق مدير المنزل. فعّلها من الإعدادات.</string>
+    <string name="remindersNote">إشعار في التاسعة صباحًا لما يظهر في الرئيسية: مواعيد الإقامة والجواز والعقود، والرواتب، والفواتير، والاشتراكات، والصيانة، وأوراق السيارات والضمانات. على هذا الجهاز فقط.</string>
+    <string name="remindersTitle">التذكيرات</string>
+    <string name="remindersToggle">ذكّرني على هذا الجهاز</string>
     <string name="removeLogin">حذف الدخول</string>
     <string name="removePhoto">حذف الصورة</string>
     <string name="renewsOn">يتجدد %1$s</string>

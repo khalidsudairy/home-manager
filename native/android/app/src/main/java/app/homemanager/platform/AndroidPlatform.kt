@@ -10,6 +10,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.print.PrintAttributes
+import android.provider.Settings
 import android.print.PrintManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -27,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.NotificationManagerCompat
 import app.homemanager.data.model.IsoDate
 import app.homemanager.data.settings.Lang
 import app.homemanager.ui.platform.MediaPicker
@@ -87,6 +89,23 @@ class AndroidPlatform(private val context: Context, private val media: MediaFile
     override fun openBytes(bytes: ByteArray, mime: String, fileName: String): Boolean = media.open(bytes, mime, fileName)
 
     override fun scheduleReminders() = ReminderWorker.schedule(context)
+
+    override fun cancelReminders() = ReminderWorker.cancel(context)
+
+    override fun openNotificationSettings() {
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        } else {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+        }
+        try {
+            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: Exception) {
+            // No settings screen to open.
+        }
+    }
+
+    override fun notificationsAllowed(): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
 
     @Composable
     override fun rememberMediaPicker(multiple: Boolean, onPicked: (List<PickedBytes>) -> Unit): MediaPicker {
