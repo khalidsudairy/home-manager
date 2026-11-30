@@ -1,9 +1,9 @@
 # Home Manager — UI progress (uxui-workflow phase 3)
 
 - **Canvas:** https://claude.ai/artifact/K1WsG7658LXoLBgZejRMuo (Claude Design, "Home Manager")
-- **Design system:** not created yet (round 4)
+- **Design system:** https://claude.ai/artifact/4DhLbtyaE8pNhUz4KbChuX ("Home Manager design system"), installed on the canvas as `homemanager`; tokens copy in `design/system/tokens.json`
 - **Brief:** `design-brief.md`; Linear PRO-81
-- **Current round:** Round 4 · Lock the design system (next). Round 3 fixes are applied on the canvas.
+- **Current round:** Round 5 · Roll out (next): staff Today first, then the rest of the screen list in journey order.
 
 ## Rounds
 
@@ -14,6 +14,7 @@
 | 2b · Original B + toss | B · Deck + toss (the Round 1 B exactly, made interactive: swipe the top card either way to keep it for later, the next card comes up; "For later" list with Bring back) | **B · Deck + toss** | Owner: "Yes" (30 Nov 2026) |
 
 | 3 · Critique and fix | 14 issues found (5 must, 7 should, 2 small) | **Apply all, keep the colour** | Owner, 30 Nov 2026. Applied on "B · Deck + toss", plus new boards "B · Arabic · offline" and "B · Dark · done by Sara" |
+| 4 · Lock the system | Home Manager design system: 39 colour tokens (light + dark), 17 text styles (English + Arabic), spacing, radii, sizes, shadows, 19 icons, 15 components + cover | **Done** | Owner: "Do it" (30 Nov 2026) |
 
 ### Round 3 fixes applied
 1. Top card fits its content; the stack behind it shows clearly.

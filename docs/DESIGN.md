@@ -1,5 +1,10 @@
 # Home Manager — Design System
 
+> **New design system, decided 30 Nov 2026 (Linear PRO-81).** The redesign uses the **Home Manager design system**, built from the approved Inbox screen: https://claude.ai/artifact/4DhLbtyaE8pNhUz4KbChuX (a copy of its tokens is in `design/system/tokens.json`).
+> - **What changes:** DM Sans replaces Figtree. The page becomes cool grey (`#EEF1F5`) with white cards. The default accent becomes the Inbox rose: `#C8324F` fill and `#B8304A` text (`#FF8FA3` in dark). Primary buttons lose the gradient. Radii follow the new scale: 10, 12, 16, 20, 24, 28 and full.
+> - **What stays:** IBM Plex Sans Arabic, the status colours, Light/Dark/System, the 8-accent setting and the 20 px gutter.
+> - **When:** this page and `src/theme/tokens.ts` move to the new values when the redesign is built. Until then, the app keeps the look below.
+
 Airbnb-inspired: lots of white space, big rounded photo cards, a pill-shaped search bar and one bright accent color. Everything except the accent stays white, gray and near-black, so any accent looks right.
 
 Visual reference: [`design/style-mockup.html`](design/style-mockup.html) (open it in a browser). It shows the Settings › Appearance, Home and Details screens and lets you switch colors and modes.
