@@ -10,3 +10,6 @@ web-build/
 .env
 .env.local
 preview/
+
+# Supabase CLI working files
+supabase/.temp/
