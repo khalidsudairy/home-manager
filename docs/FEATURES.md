@@ -100,12 +100,12 @@ Expiry dates, due bills, due maintenance, contract ends and custom reminders, by
 | Contract end | 60, 30 and 7 days before |
 | Passport | 90, 60 and 30 days before expiry |
 | Car papers (istimara, insurance, Fahas) and oil change | 30 and 7 days before, and on the day |
-| Warranty end | 30 and 7 days before |
+| Warranty end | 30 and 7 days before (no weekly reminder after it ends, since there is nothing to do) |
 | Maintenance due | 14 days before, and on the day |
 | Bills due | 7 days before, and on the day |
 | Subscription renewals | 3 days before, and on the day |
 | Unpaid salary | on the 25th of the month, then on the 1st |
-| Anything overdue | once a week until it is handled |
+| Anything overdue | once a week at 9:00, on the same weekday as the missed date, starting 7 days after it, until it is handled. An unpaid salary counts from the 1st of the next month. |
 
 Things that depend on someone else acting (new problem reports, approvals, low stock, leave overlaps) need server push notifications, which come later.
 
