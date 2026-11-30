@@ -279,9 +279,7 @@ struct ShoppingListView: View {
                     Text(item.name)
                         .strikethrough(item.done)
                         .foregroundStyle(item.done ? Palette.muted : Palette.ink)
-                    Text([item.quantity, item.addedByName.isEmpty ? nil : L.t("addedBy", "name", item.addedByName),
-                          store.data.properties.count > 1 ? PropertyName.of(id: item.propertyId, in: store) : nil]
-                        .compactMap { $0 }.joined(separator: " · "))
+                    Text(subtitle(item))
                         .font(.footnote)
                         .foregroundStyle(Palette.muted)
                     if let original = item.nameOriginal, original != item.name {
@@ -304,6 +302,16 @@ struct ShoppingListView: View {
         if filter != Preferences.allProperties { return filter }
         if !auth.isAdmin, let first = auth.session?.propertyIds.first { return first }
         return store.data.properties.first?.id
+    }
+
+    /// "2 kg · Added by Maria · Farm": built in steps, since one long expression risks
+    /// "unable to type-check in reasonable time".
+    private func subtitle(_ item: ShoppingItem) -> String {
+        var parts: [String] = []
+        if let quantity = item.quantity { parts.append(quantity) }
+        if !item.addedByName.isEmpty { parts.append(L.t("addedBy", "name", item.addedByName)) }
+        if store.data.properties.count > 1 { parts.append(PropertyName.of(id: item.propertyId, in: store)) }
+        return parts.joined(separator: " · ")
     }
 
     private func allowed(_ propertyId: String) -> Bool {
