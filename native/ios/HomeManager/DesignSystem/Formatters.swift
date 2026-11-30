@@ -32,7 +32,7 @@ enum Fmt {
     private static let monthLong = dateFormatter("MMMM")
     private static let monthShort = dateFormatter("MMM")
     private static let hijriFormatter = dateFormatter("dMMMMy", calendar: .islamicUmmAlQura, locale: lang.hijriLocale)
-    private static let relativeFormatter: RelativeDateTimeFormatter = {
+    nonisolated(unsafe) private static let relativeFormatter: RelativeDateTimeFormatter = {
         let f = RelativeDateTimeFormatter()
         f.locale = lang.formattingLocale
         f.unitsStyle = .full
