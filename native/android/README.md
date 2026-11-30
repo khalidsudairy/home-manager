@@ -125,6 +125,9 @@ rules behind them (`src/data/store.ts`, `src/lib/*.ts`) live in `data/actions` a
 - **Sync runs only while the app is open.** The only background work is the 9:00 reminder check, which
   reads the data on the phone and sends nothing anywhere.
 - **Leave** can be added but not edited or deleted, as on the web.
+- **New household:** after `create_household`, the default property (`prop-home`, name "", kind home,
+  as on the web) and the built-in categories are saved as local changes and pushed at once, so other
+  Admins and devices get them (staff point at `prop-home` as their main property).
 - **Built-in categories** use the same fixed ids as the web app (`cat-groceries` …), so two devices
   adding them write the same records.
 
@@ -173,7 +176,7 @@ never shows Arabic-Indic digits. Keys ending in `_one … _other` become `<plura
 Done in the cloud container (no Android SDK):
 
 - `data/`, `logic/` and `sync/` compile on the JVM against the real supabase-kt 3.6.0,
-  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 72 unit tests pass**.
+  kotlinx.serialization 1.11.0 and Ktor 3.4.3 artifacts, and **all 73 unit tests pass**.
 - **Web parity:** `WebParityTest` compares the Kotlin ports with values produced by running the web
   app's own TypeScript (`src/lib/expenses.ts`, `zatca.ts`, `match.ts`, `assets.ts`, `staffExtras.ts`,
   `nationalities.ts`, `payroll.ts`, `dates.ts`, the sample data and the Home card order) under Node:

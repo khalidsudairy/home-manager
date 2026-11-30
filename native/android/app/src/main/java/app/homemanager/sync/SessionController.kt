@@ -67,16 +67,16 @@ class SessionController(
         auth?.resetPassword(email)
     }
 
-    /** First Admin of a new household: creates it, then adds a Home property and the built-in categories. */
+    /**
+     * First Admin of a new household: creates it, then adds the default Home property and the
+     * built-in categories as local changes and syncs, so they reach the server right away (web
+     * createHousehold: staff point at `prop-home` as their main property, so every device needs it).
+     */
     suspend fun createHousehold(householdName: String, yourName: String) {
         val service = auth ?: return
         val householdId = service.createHousehold(householdName, yourName)
         openRemote(householdId, service.currentEmail.orEmpty(), yourName, HouseholdNames(householdName.trim(), ""), isAdmin = true, staffId = null, propertyIds = emptyList())
-        val empty = BuiltIns.emptyData()
-        store.edit {
-            upsertAll(Collections.properties, empty.properties)
-            upsertAll(Collections.categories, empty.categories)
-        }
+        seedNewHousehold(store)
         sync?.syncQuietly()
     }
 
@@ -108,6 +108,20 @@ class SessionController(
     suspend fun signOut() {
         auth?.signOut()
         settings.update { it.copy(session = null, activeProperty = "all") }
+    }
+
+    companion object {
+        /**
+         * The default `prop-home` property (name "", kind home, like the web) and the built-in
+         * categories, saved as pending changes so the next sync pushes them.
+         */
+        fun seedNewHousehold(store: HouseholdStore) {
+            val empty = BuiltIns.emptyData()
+            store.edit {
+                upsertAll(Collections.properties, empty.properties)
+                upsertAll(Collections.categories, empty.categories)
+            }
+        }
     }
 
     /** Sample-data mode: look at the app as a staff member (null goes back to the Admin view). */

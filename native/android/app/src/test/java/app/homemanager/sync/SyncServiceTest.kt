@@ -49,6 +49,26 @@ class SyncServiceTest {
         assertTrue(api.upserts.isEmpty())
     }
 
+    /** A new cloud household's default property must reach the server (bug found on the web). */
+    @Test fun newHouseholdPushesItsDefaultProperty() = runTest {
+        val api = FakeApi(emptyList())
+        val store = store()
+        store.switchToRemote("hh-new")
+        SessionController.seedNewHousehold(store)
+        assertEquals(listOf(Property("prop-home", "", PropertyKind.home)), store.data.properties)
+
+        SyncService(api, store) { Instant.parse("2026-11-29T12:00:00Z") }.syncNow()
+
+        val home = api.upserts.single { it.collection == "properties" }
+        assertEquals("hh-new", home.householdId)
+        assertEquals("prop-home", home.id)
+        assertEquals(false, home.deleted)
+        assertEquals("""{"id":"prop-home","name":"","kind":"home"}""", home.data.toString())
+        // The built-in categories go with it (fixed ids, the same on every device).
+        assertEquals(12, api.upserts.count { it.collection == "categories" })
+        assertEquals(0, store.state.value.pendingCount)
+    }
+
     @Test fun pullsInPagesThenPushes() = runTest {
         val server = (1..2500).map(::row).sortedBy { it.updatedAt }
         val api = FakeApi(server)
