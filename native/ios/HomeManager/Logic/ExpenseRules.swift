@@ -4,7 +4,9 @@ import Foundation
 // subscriptions. (`counted`, `total(month:)`, `byCategory` and `groupedByMonth` are in Reminders.swift.)
 
 extension ExpenseMath {
-    static func round2(_ n: Double) -> Double { (n * 100).rounded() / 100 }
+    /// `Math.round(n * 100) / 100` as on the web: halves round up (-12.345 → -12.34), where
+    /// Swift's `.rounded()` would round away from zero (-12.35).
+    static func round2(_ n: Double) -> Double { (n * 100 + 0.5).rounded(.down) / 100 }
 
     static func inMonth(_ expenses: [Expense], _ month: MonthKey) -> [Expense] {
         expenses.filter { Dates.monthKey(of: $0.date) == month }

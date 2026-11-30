@@ -241,7 +241,9 @@ struct AutocorrectAndShoppingTests {
         // Asking again the same day doesn't add a second task.
         store.requestStockCheck(propertyId: "p", title: "Check", today: "2026-11-29")
         #expect(store.data.tasks.count == 1)
-        // Someone with a stock-check task at the property comes first.
+        // Someone with a stock-check task at the property comes first. (The cook's one-off task
+        // from above would count too, as on the web, so it's removed first.)
+        for task in store.data.tasks { store.delete(task) }
         store.save(StaffTask(id: "t-n", staffId: "nanny", propertyId: "p", title: "Pantry", repeat: .daily, kind: .stockCheck, active: true))
         #expect(store.requestStockCheck(propertyId: "p", title: "Check", today: "2026-11-30")?.id == "nanny")
         // Nobody works at the farm.

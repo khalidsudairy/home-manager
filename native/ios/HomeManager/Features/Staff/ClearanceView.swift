@@ -12,6 +12,8 @@ struct ClearanceView: View {
     @Environment(\.accent) private var accent
     @State private var lastDay = Dates.todayISO()
     @State private var lines: [ClearanceLine] = []
+    /// What's typed in each line's amount field, by line id (may be mid-edit, e.g. "12.").
+    @State private var amountTexts: [String: String] = [:]
     @State private var notes = ""
     @State private var employerSignature: String?
     @State private var workerSignature: String?
@@ -51,9 +53,18 @@ struct ClearanceView: View {
                             .environment(\.layoutDirection, .leftToRight)
                         TextField(L.t("lineLabelAr"), text: line.labelAr)
                             .environment(\.layoutDirection, .rightToLeft)
+                        // The typed text is kept per line: rebuilding it from the number on every
+                        // keystroke turned "12." back into "0", so decimals couldn't be typed.
                         AmountField(title: L.t("amount"), text: Binding(
-                            get: { Amounts.editable(line.wrappedValue.amount) },
-                            set: { line.wrappedValue.amount = Amounts.parse($0) ?? 0 }
+                            get: { amountTexts[item.id] ?? Amounts.editable(line.wrappedValue.amount) },
+                            set: { text in
+                                amountTexts[item.id] = text
+                                if let amount = Amounts.parse(text) {
+                                    line.wrappedValue.amount = amount
+                                } else if text.trimmingCharacters(in: .whitespaces).isEmpty {
+                                    line.wrappedValue.amount = 0
+                                }
+                            }
                         ))
                         Button(L.t("delete"), role: .destructive) {
                             lines.removeAll { $0.id == item.id }

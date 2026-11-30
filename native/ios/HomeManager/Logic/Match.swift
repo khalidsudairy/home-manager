@@ -67,8 +67,9 @@ enum Match {
                 if best == nil || score > (best?.score ?? 0) { best = (item, score) }
             }
         }
-        guard let best, best.score >= threshold else { return nil }
-        return best
+        // A new name: `guard let best` would redeclare the local `best` in the same scope.
+        guard let found = best, found.score >= threshold else { return nil }
+        return found
     }
 
     /// The store a receipt or typed name belongs to: same VAT number first, then the closest name or alias.
