@@ -150,6 +150,9 @@ class StoreAndSeedTest {
 
     @Test fun stockCheckSavesCountsAndRecordsTheCheck() {
         val store = newStore()
+        // The sample check is stamped 26 hours before the real clock, so from 2026-11-30 14:00 UTC on it
+        // would be newer than the fixed time below and come back as the last check.
+        store.edit { delete(Collections.stockChecks, "chk-1") }
         val house = HouseActions(store, now = { Instant.parse("2026-11-29T12:00:00Z") }, today = { today })
         house.finishStockCheck("prop-home", mapOf("inv-3" to 2.0, "inv-6" to 3.0), "Lakshmi Perera", "staff-cook")
         assertEquals(2.0, store.data.inventory.first { it.id == "inv-3" }.quantity, 0.0)
