@@ -32,7 +32,7 @@ The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, is
     - **iPhone Duo inner screen:** two equal columns, so the fold falls between them. On the Inbox, the decision card and This week sit on the left and the Up next list on the right.
     - **Narrow columns:** a row's button moves under its text.
   - **Staff Today (owner's pick, 30 Nov 2026):** option A, Checklist. Every task is a big tick circle with a progress bar, then Use soon, then the cash the worker holds.
-  - **Pay sheet (owner's pick):** A, Payslip. **Approve purchase (owner's pick):** B, Facts first. **Staff Camera (owner's pick):** A, Viewfinder. **Staff Pantry (owner's pick, 1 Dec 2026):** C, Photo shelves: a kitchen switch, then each fridge, freezer and shelf as a grid of photo tiles with the quantity on the photo and an expiry bar.
+  - **Pay sheet (owner's pick):** A, Payslip. **Approve purchase (owner's pick):** B, Facts first. **Staff Camera (owner's pick):** A, Viewfinder. **Staff Pantry (owner's pick, 1 Dec 2026):** C, Photo shelves: a kitchen switch, then each fridge, freezer and shelf as a grid of photo tiles with the quantity on the photo and an expiry bar. **Shopping list (owner's pick, 1 Dec 2026):** B, By aisle (Fresh, Dairy and eggs, Bakery, Dry goods, Drinks), with photos, a "You have …" warning, I'm going shopping, Done shopping and Log the receipt.
 - **Kitchens in the pantry (owner's decision, 1 Dec 2026):**
   - **Kitchens:** a property can have several kitchens that the owner names, for example a Dirty kitchen and a Kitchenette at Home. Admins set them up in More › Kitchens.
   - **Spots:** each kitchen has its own spots (Fridge, Freezer, Shelves, Dry store, Drinks fridge, and more the owner adds).
