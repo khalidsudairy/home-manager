@@ -3,7 +3,7 @@
 - **Canvas:** https://claude.ai/artifact/K1WsG7658LXoLBgZejRMuo (Claude Design, "Home Manager")
 - **Design system:** https://claude.ai/artifact/4DhLbtyaE8pNhUz4KbChuX ("Home Manager design system"), installed on the canvas as `homemanager`; tokens copy in `design/system/tokens.json`
 - **Brief:** `design-brief.md`; Linear PRO-81
-- **Current round:** Round 5b · Staff Pantry with kitchens: 3 new options and the Kitchens setup screen on the canvas, waiting for the owner's pick. Then: Shopping list, then the supporting screens.
+- **Current round:** Round 5 · Shopping list: 3 options on the canvas, waiting for the owner's pick. Then: the supporting screens, one version each, and a design-system update with the Pantry and Shopping patterns.
 
 ## Rounds
 
@@ -22,7 +22,8 @@
 | 5 · Design system update | Sheet, SegmentedControl, DetailLines, PickerRow, Note added from the picked Pay and Approve sheets | **Done** | Keeps later screens consistent |
 | 5 · Staff Camera (key) | A · Viewfinder (full camera, result sheet slides up), B · Three steps (scan, Home or Farm, send; big numbered cards), C · Camera and form (camera on top, the form fills in below) | **A · Viewfinder** | Owner: "A" (30 Nov 2026) |
 | 5 · Staff Pantry (key) | A · Use soon, Low, All; B · By place; C · By date. All with a Restock sheet | **None** | Owner: "Let's do another versions": they need named kitchens (a property can have a dirty kitchen and a kitchenette, each with its own fridge and freezer), a photo per item, and quantity and expiry first |
-| 5b · Staff Pantry, new round (key) | A · Kitchen and spots (kitchen chips, then Fridge / Freezer / Dry store sections, photo rows with big quantity and expiry chip), B · Use soon first (a strip of photo cards across every kitchen, then the kitchen lists), C · Photo shelves (kitchen switch, each spot as a grid of photo tiles with quantity badge and an expiry meter). All with an item sheet (photo, amount, best before, All used, Thrown away) and Restock. Plus the Kitchens setup screen (Admin, More) | — | — |
+| 5b · Staff Pantry, new round (key) | A · Kitchen and spots (kitchen chips, then Fridge / Freezer / Dry store sections, photo rows with big quantity and expiry chip), B · Use soon first (a strip of photo cards across every kitchen, then the kitchen lists), C · Photo shelves (kitchen switch, each spot as a grid of photo tiles with quantity badge and an expiry meter). All with an item sheet (photo, amount, best before, All used, Thrown away) and Restock. Plus the Kitchens setup screen (Admin, More) | **C · Photo shelves** | Owner: "C" (1 Dec 2026) |
+| 5 · Shopping list (key) | A · Photo checklist (photo rows with big quantity, "You have …" warning, cart at the bottom), B · By aisle (Fresh, Dairy and eggs, Bakery, Dry goods, Drinks), C · Photo tiles (matches the Pantry shelves; ! on items you already have). All with I'm going shopping, Done shopping and Log the receipt, and an Add sheet that warns about what you have | — | — |
 
 ### Round 3 fixes applied
 1. Top card fits its content; the stack behind it shows clearly.
