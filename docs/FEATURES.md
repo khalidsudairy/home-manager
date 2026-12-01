@@ -32,6 +32,13 @@ The app is used in Saudi Arabia: money is in **SAR**, and Saudi terms (iqama, is
     - **iPhone Duo inner screen:** two equal columns, so the fold falls between them. On the Inbox, the decision card and This week sit on the left and the Up next list on the right.
     - **Narrow columns:** a row's button moves under its text.
   - **Staff Today (owner's pick, 30 Nov 2026):** option A, Checklist. Every task is a big tick circle with a progress bar, then Use soon, then the cash the worker holds.
+  - **Pay sheet (owner's pick):** A, Payslip. **Approve purchase (owner's pick):** B, Facts first. **Staff Camera (owner's pick):** A, Viewfinder.
+- **Kitchens in the pantry (owner's decision, 1 Dec 2026):**
+  - **Kitchens:** a property can have several kitchens that the owner names, for example a Dirty kitchen and a Kitchenette at Home. Admins set them up in More › Kitchens.
+  - **Spots:** each kitchen has its own spots (Fridge, Freezer, Shelves, Dry store, Drinks fridge, and more the owner adds).
+  - **Items:** every item belongs to one kitchen and one spot, and has a photo taken by staff, a quantity and a best-before date. Quantity and expiry are shown first.
+  - **Staff:** see the kitchens at the properties they work at.
+  - Tracked in Linear (Pantry: named kitchens and item photos); builds on PRO-82.
 - **Pantry expiry (owner's request, 30 Nov 2026, PRO-82):** best-before dates when restocking, a "Use soon" list (7 days), "Thrown away" to track waste, and an already-in-stock warning on the shopping list. Assumptions A1–A4 in `requirements.md`.
 - **Work tracking (owner's decision):** every change, commit and roadmap item is tracked in Linear (Project O › Home Manager). See CLAUDE.md › Linear.
 - **Same features everywhere (owner's decision):** the iPhone, iPad and Android apps get every feature the web app has, including photos and files. The web app is the reference; when a feature is added to the web, it is added to both phone apps too.
