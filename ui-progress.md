@@ -3,7 +3,7 @@
 - **Canvas:** https://claude.ai/artifact/K1WsG7658LXoLBgZejRMuo (Claude Design, "Home Manager")
 - **Design system:** https://claude.ai/artifact/4DhLbtyaE8pNhUz4KbChuX ("Home Manager design system"), installed on the canvas as `homemanager`; tokens copy in `design/system/tokens.json`
 - **Brief:** `design-brief.md`; Linear PRO-81
-- **Current round:** Round 5 · Roll out. Staff Camera: 3 options on the canvas, waiting for the owner's pick. Then: Pantry, Shopping list.
+- **Current round:** Round 5 · Roll out. Staff Pantry: 3 options on the canvas, waiting for the owner's pick. Then: Shopping list, then the supporting screens.
 
 ## Rounds
 
@@ -20,7 +20,8 @@
 | 5 · Pay sheet (key) | A · Payslip (hierarchy: big net amount, salary − loan lines, segmented Cash/Bank), B · Slide to pay (signature: big method cards, slide to confirm), C · iOS list (craft: grouped rows like iOS Settings, loan details open in place) | **A · Payslip** | Owner: "A" (30 Nov 2026) |
 | 5 · Approve purchase sheet (key) | A · Receipt first (the photo leads, tap to enlarge), B · Facts first (big amount, receipt thumbnail, payslip-style facts incl. QR check and category), C · Compare (duplicate check side by side with Saturday's receipt) | **B · Facts first** | Owner: "B" (30 Nov 2026) |
 | 5 · Design system update | Sheet, SegmentedControl, DetailLines, PickerRow, Note added from the picked Pay and Approve sheets | **Done** | Keeps later screens consistent |
-| 5 · Staff Camera (key) | A · Viewfinder (full camera, result sheet slides up), B · Three steps (scan, Home or Farm, send; big numbered cards), C · Camera and form (camera on top, the form fills in below) | — | — |
+| 5 · Staff Camera (key) | A · Viewfinder (full camera, result sheet slides up), B · Three steps (scan, Home or Farm, send; big numbered cards), C · Camera and form (camera on top, the form fills in below) | **A · Viewfinder** | Owner: "A" (30 Nov 2026) |
+| 5 · Staff Pantry (key) | A · Use soon, Low, All (segmented tabs; Used and Thrown away on soon items; Add to list on low ones), B · By place (Fridge, Freezer, Shelves with date chips; two tiles filter Use soon and Running low), C · By date (Today, Tomorrow, This week, Later, No date; quick −/+ on every item; this month's waste count). All with a Restock sheet (item, amount, optional best-before) | — | — |
 
 ### Round 3 fixes applied
 1. Top card fits its content; the stack behind it shows clearly.
