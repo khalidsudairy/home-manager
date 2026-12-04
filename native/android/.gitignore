@@ -1,0 +1,16 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+/tools/cloud-check/build/
+/tools/cloud-check/*/build/
+/tools/cloud-check/.gradle/
+/tools/cloud-check/.kotlin/
+__pycache__/

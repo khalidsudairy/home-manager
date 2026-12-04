@@ -1,0 +1,5 @@
+# Copy to local.properties (Android Studio writes sdk.dir there for you).
+# Leave the two Supabase values empty to run on sample data, stored on the device only.
+sdk.dir=/path/to/Android/sdk
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_ANON_KEY=your-anon-key

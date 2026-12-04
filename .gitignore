@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.DS_Store
+# native folders are generated (Continuous Native Generation)
+/ios
+/android
+.env
+.env.local
+preview/
+
+# Supabase CLI working files
+supabase/.temp/

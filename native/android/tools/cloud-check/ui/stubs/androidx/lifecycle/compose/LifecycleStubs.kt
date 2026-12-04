@@ -1,0 +1,10 @@
+package androidx.lifecycle.compose
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.StateFlow
+
+// Check-only stand-in (the real one needs androidx.lifecycle from Google Maven).
+@Composable
+fun <T> StateFlow<T>.collectAsStateWithLifecycle(): State<T> = collectAsState()
